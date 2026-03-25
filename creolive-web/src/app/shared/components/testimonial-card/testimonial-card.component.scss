@@ -1,0 +1,125 @@
+.testimonial-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-default);
+  border-left: 4px solid var(--color-green);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  transition: transform var(--duration-normal) var(--ease-out), box-shadow var(--duration-normal) var(--ease-out);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  &__quote-icon {
+    color: var(--color-green);
+    margin-bottom: var(--space-4);
+  }
+
+  &__message {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+  }
+
+  &__divider {
+    border: none;
+    border-top: 1px solid var(--border-default);
+    margin-bottom: var(--space-6);
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  &__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  &__avatar-placeholder {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  &__company {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  &__stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  &__star {
+    color: #F59E0B;
+    font-size: 1rem;
+  }
+}
+
+// ── Skeleton ──────────────────────────────────────────────────────────────────
+
+@mixin skeleton-shimmer {
+  background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-overlay) 50%, var(--bg-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-block {
+  @include skeleton-shimmer;
+  margin-bottom: var(--space-3);
+
+  &--icon    { width: 32px; height: 32px; border-radius: var(--radius-full); }
+  &--text    { width: 100%; height: 14px; }
+  &--text-short { width: 70%; height: 14px; }
+  &--avatar  { width: 48px; height: 48px; border-radius: var(--radius-full); flex-shrink: 0; }
+  &--name    { width: 100px; height: 14px; margin-bottom: var(--space-1); }
+  &--company { width: 70px; height: 12px; }
+}
+
+.skeleton-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-card { transition: none; &:hover { transform: none; } }
+  .skeleton-block { animation: none; }
+}
