@@ -454,6 +454,9 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ClientsCount")
+                        .HasColumnType("int");
+
                     b.Property<string>("ContactEmail")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -470,6 +473,30 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("HeroBgImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HeroBgStyle")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HeroHeadline")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HeroSubheadline")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoDarkUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LogoLightUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("LogoUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -477,6 +504,12 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                     b.Property<string>("MapEmbedUrl")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ProjectsCount")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SatisfactionRate")
+                        .HasColumnType("int");
 
                     b.Property<string>("SiteTitle")
                         .IsRequired()
@@ -489,6 +522,9 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("YearsExperience")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("SiteSettings");
@@ -498,15 +534,25 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                         {
                             Id = 1,
                             Address = "",
+                            ClientsCount = 0,
                             ContactEmail = "hello@creolive.digital",
                             ContactPhone = "",
                             CtaText = "Let's Build Together",
                             FaviconUrl = "",
+                            HeroBgImageUrl = "",
+                            HeroBgStyle = "gradient",
+                            HeroHeadline = "",
+                            HeroSubheadline = "",
+                            LogoDarkUrl = "",
+                            LogoLightUrl = "",
                             LogoUrl = "",
                             MapEmbedUrl = "",
+                            ProjectsCount = 0,
+                            SatisfactionRate = 100,
                             SiteTitle = "Creolive Digital",
                             Tagline = "Where Imagination Becomes Real",
-                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            YearsExperience = 0
                         });
                 });
 
