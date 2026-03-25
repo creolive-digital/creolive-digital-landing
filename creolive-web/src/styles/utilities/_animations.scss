@@ -1,0 +1,105 @@
+// ── Keyframes ─────────────────────────────────────────────────────────────────
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(100%); }
+}
+
+// ── Animation Utility Classes ─────────────────────────────────────────────────
+
+.animate-fadeInUp {
+  animation: fadeInUp var(--duration-crawl) var(--ease-out) both;
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft var(--duration-crawl) var(--ease-out) both;
+}
+
+.animate-fadeInRight {
+  animation: fadeInRight var(--duration-crawl) var(--ease-out) both;
+}
+
+.animate-scaleIn {
+  animation: scaleIn var(--duration-slow) var(--ease-out) both;
+}
+
+.animate-spin {
+  animation: spin 1s var(--ease-linear) infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s var(--ease-default) infinite;
+}
+
+// ── Scroll-reveal (applied via IntersectionObserver in component) ─────────────
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-crawl) var(--ease-out),
+    transform var(--duration-crawl) var(--ease-out);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Stagger delays (for child elements) ──────────────────────────────────────
+
+@for $i from 1 through 8 {
+  .stagger-#{$i} { transition-delay: #{($i - 1) * 80}ms; }
+}
+
+// ── Reduced motion ────────────────────────────────────────────────────────────
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  [class*='animate-'] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

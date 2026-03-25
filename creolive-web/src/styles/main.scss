@@ -1,14 +1,20 @@
 // ── Global Stylesheet Entry Point ────────────────────────────────────────────
-// Import order: reset → tokens → themes → layout → (components & utilities added in later stories)
+// Import order: reset → tokens → themes → layout → typography → utilities
 
 @use 'reset';
 @use 'tokens';
 @use 'themes/light';
 @use 'themes/dark';
 @use 'layout/breakpoints';
+@use 'layout/grid';
+@use 'layout/spacing';
+@use 'typography/fonts';
+@use 'typography/scale';
+@use 'utilities/animations';
+@use 'utilities/shadows';
+@use 'utilities/gradients';
 
 // ── Base Styles ──────────────────────────────────────────────────────────────
-// Applied once tokens and themes are loaded.
 
 body {
   font-family: var(--font-body);

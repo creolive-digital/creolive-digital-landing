@@ -1,0 +1,31 @@
+// ── Gradient Background Utility Classes ──────────────────────────────────────
+
+.bg-gradient-hero    { background: var(--gradient-hero); }
+.bg-gradient-cta     { background: var(--gradient-cta); }
+.bg-gradient-accent  { background: var(--gradient-accent); }
+.bg-gradient-dark    { background: var(--gradient-dark-section); }
+
+// ── Solid Background Utilities ────────────────────────────────────────────────
+
+.bg-base     { background-color: var(--bg-base); }
+.bg-surface  { background-color: var(--bg-surface); }
+.bg-elevated { background-color: var(--bg-elevated); }
+.bg-overlay  { background-color: var(--bg-overlay); }
+.bg-primary  { background-color: var(--color-primary); }
+.bg-dark     { background-color: var(--color-primary-800); }
+
+// ── Border Utilities ──────────────────────────────────────────────────────────
+
+.border-default { border: 1px solid var(--border-default); }
+.border-strong  { border: 1px solid var(--border-strong); }
+.border-primary { border: 1px solid var(--color-primary); }
+
+// ── Border Radius Utilities ───────────────────────────────────────────────────
+
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-xl   { border-radius: var(--radius-xl); }
+.rounded-2xl  { border-radius: var(--radius-2xl); }
+.rounded-3xl  { border-radius: var(--radius-3xl); }
+.rounded-full { border-radius: var(--radius-full); }
