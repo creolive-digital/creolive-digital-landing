@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ToastContainerComponent } from './shared/components/toast-container/toast-container.component';
+import { NProgressService } from './core/services/nprogress.service';
 
 @Component({
   selector: 'app-root',
@@ -11,4 +12,7 @@ import { ToastContainerComponent } from './shared/components/toast-container/toa
   `,
   styles: [],
 })
-export class App {}
+export class App {
+  // Inject to initialize router-level progress bar
+  private readonly _nprogress = inject(NProgressService);
+}
