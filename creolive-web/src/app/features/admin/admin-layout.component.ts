@@ -1,53 +1,65 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { LogoutButtonComponent } from './shared/logout-button/logout-button.component';
+import { AdminSidebarComponent } from './shared/sidebar/admin-sidebar.component';
+import { AdminTopbarComponent } from './shared/topbar/admin-topbar.component';
+import { LayoutService } from './shared/layout.service';
 
 @Component({
   selector: 'app-admin-layout',
   standalone: true,
-  imports: [RouterOutlet, LogoutButtonComponent],
+  imports: [RouterOutlet, AdminSidebarComponent, AdminTopbarComponent],
   template: `
-    <div class="admin-shell">
-      <!-- Minimal top bar — full admin shell coming in US-05-01 -->
-      <header class="admin-topbar">
-        <span class="admin-topbar__brand">CreOlive Admin</span>
-        <app-logout-button />
-      </header>
+    <div class="admin-shell" [class.admin-shell--collapsed]="layout.sidebarCollapsed()">
+      <app-admin-sidebar />
 
-      <main class="admin-shell__main">
-        <router-outlet />
-      </main>
+      <div class="admin-shell__body">
+        <app-admin-topbar />
+
+        <main class="admin-shell__content" id="main-content">
+          <router-outlet />
+        </main>
+      </div>
     </div>
   `,
   styles: [`
     .admin-shell {
       display: flex;
-      flex-direction: column;
       min-height: 100vh;
-      background: var(--bg-page, #0f1623);
+      background: var(--bg-page, #f0f2f5);
     }
 
-    .admin-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.5rem;
-      height: 56px;
-      background: var(--bg-surface, #1a2332);
-      border-bottom: 1px solid rgba(255,255,255,.08);
-      flex-shrink: 0;
-    }
-
-    .admin-topbar__brand {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-primary, #f1f5f9);
-      letter-spacing: 0.02em;
-    }
-
-    .admin-shell__main {
+    /* Offset body for the fixed 240px sidebar */
+    .admin-shell__body {
+      margin-left: 240px;
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      transition: margin-left .25s ease;
+    }
+
+    /* Collapsed: 64px sidebar */
+    .admin-shell--collapsed .admin-shell__body {
+      margin-left: 64px;
+    }
+
+    /* Tablet (768–1023): always 64px */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .admin-shell__body { margin-left: 64px; }
+    }
+
+    /* Mobile: no sidebar offset (sidebar is a drawer) */
+    @media (max-width: 767px) {
+      .admin-shell__body { margin-left: 0; }
+    }
+
+    .admin-shell__content {
+      flex: 1;
+      padding: var(--space-8, 2rem);
+      overflow-y: auto;
     }
   `],
 })
-export class AdminLayoutComponent {}
+export class AdminLayoutComponent {
+  readonly layout = inject(LayoutService);
+}
