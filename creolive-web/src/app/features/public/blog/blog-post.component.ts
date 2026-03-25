@@ -4,6 +4,8 @@ import { Title, Meta } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { BlogCardComponent, BlogCardData } from '../../../shared/components/blog-card/blog-card.component';
+import { SeoService } from '../../../core/services/seo.service';
+import { JsonLdService } from '../../../core/services/json-ld.service';
 import { environment } from '../../../../environments/environment';
 
 @Component({
@@ -125,11 +127,13 @@ import { environment } from '../../../../environments/environment';
   `],
 })
 export class BlogPostComponent implements OnInit {
-  private http  = inject(HttpClient);
-  private route = inject(ActivatedRoute);
-  private title = inject(Title);
-  private meta  = inject(Meta);
-  private api   = environment.apiUrl;
+  private http   = inject(HttpClient);
+  private route  = inject(ActivatedRoute);
+  private title  = inject(Title);
+  private meta   = inject(Meta);
+  private seo    = inject(SeoService);
+  private jsonLd = inject(JsonLdService);
+  private api    = environment.apiUrl;
 
   loading  = signal(true);
   notFound = signal(false);
@@ -141,8 +145,18 @@ export class BlogPostComponent implements OnInit {
       .subscribe({
         next: res => {
           this.post.set(res.data);
-          this.title.setTitle(`${res.data.title} | CREOLIVE DIGITAL`);
-          this.meta.updateTag({ name: 'description', content: res.data.excerpt || '' });
+          this.seo.set({
+            title:       `${res.data.title} | CREOLIVE DIGITAL`,
+            description: res.data.excerpt || '',
+            image:       res.data.thumbnailUrl || undefined,
+            type:        'article',
+          });
+          this.jsonLd.setSchema(this.jsonLd.articleSchema({
+            headline:      res.data.title,
+            datePublished: res.data.publishedAt ?? res.data.createdAt,
+            dateModified:  res.data.publishedAt ?? res.data.createdAt,
+            image:         res.data.thumbnailUrl ?? '',
+          }));
           this.loading.set(false);
         },
         error: () => { this.notFound.set(true); this.loading.set(false); },

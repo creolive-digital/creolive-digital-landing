@@ -11,6 +11,8 @@ import { FooterComponent } from '../../shared/components/footer/footer.component
 import { MobileStickyCTAComponent } from '../../shared/components/mobile-sticky-cta/mobile-sticky-cta.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { NavService } from '../../core/services/nav.service';
+import { SeoService } from '../../core/services/seo.service';
+import { JsonLdService } from '../../core/services/json-ld.service';
 
 @Component({
   selector: 'app-public-layout',
@@ -37,8 +39,21 @@ import { NavService } from '../../core/services/nav.service';
 })
 export class PublicLayoutComponent implements OnInit {
   readonly navService = inject(NavService);
+  private seo    = inject(SeoService);
+  private jsonLd = inject(JsonLdService);
 
   ngOnInit(): void {
     this.navService.load();
+    this.seo.set({
+      title:       'CREOLIVE DIGITAL — Where Imagination Becomes Real',
+      description: 'CREOLIVE DIGITAL is a full-service digital agency specialising in web design, branding, and digital marketing. We turn ideas into impactful digital experiences.',
+      type:        'website',
+    });
+    this.jsonLd.setSchema(this.jsonLd.organizationSchema({
+      name:   'CREOLIVE DIGITAL',
+      url:    'https://creolive.digital',
+      logo:   'https://creolive.digital/assets/images/logo-light.webp',
+      sameAs: [],
+    }));
   }
 }

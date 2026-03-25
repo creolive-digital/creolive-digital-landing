@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AdminSidebarComponent } from './shared/sidebar/admin-sidebar.component';
 import { AdminTopbarComponent } from './shared/topbar/admin-topbar.component';
 import { LayoutService } from './shared/layout.service';
+import { SeoService } from '../../core/services/seo.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -60,6 +61,9 @@ import { LayoutService } from './shared/layout.service';
     }
   `],
 })
-export class AdminLayoutComponent {
+export class AdminLayoutComponent implements OnInit {
   readonly layout = inject(LayoutService);
+  private seo = inject(SeoService);
+
+  ngOnInit(): void { this.seo.setNoindex(); }
 }

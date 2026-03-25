@@ -1,6 +1,8 @@
 using System.Text;
 using System.Threading.RateLimiting;
+using System.IO.Compression;
 using CreoliveDigital.API.Middleware;
+using Microsoft.AspNetCore.ResponseCompression;
 using CreoliveDigital.Application.Interfaces;
 using CreoliveDigital.Application.Validators;
 using CreoliveDigital.Infrastructure.Persistence;
@@ -13,6 +15,19 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// ── Response Compression (Brotli + Gzip) ─────────────────────────────────────
+builder.Services.AddResponseCompression(opts =>
+{
+    opts.EnableForHttps = true;
+    opts.Providers.Add<BrotliCompressionProvider>();
+    opts.Providers.Add<GzipCompressionProvider>();
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(opts => opts.Level = CompressionLevel.Fastest);
+builder.Services.Configure<GzipCompressionProviderOptions>(opts => opts.Level = CompressionLevel.SmallestSize);
+
+// ── Memory Cache (for sitemap) ────────────────────────────────────────────────
+builder.Services.AddMemoryCache();
 
 // ── Application Services ──────────────────────────────────────────────────────
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -168,7 +183,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseResponseCompression();
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 app.UseCors("CreolivePolicy");
 app.UseRateLimiter();
 app.UseAuthentication();

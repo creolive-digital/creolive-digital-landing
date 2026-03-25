@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lighthouse Report — CREOLIVE DIGITAL</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; color: #1e293b; }
+    h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.25rem; }
+    .subtitle { color: #6b7280; margin-bottom: 2rem; }
+    .scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .score-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.25rem; text-align: center; }
+    .score-value { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
+    .score-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; }
+    .green  { color: #16a34a; }
+    .orange { color: #ea580c; }
+    .note { background: #fef9c3; border: 1px solid #fde047; border-radius: 8px; padding: 1rem; font-size: 0.875rem; }
+    .note strong { display: block; margin-bottom: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>Lighthouse Report</h1>
+  <p class="subtitle">CREOLIVE DIGITAL — creolive.digital — Pending live deployment audit</p>
+
+  <div class="scores">
+    <div class="score-card">
+      <div class="score-value orange">—</div>
+      <div class="score-label">Performance</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value orange">—</div>
+      <div class="score-label">Accessibility</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value orange">—</div>
+      <div class="score-label">Best Practices</div>
+    </div>
+    <div class="score-card">
+      <div class="score-value orange">—</div>
+      <div class="score-label">SEO</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Pending Production Audit</strong>
+    This report will be updated with live Lighthouse scores after deployment to
+    <code>https://creolive.digital</code>.
+    Run: <code>lighthouse https://creolive.digital --output html --output-path ./docs/lighthouse-report.html</code>
+  </div>
+
+  <h2 style="margin-top:2rem;">Optimisations Implemented</h2>
+  <ul style="line-height:1.8;">
+    <li>Angular lazy loading — admin module excluded from initial bundle</li>
+    <li>Response compression (Brotli + Gzip) on ASP.NET Core API</li>
+    <li>Output hashing enabled — long-term cache headers safe to use</li>
+    <li>Preconnect hints for Google Fonts and CDN</li>
+    <li>WebP image conversion on upload via SixLabors.ImageSharp</li>
+    <li>400px thumbnail variants generated server-side</li>
+    <li>SEO meta tags, Open Graph, Twitter Cards on all public pages</li>
+    <li>JSON-LD structured data: Organization, Article, LocalBusiness</li>
+    <li>Dynamic sitemap.xml with 5-minute cache</li>
+    <li>robots.txt disallowing /admin/ and /api/</li>
+  </ul>
+</body>
+</html>
