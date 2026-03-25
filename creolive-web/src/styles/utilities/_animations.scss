@@ -71,8 +71,8 @@
   animation: pulse 2s var(--ease-default) infinite;
 }
 
-// ── Scroll-reveal (applied via IntersectionObserver in component) ─────────────
-
+// ── Scroll-reveal (applied via RevealDirective) ───────────────────────────────
+// Legacy class-based reveal (still used in some components)
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -80,13 +80,46 @@
     opacity var(--duration-crawl) var(--ease-out),
     transform var(--duration-crawl) var(--ease-out);
 
-  &.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  &.visible { opacity: 1; transform: translateY(0); }
 }
 
-// ── Stagger delays (for child elements) ──────────────────────────────────────
+// RevealDirective variant classes
+$_transition: var(--duration-crawl, 0.6s) var(--ease-out, ease-out);
+
+.reveal-fadeInUp {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity $_transition, transform $_transition;
+  &.revealed { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-fadeInLeft {
+  opacity: 0; transform: translateX(-30px);
+  transition: opacity $_transition, transform $_transition;
+  &.revealed { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-fadeInRight {
+  opacity: 0; transform: translateX(30px);
+  transition: opacity $_transition, transform $_transition;
+  &.revealed { opacity: 1; transform: translateX(0); }
+}
+
+.reveal-scaleIn {
+  opacity: 0; transform: scale(0.92);
+  transition: opacity $_transition, transform $_transition;
+  &.revealed { opacity: 1; transform: scale(1); }
+}
+
+.reveal-staggerChildren {
+  // Container itself is always visible; children animate
+  .stagger-child {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity $_transition, transform $_transition;
+  }
+  &.revealed .stagger-child { opacity: 1; transform: translateY(0); }
+}
+
+// ── Stagger delays (legacy — for child elements) ──────────────────────────────
 
 @for $i from 1 through 8 {
   .stagger-#{$i} { transition-delay: #{($i - 1) * 80}ms; }
@@ -96,7 +129,14 @@
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
+  [class*='reveal-'],
   [class*='animate-'] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .stagger-child {
     animation: none !important;
     transition: none !important;
     opacity: 1 !important;
