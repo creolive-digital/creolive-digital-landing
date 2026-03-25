@@ -1,0 +1,16 @@
+// ── Dark Theme ────────────────────────────────────────────────────────────────
+
+:root[data-theme='dark'] {
+  --bg-base:        #0D1117;
+  --bg-surface:     #161B22;
+  --bg-elevated:    #21262D;
+  --bg-overlay:     #2D333B;
+
+  --text-primary:   #F0F6FC;
+  --text-secondary: #8B949E;
+  --text-muted:     #6E7681;
+  --text-inverse:   #0D1117;
+
+  --border-default: #30363D;
+  --border-strong:  #484F58;
+}

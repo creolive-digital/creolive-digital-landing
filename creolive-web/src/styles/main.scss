@@ -1,16 +1,29 @@
-// ── Global Entry Point ──────────────────────────────────────────────────────
-// All global SCSS imports are orchestrated from this file.
-// Design tokens, utilities, and base resets will be added in US-01-02 / US-02-01.
+// ── Global Stylesheet Entry Point ────────────────────────────────────────────
+// Import order: reset → tokens → themes → layout → (components & utilities added in later stories)
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@use 'reset';
+@use 'tokens';
+@use 'themes/light';
+@use 'themes/dark';
+@use 'layout/breakpoints';
+
+// ── Base Styles ──────────────────────────────────────────────────────────────
+// Applied once tokens and themes are loaded.
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  transition:
+    background-color var(--duration-moderate) var(--ease-default),
+    color var(--duration-moderate) var(--ease-default);
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation-duration: 1ms !important;
+  }
 }

@@ -1,0 +1,16 @@
+// ── Light Theme ───────────────────────────────────────────────────────────────
+
+:root[data-theme='light'] {
+  --bg-base:        #FFFFFF;
+  --bg-surface:     #F5F7FA;
+  --bg-elevated:    #FFFFFF;
+  --bg-overlay:     #EEF2F7;
+
+  --text-primary:   #0D1117;
+  --text-secondary: #4A5568;
+  --text-muted:     #718096;
+  --text-inverse:   #FFFFFF;
+
+  --border-default: #E2E8F0;
+  --border-strong:  #CBD5E0;
+}
