@@ -1,90 +1,102 @@
-# Creolive Digital — Company Website
+# CREOLIVE DIGITAL — Company Website
 
 > **Where Imagination Becomes Real**
 >
-> Full-stack Angular 21 + ASP.NET Core 9 company landing page with admin CMS.
+> Full-stack company landing page & admin CMS built with Angular 21 + ASP.NET Core 9.
 
 ---
 
-## Project Overview
+## Overview
 
 | Layer | Technology | Location |
 |-------|-----------|----------|
 | Frontend | Angular 21 (Standalone, Signals) | `creolive-web/` |
 | Backend | ASP.NET Core 9 Web API (Clean Architecture) | `CreoliveDigital/` |
-| Database | MS SQL Server 2022 | Managed by EF Core migrations |
-| Reverse Proxy | Nginx | Production only |
+| Database | MS SQL Server 2022 | EF Core migrations |
+| Deployment | Nginx + Let's Encrypt on Contabo VPS | `deploy/` |
+
+---
+
+## Features
+
+### Public Site
+- **Landing page** — Hero, Services, Portfolio, Testimonials, Blog preview, Contact form
+- **Blog** — Tag filtering, load-more pagination, full post detail with related articles
+- **SEO** — Meta tags, Open Graph, Twitter Cards, JSON-LD structured data, sitemap.xml
+
+### Admin Panel (`/admin`)
+- Dashboard with lead stats and quick actions
+- Navigation Manager — drag-and-drop reorder, visibility toggles
+- Services Manager — full CRUD with drag-and-drop sort
+- Portfolio Manager — items + categories + gallery images
+- Testimonials Manager — interactive star ratings, drag-and-drop sort
+- Social Media Manager — bulk URL updates per platform
+- Site Settings — 4-tab form (General, Hero, Contact Info, Stats)
+- Blog Manager — post editor, draft/publish toggle, tag management
+- Leads Manager — filter, search, bulk actions, CSV export, email notifications
+- File Upload — drag-and-drop, progress bar, server-side WebP conversion
 
 ---
 
 ## Prerequisites
 
-| Tool | Minimum Version |
-|------|----------------|
+| Tool | Version |
+|------|---------|
 | Node.js | 22 LTS |
-| Angular CLI | 21.x (`npm i -g @angular/cli@21`) |
+| Angular CLI | `npm i -g @angular/cli@21` |
 | .NET SDK | 9.0+ |
-| MS SQL Server | 2022 (local) or Express |
-| dotnet-ef | Latest (`dotnet tool install -g dotnet-ef`) |
+| MS SQL Server | 2022 / Express |
+| dotnet-ef | `dotnet tool install -g dotnet-ef` |
 
 ---
 
-## Local Setup — Backend
+## Local Development
+
+### Backend
 
 ```bash
-# 1. Navigate to the API project
 cd CreoliveDigital
 
-# 2. Create appsettings.Development.json (see Environment Variables section)
-# This file is gitignored — create it manually from the template below.
-
-# 3. Apply database migrations
+# Apply migrations
 dotnet ef database update \
   --project src/CreoliveDigital.Infrastructure \
   --startup-project src/CreoliveDigital.API
 
-# 4. Run the API
-cd src/CreoliveDigital.API
-dotnet run
-# API available at: http://localhost:5000
-# Swagger UI at:   http://localhost:5000/swagger
+# Run API — http://localhost:5000
+# Swagger UI — http://localhost:5000/swagger
+cd src/CreoliveDigital.API && dotnet run
 ```
 
----
-
-## Local Setup — Frontend
+### Frontend
 
 ```bash
-# 1. Navigate to the Angular project
 cd creolive-web
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the dev server
-ng serve
-# App available at: http://localhost:4200
+ng serve        # http://localhost:4200
 ```
 
 ---
 
-## Environment Variables
+## Configuration
 
-Create `CreoliveDigital/src/CreoliveDigital.API/appsettings.Development.json` with:
+Create `CreoliveDigital/src/CreoliveDigital.API/appsettings.Development.json` (gitignored):
 
 ```json
 {
   "ConnectionStrings": {
-    "DefaultConnection": "<your-sql-server-connection-string>"
+    "DefaultConnection": "Server=localhost;Database=CreoliveDigital;Trusted_Connection=True;Encrypt=False;"
   },
   "Jwt": {
-    "SecretKey": "<min-32-char-secret-key>"
+    "Key": "YOUR_MIN_32_CHAR_SECRET_KEY_HERE",
+    "Issuer": "https://localhost:5000",
+    "Audience": "https://localhost:4200"
   },
   "Smtp": {
-    "Host": "<smtp-host>",
+    "Host": "localhost",
     "Port": 587,
-    "Username": "<smtp-username>",
-    "Password": "<smtp-password>"
+    "Username": "",
+    "Password": "",
+    "From": "noreply@creolive.digital"
   },
   "Cors": {
     "AllowedOrigins": ["http://localhost:4200"]
@@ -92,63 +104,76 @@ Create `CreoliveDigital/src/CreoliveDigital.API/appsettings.Development.json` wi
 }
 ```
 
-| Variable | Description |
-|----------|-------------|
-| `ConnectionStrings:DefaultConnection` | MS SQL Server connection string |
-| `Jwt:SecretKey` | HS256 signing key — min 32 characters |
-| `Smtp:Host` | SMTP server hostname |
-| `Smtp:Port` | SMTP port (587 for TLS) |
-| `Smtp:Username` | SMTP authentication username |
-| `Smtp:Password` | SMTP authentication password |
-
 ---
 
-## Branch Strategy
+## Default Admin Credentials (Development Only)
 
-| Branch | Purpose |
-|--------|---------|
-| `main` | Production-ready code only — protected |
-| `develop` | Integration branch — PRs merge here first |
-| `feature/EPIC-XX-description` | Feature development branches |
-
----
-
-## Commit Convention
-
-```
-[EPIC-XX] type: short description
-
-Types: feat / fix / chore / docs
-```
-
-**Examples:**
-```
-[EPIC-01] feat: scaffold Angular project with standalone architecture
-[EPIC-03] feat: implement hero section component
-[EPIC-04] fix: correct JWT refresh token rotation logic
-```
-
----
-
-## Default Admin Credentials (Development)
-
-> Change these immediately in production.
+> **Change these immediately in production.**
 
 | Field | Value |
 |-------|-------|
 | Username | `admin` |
 | Password | `Admin@123!` |
-| Email | `admin@creolive.digital` |
 
 ---
 
-## Health Check
+## Deployment
 
-```bash
-curl http://localhost:5000/health
-# → 200 OK {"status":"Healthy"}
+See `deploy/` for step-by-step scripts:
+
+| Script | Purpose |
+|--------|---------|
+| `01-vps-setup.sh` | Ubuntu 22.04 VPS hardening + .NET / Nginx install |
+| `02-mssql-setup.sh` | MS SQL Server 2022 install and database creation |
+| `03-api-deploy.sh` | Publish API + register systemd service |
+| `04-frontend-deploy.sh` | Production Angular build + rsync to server |
+| `05-nginx.conf` | Nginx site config — HTTP/2, Gzip, SSL, SPA routing |
+| `06-ssl-setup.sh` | Let's Encrypt SSL certificate via Certbot |
+| `07-deploy-update.sh` | Routine update (pull → migrate → publish → restart) |
+| `08-smoke-test.sh` | Post-deploy health checks against production URL |
+
+---
+
+## Project Structure
+
+```
+creolive-digital-landing/
+├── creolive-web/                   # Angular 21 frontend
+│   └── src/app/
+│       ├── core/                   # Guards, interceptors, services
+│       ├── features/
+│       │   ├── admin/              # Admin panel (lazy loaded)
+│       │   └── public/             # Public landing page & blog
+│       └── shared/                 # Reusable UI components
+├── CreoliveDigital/                # ASP.NET Core 9 backend
+│   └── src/
+│       ├── CreoliveDigital.Domain/         # Entities, exceptions
+│       ├── CreoliveDigital.Application/    # DTOs, interfaces, validators
+│       ├── CreoliveDigital.Infrastructure/ # EF Core, services, migrations
+│       └── CreoliveDigital.API/            # Controllers, middleware
+├── deploy/                         # Server setup & deployment scripts
+└── docs/                           # Progress tracker, user stories, design docs
 ```
 
 ---
 
-*Built with Angular 21 · ASP.NET Core 9 · MS SQL Server 2022*
+## Tech Stack
+
+- **Angular 21** — Standalone components, Signals, CDK DragDrop, Reactive Forms
+- **ASP.NET Core 9** — Clean Architecture, JWT auth, FluentValidation, Rate limiting
+- **Entity Framework Core 9** — Code-first migrations, MS SQL Server provider
+- **SixLabors.ImageSharp** — WebP image conversion and thumbnail generation
+- **MailKit** — SMTP email notifications for new leads
+- **CsvHelper** — Lead data export to CSV
+- **Nginx** — Reverse proxy, Gzip/Brotli compression, HTTP/2, SSL termination
+- **Let's Encrypt** — Free auto-renewing SSL certificates via Certbot
+
+---
+
+## License
+
+See [LICENSE.md](LICENSE.md) — MIT License
+
+---
+
+*Built by [CREOLIVE DIGITAL](https://creolive.digital)*

@@ -1,4 +1,4 @@
-# ── Node / Angular ───────────────────────────────────────────────────────────
+# ── Node / Angular ────────────────────────────────────────────────────────────
 node_modules/
 dist/
 .angular/
@@ -6,6 +6,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.tgz
+.npm
+.pnpm-store/
+package-lock.json.bak
 
 # ── .NET / C# ─────────────────────────────────────────────────────────────────
 bin/
@@ -14,20 +17,50 @@ obj/
 *.suo
 .vs/
 *.vsidx
+*.vspscc
 *.tmp
 publish/
 TestResults/
 *.trx
 *.coverage
+*.coveragexml
+.idea/
+*.ncrunchproject
 
-# ── Secrets — never commit ────────────────────────────────────────────────────
+# ── Secrets — NEVER commit these ─────────────────────────────────────────────
 .env
 .env.*
 appsettings.Development.json
 appsettings.Production.json
 appsettings.Staging.json
+/etc/creolive/api.env
+**/secrets.json
+**/*.pfx
+**/*.p12
+
+# ── Uploads (user-generated files — stored on server, not in repo) ───────────
+**/wwwroot/uploads/
 
 # ── OS ────────────────────────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
+._*
 Thumbs.db
 desktop.ini
+ehthumbs.db
+
+# ── Editor ───────────────────────────────────────────────────────────────────
+*.swp
+*.swo
+*~
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
+*.pid
+
+# ── Claude Code ───────────────────────────────────────────────────────────────
+.claude/
