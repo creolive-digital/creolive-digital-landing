@@ -6,13 +6,14 @@ import { PortfolioSectionComponent } from './sections/portfolio/portfolio-sectio
 import { WhyChooseUsSectionComponent } from './sections/why-choose-us/why-choose-us-section.component';
 import { TestimonialsSectionComponent } from './sections/testimonials/testimonials-section.component';
 import { BlogPreviewSectionComponent } from './sections/blog-preview/blog-preview-section.component';
+import { ContactSectionComponent } from './sections/contact/contact-section.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { NavService } from '../../core/services/nav.service';
 
 @Component({
   selector: 'app-public-layout',
   standalone: true,
-  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent],
+  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent, ContactSectionComponent],
   template: `
     <app-navbar [navItems]="navService.navItems()" />
     <main>
@@ -23,7 +24,8 @@ import { NavService } from '../../core/services/nav.service';
       <app-why-choose-us-section />
       <app-testimonials-section />
       <app-blog-preview-section />
-      <!-- Contact and Footer will be added in subsequent stories -->
+      <app-contact-section />
+      <!-- Footer will be added in subsequent story -->
     </main>
   `,
   styles: [`
