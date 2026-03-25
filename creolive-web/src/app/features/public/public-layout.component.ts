@@ -8,13 +8,14 @@ import { TestimonialsSectionComponent } from './sections/testimonials/testimonia
 import { BlogPreviewSectionComponent } from './sections/blog-preview/blog-preview-section.component';
 import { ContactSectionComponent } from './sections/contact/contact-section.component';
 import { FooterComponent } from '../../shared/components/footer/footer.component';
+import { MobileStickyCTAComponent } from '../../shared/components/mobile-sticky-cta/mobile-sticky-cta.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { NavService } from '../../core/services/nav.service';
 
 @Component({
   selector: 'app-public-layout',
   standalone: true,
-  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent, ContactSectionComponent, FooterComponent],
+  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent, ContactSectionComponent, FooterComponent, MobileStickyCTAComponent],
   template: `
     <app-navbar [navItems]="navService.navItems()" />
     <main>
@@ -28,6 +29,7 @@ import { NavService } from '../../core/services/nav.service';
       <app-contact-section />
     </main>
     <app-footer />
+    <app-mobile-sticky-cta />
   `,
   styles: [`
     main { padding-top: 72px; }
