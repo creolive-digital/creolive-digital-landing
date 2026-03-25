@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { NgIf } from '@angular/common';
 import { LucideAngularModule, Eye, EyeOff } from 'lucide-angular';
 import { AuthService } from '../../../core/services/auth.service';
@@ -86,6 +86,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 export class LoginComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
 
   readonly form = this.fb.group({
@@ -122,7 +123,8 @@ export class LoginComponent {
       next: (res) => {
         this.loading.set(false);
         if (res.success) {
-          void this.router.navigate(['/admin/dashboard']);
+          const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/admin/dashboard';
+          void this.router.navigateByUrl(returnUrl);
         } else {
           this.errorMessage.set(res.message ?? 'Invalid username or password');
         }
