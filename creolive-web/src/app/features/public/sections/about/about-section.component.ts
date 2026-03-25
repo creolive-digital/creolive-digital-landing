@@ -67,7 +67,7 @@ import { SkeletonComponent } from '../../../../shared/components/skeleton/skelet
         <div class="about__visual" appReveal [revealThreshold]="0.1">
           <div class="about__image-frame">
             <img
-              src="images/about-illustration.png"
+              src="images/about-illustration.svg"
               alt="CREOLIVE DIGITAL team collaboration"
               class="about__image"
               loading="lazy"

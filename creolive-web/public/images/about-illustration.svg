@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 540" role="img" aria-labelledby="title desc">
+  <title id="title">Creolive Digital illustration</title>
+  <desc id="desc">Abstract illustration representing digital strategy, design, and growth.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071a2d" />
+      <stop offset="100%" stop-color="#0d5cab" />
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+  <rect width="480" height="540" rx="36" fill="url(#bg)" />
+  <circle cx="95" cy="110" r="54" fill="#12d6a0" fill-opacity="0.18" />
+  <circle cx="390" cy="120" r="68" fill="#ffffff" fill-opacity="0.08" />
+  <circle cx="380" cy="430" r="92" fill="#12d6a0" fill-opacity="0.14" />
+  <rect x="52" y="82" width="376" height="376" rx="28" fill="url(#card)" stroke="#ffffff" stroke-opacity="0.16" />
+  <rect x="88" y="128" width="304" height="188" rx="20" fill="#08111d" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.1" />
+  <rect x="118" y="162" width="82" height="82" rx="16" fill="#12d6a0" fill-opacity="0.92" />
+  <path d="M240 252l36-52 28 34 40-58" fill="none" stroke="#12d6a0" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" />
+  <circle cx="240" cy="252" r="8" fill="#ffffff" />
+  <circle cx="276" cy="200" r="8" fill="#ffffff" />
+  <circle cx="304" cy="234" r="8" fill="#ffffff" />
+  <circle cx="344" cy="176" r="8" fill="#ffffff" />
+  <rect x="88" y="342" width="128" height="76" rx="18" fill="#ffffff" fill-opacity="0.14" />
+  <rect x="234" y="342" width="158" height="76" rx="18" fill="#ffffff" fill-opacity="0.1" />
+  <rect x="110" y="364" width="84" height="10" rx="5" fill="#ffffff" fill-opacity="0.84" />
+  <rect x="110" y="384" width="56" height="10" rx="5" fill="#12d6a0" fill-opacity="0.9" />
+  <rect x="258" y="364" width="110" height="10" rx="5" fill="#ffffff" fill-opacity="0.84" />
+  <rect x="258" y="384" width="82" height="10" rx="5" fill="#12d6a0" fill-opacity="0.9" />
+  <text x="88" y="494" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="2">CREOLIVE DIGITAL</text>
+</svg>

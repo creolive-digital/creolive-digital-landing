@@ -27,7 +27,7 @@ export interface NavItem {
         <!-- Logo -->
         <a href="#" class="navbar__logo" aria-label="Creolive Digital — home" (click)="scrollTop($event)">
           <img
-            [src]="isDark() ? 'images/logo-full.png' : 'images/logo-full-l.png'"
+            src="images/logo-full.png"
             alt="Creolive Digital"
             class="navbar__logo-img"
             width="140"
@@ -95,7 +95,7 @@ export interface NavItem {
     >
       <div class="drawer__header">
         <img
-          [src]="isDark() ? 'images/logo-full.png' : 'images/logo-full-l.png'"
+          src="images/logo-full.png"
           alt="Creolive Digital"
           class="drawer__logo"
           width="120"

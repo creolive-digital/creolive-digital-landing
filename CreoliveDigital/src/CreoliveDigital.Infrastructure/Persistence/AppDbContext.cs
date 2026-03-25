@@ -115,7 +115,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // ── Seed Data ──────────────────────────────────────────────────────
         // BCrypt hash of "Admin@123!" with work factor 12
         // Change this password immediately after first login in production.
-        const string seedPasswordHash = "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LeuZxMBjOTMc6pUAu";
+        const string seedPasswordHash = "$2a$12$RdYms/8qh8Ue.wbn/5i.CO1JEXFb8r56J0H3mOlQkgUnaEy5doy3e";
 
         modelBuilder.Entity<Admin>().HasData(new Admin
         {
