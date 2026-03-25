@@ -7,13 +7,14 @@ import { WhyChooseUsSectionComponent } from './sections/why-choose-us/why-choose
 import { TestimonialsSectionComponent } from './sections/testimonials/testimonials-section.component';
 import { BlogPreviewSectionComponent } from './sections/blog-preview/blog-preview-section.component';
 import { ContactSectionComponent } from './sections/contact/contact-section.component';
+import { FooterComponent } from '../../shared/components/footer/footer.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { NavService } from '../../core/services/nav.service';
 
 @Component({
   selector: 'app-public-layout',
   standalone: true,
-  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent, ContactSectionComponent],
+  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent, ServicesSectionComponent, PortfolioSectionComponent, WhyChooseUsSectionComponent, TestimonialsSectionComponent, BlogPreviewSectionComponent, ContactSectionComponent, FooterComponent],
   template: `
     <app-navbar [navItems]="navService.navItems()" />
     <main>
@@ -25,8 +26,8 @@ import { NavService } from '../../core/services/nav.service';
       <app-testimonials-section />
       <app-blog-preview-section />
       <app-contact-section />
-      <!-- Footer will be added in subsequent story -->
     </main>
+    <app-footer />
   `,
   styles: [`
     main { padding-top: 72px; }
