@@ -57,6 +57,24 @@ export const ADMIN_ROUTES: Routes = [
           import('./settings/settings.component').then(m => m.SiteSettingsComponent),
       },
       {
+        path: 'blog',
+        data: { title: 'Blog Posts' },
+        loadComponent: () =>
+          import('./blog/blog-list.component').then(m => m.BlogListAdminComponent),
+      },
+      {
+        path: 'blog/new',
+        data: { title: 'New Post' },
+        loadComponent: () =>
+          import('./blog/blog-edit.component').then(m => m.BlogEditAdminComponent),
+      },
+      {
+        path: 'blog/:id/edit',
+        data: { title: 'Edit Post' },
+        loadComponent: () =>
+          import('./blog/blog-edit.component').then(m => m.BlogEditAdminComponent),
+      },
+      {
         path: 'leads',
         data: { title: 'Leads' },
         loadComponent: () =>

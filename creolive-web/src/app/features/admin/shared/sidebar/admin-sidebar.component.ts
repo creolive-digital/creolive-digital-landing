@@ -2,7 +2,7 @@ import { Component, inject, HostListener } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideAngularModule, LucideIconData,
   LayoutDashboard, Navigation, Briefcase, Image, MessageSquareQuote,
-  Share2, Settings, Inbox, ChevronLeft, ChevronRight, X } from 'lucide-angular';
+  Share2, Settings, Inbox, ChevronLeft, ChevronRight, X, BookOpen } from 'lucide-angular';
 import { LayoutService } from '../layout.service';
 
 interface NavItem {
@@ -267,6 +267,7 @@ export class AdminSidebarComponent {
     { label: 'Testimonials', icon: MessageSquareQuote,    route: '/admin/testimonials' },
     { label: 'Social Media', icon: Share2,                route: '/admin/social-media' },
     { label: 'Site Settings',icon: Settings,              route: '/admin/settings' },
+    { label: 'Blog',         icon: BookOpen,              route: '/admin/blog' },
     { label: 'Leads',        icon: Inbox,                 route: '/admin/leads' },
   ];
 
