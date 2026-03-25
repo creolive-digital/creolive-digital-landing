@@ -255,9 +255,17 @@ export class ContactSectionComponent implements OnInit {
       return;
     }
     this.submitting.set(true);
+    const v = this.form.value;
+    const contactMap: Record<string, string> = { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp' };
     const payload = {
-      ...this.form.value,
-      honeypot: (document.querySelector('.contact__honeypot') as HTMLInputElement)?.value ?? '',
+      fullName:         v.fullName,
+      email:            v.email,
+      phone:            v.phone ?? '',
+      serviceId:        v.serviceId ? Number(v.serviceId) : null,
+      budgetRange:      v.budget ?? '',
+      message:          v.message,
+      preferredContact: contactMap[v.contactMethod ?? ''] ?? 'Email',
+      website:          (document.querySelector('.contact__honeypot') as HTMLInputElement)?.value ?? '',
     };
     this.api.post('/contact', payload).subscribe({
       next: () => {
