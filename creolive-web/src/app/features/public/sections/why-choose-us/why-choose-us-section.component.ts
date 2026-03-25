@@ -32,7 +32,7 @@ const VALUE_PROPS: ValueProp[] = [
           <div class="why__stat-grid">
             <div class="why__stat">
               <div class="why__stat-value">
-                <span [appCounter]="settings.settings()?.statProjectsDone ?? 120"></span>
+                <span [appCounter]="settings.settings()?.projectsCount ?? 120"></span>
                 <span class="why__stat-plus">+</span>
               </div>
               <p class="why__stat-label">Projects Delivered</p>
@@ -40,7 +40,7 @@ const VALUE_PROPS: ValueProp[] = [
 
             <div class="why__stat">
               <div class="why__stat-value">
-                <span [appCounter]="settings.settings()?.statHappyClients ?? 85"></span>
+                <span [appCounter]="settings.settings()?.clientsCount ?? 85"></span>
                 <span class="why__stat-plus">+</span>
               </div>
               <p class="why__stat-label">Happy Clients</p>
@@ -48,7 +48,7 @@ const VALUE_PROPS: ValueProp[] = [
 
             <div class="why__stat">
               <div class="why__stat-value">
-                <span [appCounter]="settings.settings()?.statYearsExperience ?? 8"></span>
+                <span [appCounter]="settings.settings()?.yearsExperience ?? 8"></span>
                 <span class="why__stat-plus">+</span>
               </div>
               <p class="why__stat-label">Years Experience</p>

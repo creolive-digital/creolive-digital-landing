@@ -72,7 +72,7 @@ namespace CreoliveDigital.Infrastructure.Persistence.Migrations
                             Id = 1,
                             CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             Email = "admin@creolive.digital",
-                            PasswordHash = "$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LeuZxMBjOTMc6pUAu",
+                            PasswordHash = "$2a$12$RdYms/8qh8Ue.wbn/5i.CO1JEXFb8r56J0H3mOlQkgUnaEy5doy3e",
                             Username = "admin"
                         });
                 });

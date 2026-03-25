@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { NgFor, NgClass } from '@angular/common';
+import { NgFor, NgIf, NgClass } from '@angular/common';
 import {
   LucideAngularModule,
   CheckCircle, XCircle, Info, AlertTriangle, X,
@@ -9,7 +9,7 @@ import { ToastService, Toast, ToastType } from '../../../core/services/toast.ser
 @Component({
   selector: 'app-toast-container',
   standalone: true,
-  imports: [NgFor, NgClass, LucideAngularModule],
+  imports: [NgFor, NgIf, NgClass, LucideAngularModule],
   template: `
     <div class="toast-container" aria-live="polite" aria-atomic="false">
       <div

@@ -1,5 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { Component, inject, OnInit, computed } from '@angular/core';
+import { NgIf, NgStyle } from '@angular/common';
 import { LucideAngularModule, ChevronDown } from 'lucide-angular';
 import { SiteSettingsService } from '../../../../core/services/site-settings.service';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
@@ -9,9 +9,9 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [NgIf, LucideAngularModule, ButtonComponent, SkeletonComponent, CounterDirective],
+  imports: [NgIf, NgStyle, LucideAngularModule, ButtonComponent, SkeletonComponent, CounterDirective],
   template: `
-    <section class="hero" id="home" aria-label="Hero">
+    <section class="hero" id="home" aria-label="Hero" [ngStyle]="heroBg()">
       <!-- Geometric background shapes -->
       <div class="hero__shapes" aria-hidden="true">
         <div class="hero__shape hero__shape--1"></div>
@@ -30,7 +30,7 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
 
       <div class="hero__content">
         <!-- Eyebrow -->
-        <div class="hero__eyebrow reveal">
+        <div class="hero__eyebrow">
           <span class="hero__eyebrow-badge">AI-Powered Digital Agency</span>
         </div>
 
@@ -40,18 +40,18 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
           <app-skeleton width="55%" height="64px" variant="text" />
         </div>
         <ng-template #headline>
-          <h1 class="hero__headline reveal stagger-1">
-            {{ settings.settings()?.tagline || 'We Build Digital Experiences That Drive Growth' }}
+          <h1 class="hero__headline">
+            {{ settings.settings()?.heroHeadline || 'We Build Digital Experiences That Drive Growth' }}
           </h1>
         </ng-template>
 
         <!-- Sub-headline -->
-        <p *ngIf="!settings.loading()" class="hero__sub reveal stagger-2">
-          {{ settings.settings()?.subHeadline || 'From AI-powered web apps to conversion-optimised designs — CREOLIVE DIGITAL turns your vision into a digital powerhouse.' }}
+        <p *ngIf="!settings.loading()" class="hero__sub">
+          {{ settings.settings()?.heroSubheadline || 'From AI-powered web apps to conversion-optimised designs — CREOLIVE DIGITAL turns your vision into a digital powerhouse.' }}
         </p>
 
         <!-- CTAs -->
-        <div class="hero__ctas reveal stagger-3">
+        <div class="hero__ctas">
           <app-button
             variant="primary"
             size="lg"
@@ -66,11 +66,11 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
         </div>
 
         <!-- Stats bar -->
-        <div class="hero__stats reveal stagger-4" *ngIf="!settings.loading()">
+        <div class="hero__stats" *ngIf="!settings.loading()">
           <div class="hero__stat">
             <span
               class="hero__stat-value"
-              [appCounter]="settings.settings()?.statProjectsDone ?? 120"
+              [appCounter]="settings.settings()?.projectsCount ?? 120"
             ></span>
             <span class="hero__stat-suffix">+</span>
             <span class="hero__stat-label">Projects Done</span>
@@ -79,7 +79,7 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
           <div class="hero__stat">
             <span
               class="hero__stat-value"
-              [appCounter]="settings.settings()?.statHappyClients ?? 85"
+              [appCounter]="settings.settings()?.clientsCount ?? 85"
             ></span>
             <span class="hero__stat-suffix">+</span>
             <span class="hero__stat-label">Happy Clients</span>
@@ -88,7 +88,7 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
           <div class="hero__stat">
             <span
               class="hero__stat-value"
-              [appCounter]="settings.settings()?.statYearsExperience ?? 8"
+              [appCounter]="settings.settings()?.yearsExperience ?? 8"
             ></span>
             <span class="hero__stat-suffix">+</span>
             <span class="hero__stat-label">Years Experience</span>
@@ -110,6 +110,18 @@ import { CounterDirective } from '../../../../shared/directives/counter.directiv
 export class HeroSectionComponent implements OnInit {
   readonly settings = inject(SiteSettingsService);
   readonly chevronDown = ChevronDown;
+
+  readonly heroBg = computed(() => {
+    const s = this.settings.settings();
+    if (s?.heroBgStyle === 'image' && s.heroBgImageUrl) {
+      return {
+        'background-image': `url('${s.heroBgImageUrl}')`,
+        'background-size': 'cover',
+        'background-position': 'center',
+      };
+    }
+    return {};
+  });
 
   ngOnInit(): void {
     this.settings.load();
