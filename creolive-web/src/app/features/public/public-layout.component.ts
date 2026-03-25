@@ -1,16 +1,18 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { HeroSectionComponent } from './sections/hero/hero-section.component';
+import { AboutSectionComponent } from './sections/about/about-section.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { NavService } from '../../core/services/nav.service';
 
 @Component({
   selector: 'app-public-layout',
   standalone: true,
-  imports: [NavbarComponent, HeroSectionComponent],
+  imports: [NavbarComponent, HeroSectionComponent, AboutSectionComponent],
   template: `
     <app-navbar [navItems]="navService.navItems()" />
     <main>
       <app-hero-section />
+      <app-about-section />
       <!-- Additional sections will be added in subsequent stories -->
     </main>
   `,

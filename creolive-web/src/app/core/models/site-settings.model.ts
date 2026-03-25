@@ -7,4 +7,8 @@ export interface SiteSettings {
   statYearsExperience: number;
   metaDescription: string;
   logoUrl: string;
+  aboutTitle?: string;
+  aboutBody?: string;
+  missionStatement?: string;
+  visionStatement?: string;
 }
