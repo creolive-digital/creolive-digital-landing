@@ -217,7 +217,19 @@
 // ── DATA ─────────────────────────────────────────────────────────────────────
 
 const pushLog = [
-  // newest push first — populated by push-to-github skill
+  {
+    date: '2026-03-25 20:44 +0530',
+    commits: ['1d3ae2b','bebb59b','f019498','c1154c8','efc9207','d2cb5ca','e66dace','733ed06','b151e73','96c23c5','b27159b','f8e7f1f','838a2e6','527e690','e268e03','220ab4b','011bb2d','20a386c','40f3ff4','4d65e50','38426db','26b7c62','1fd697f','f492992','7da3bff','567d178','6e2a853','8b017f4','127e023','a4cb185','9c6f747','3520b00','84730dd','b80519e','2f32da6','d9fd55e','add68fc','1c00a0b','3988806','d858b9a','1b7527a','e8e22da','f37a739','d65c6a4','b40cffd','6c8dbd4','9032039','05f2482','1a52c51','23d29e0','14619b2'],
+    summary: 'Initial push — full project (51 commits): Angular 21 + ASP.NET Core 9 company website',
+    bullets: [
+      '<code>creolive-web/</code> — Angular 21 frontend: landing page, blog, admin panel (68 user stories)',
+      '<code>CreoliveDigital/</code> — ASP.NET Core 9 API: Clean Architecture, EF Core, JWT, MailKit, ImageSharp',
+      '<code>deploy/</code> — 8 deployment scripts: VPS, Nginx, SSL, systemd, smoke tests',
+      '<code>docs/</code> — PRD, architecture, design system, 9 epics, 68 user story files, progress tracker',
+      '<code>README.md</code>, <code>LICENSE.md</code>, <code>.gitignore</code> — project root documentation',
+      '<code>data/</code> — brand assets (logo variants, video)',
+    ]
+  },
 ];
 
 const commits = [
@@ -270,6 +282,8 @@ const commits = [
   { n:47, short:'9032039', full:'903203904799e7f24c6b442b22a3f1d066dd9c6c', date:'2026-03-25 18:08', msg:'feat: implement US-08-01–07 — SEO & Performance (meta tags, JSON-LD, sitemap, compression)' },
   { n:48, short:'05f2482', full:'05f2482dd50250a6a811124306e975146311d9ee', date:'2026-03-25 18:11', msg:'feat: implement US-09-01–08 — Deployment & Infrastructure (VPS setup, Nginx, SSL, smoke test)' },
   { n:49, short:'1a52c51', full:'1a52c51baba4c40a8cb602a4a70d1aaf88278803', date:'2026-03-25 20:38', msg:'docs: add README.md, LICENSE.md and update .gitignore' },
+  { n:50, short:'23d29e0', full:'23d29e0fc597ee07367861797014a019089a10ec', date:'2026-03-25 20:43', msg:'docs: add git-commit.html — backfill all 49 commits' },
+  { n:51, short:'14619b2', full:'14619b246a2fbea49c1a592bc13ff91fc6f537d0', date:'2026-03-25 20:44', msg:'docs: add user stories, epics, architecture docs and brand assets' },
 ];
 
 // ── STATS ────────────────────────────────────────────────────────────────────
