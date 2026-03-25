@@ -1,0 +1,121 @@
+.toast-container {
+  position: fixed;
+  top: 88px; // below navbar (72px) + 16px margin
+  right: var(--space-4);
+  z-index: var(--z-toast, 9000);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 360px;
+  max-width: calc(100vw - var(--space-8));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-default);
+  border-left-width: 4px;
+  pointer-events: auto;
+
+  animation: toastSlideIn 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+  &.toast--removing {
+    animation: toastSlideOut 0.2s ease-in forwards;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+  }
+
+  &__message {
+    margin-top: var(--space-1);
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    margin: -2px -2px 0 0;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+
+    &:hover {
+      background-color: var(--bg-overlay);
+      color: var(--text-primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 1px;
+    }
+  }
+
+  // ── Variants ───────────────────────────────────────────────────────────────
+  &--success {
+    border-left-color: var(--color-green);
+    .toast__icon { color: var(--color-green); }
+  }
+
+  &--error {
+    border-left-color: var(--color-red);
+    .toast__icon { color: var(--color-red); }
+  }
+
+  &--info {
+    border-left-color: var(--color-primary);
+    .toast__icon { color: var(--color-primary); }
+  }
+
+  &--warning {
+    border-left-color: #f59e0b;
+    .toast__icon { color: #f59e0b; }
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--space-4)));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(calc(100% + var(--space-4)));
+  }
+}
