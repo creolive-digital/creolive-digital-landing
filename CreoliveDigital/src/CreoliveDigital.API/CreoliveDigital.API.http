@@ -1,0 +1,6 @@
+@CreoliveDigital.API_HostAddress = http://localhost:5208
+
+GET {{CreoliveDigital.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

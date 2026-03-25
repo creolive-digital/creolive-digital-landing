@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CreoliveDigital.API/CreoliveDigital.API.csproj" />
+    <Project Path="src/CreoliveDigital.Application/CreoliveDigital.Application.csproj" />
+    <Project Path="src/CreoliveDigital.Domain/CreoliveDigital.Domain.csproj" />
+    <Project Path="src/CreoliveDigital.Infrastructure/CreoliveDigital.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CreoliveDigital.IntegrationTests/CreoliveDigital.IntegrationTests.csproj" />
+    <Project Path="tests/CreoliveDigital.UnitTests/CreoliveDigital.UnitTests.csproj" />
+  </Folder>
+</Solution>
