@@ -1,13 +1,18 @@
 using System.Text;
 using System.Threading.RateLimiting;
 using CreoliveDigital.API.Middleware;
+using CreoliveDigital.Application.Interfaces;
 using CreoliveDigital.Infrastructure.Persistence;
+using CreoliveDigital.Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// ── Application Services ──────────────────────────────────────────────────────
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 // ── Controllers ───────────────────────────────────────────────────────────────
 builder.Services.AddControllers();
@@ -54,6 +59,7 @@ builder.Services.AddAuthorization();
 // ── Rate Limiting ─────────────────────────────────────────────────────────────
 builder.Services.AddRateLimiter(options =>
 {
+    // Global limiter: 100 req/min per IP
     options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(ctx =>
         RateLimitPartition.GetFixedWindowLimiter(
             ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -65,13 +71,25 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
             }));
 
+    // Named policy for login: 5 req / 5 min per IP
+    options.AddPolicy("auth-login-policy", ctx =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            ctx.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(5),
+                QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+                QueueLimit = 0,
+            }));
+
     options.OnRejected = async (context, _) =>
     {
         context.HttpContext.Response.StatusCode = StatusCodes.Status429TooManyRequests;
         await context.HttpContext.Response.WriteAsJsonAsync(new
         {
             success = false,
-            message = "Too many requests. Please try again later.",
+            message = "Too many login attempts. Please wait 5 minutes before trying again.",
         });
     };
 });
