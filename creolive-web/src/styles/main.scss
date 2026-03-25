@@ -1,0 +1,16 @@
+// ── Global Entry Point ──────────────────────────────────────────────────────
+// All global SCSS imports are orchestrated from this file.
+// Design tokens, utilities, and base resets will be added in US-01-02 / US-02-01.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
