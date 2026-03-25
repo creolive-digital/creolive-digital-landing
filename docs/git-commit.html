@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Commit Log — CREOLIVE DIGITAL</title>
+  <meta name="color-scheme" content="light" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      color-scheme: light;
+      --bg:        #f0f2f5;
+      --surface:   #ffffff;
+      --border:    #e2e5ea;
+      --border-lt: #f0f1f3;
+      --text-hi:   #111318;
+      --text-md:   #374151;
+      --text-lo:   #6b7280;
+      --text-dim:  #9ca3af;
+      --blue:      #1a56db;
+      --blue-bg:   #eff6ff;
+      --blue-bd:   #bfdbfe;
+      --green:     #15803d;
+      --green-bg:  #f0fdf4;
+      --green-bd:  #bbf7d0;
+      --teal:      #003c52;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text-hi);
+      min-height: 100vh; padding: 2.5rem 1.5rem;
+    }
+    .page { max-width: 980px; margin: 0 auto; }
+
+    .report-header {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.75rem 2rem; margin-bottom: 1.5rem;
+      display: flex; align-items: flex-start; gap: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .report-icon {
+      width: 46px; height: 46px; flex-shrink: 0; background: var(--teal);
+      border-radius: 11px; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,60,82,.3);
+    }
+    .report-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .report-title { font-size: 1.25rem; font-weight: 700; color: var(--text-hi); line-height: 1.3; }
+    .report-sub {
+      font-size: 0.82rem; color: var(--text-lo); margin-top: 0.4rem;
+      display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center;
+    }
+    .report-sub span { display: flex; align-items: center; gap: 0.3rem; }
+    .report-sub a { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .report-sub a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-flex; align-items: center;
+      background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd);
+      border-radius: 999px; padding: 2px 10px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em;
+    }
+    .badge.green { background: var(--green-bg); color: var(--green); border-color: var(--green-bd); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.15rem 1.3rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); transition: box-shadow .15s;
+    }
+    .stat-card:hover { box-shadow: 0 3px 10px rgba(0,0,0,.09); }
+    .stat-label { font-size: 0.72rem; font-weight: 700; color: var(--text-lo); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+    .stat-value { font-size: 1.65rem; font-weight: 700; color: var(--text-hi); line-height: 1; }
+    .stat-sub { font-size: 0.74rem; color: var(--text-dim); margin-top: 0.3rem; }
+
+    .section-heading {
+      font-size: 1.05rem; font-weight: 700; color: var(--teal);
+      margin-bottom: 0.75rem; display: flex; align-items: baseline; gap: 0.6rem;
+    }
+    .section-heading small { font-size: 0.75rem; font-weight: 400; color: var(--text-dim); }
+    .section-label {
+      font-size: 0.71rem; font-weight: 700; color: var(--text-lo);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .table-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05); margin-bottom: 1.75rem;
+    }
+    .table-card-header {
+      padding: 0.85rem 1.3rem; border-bottom: 1px solid var(--border-lt);
+      display: flex; align-items: center; justify-content: space-between; background: #fafbfc;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    thead th {
+      background: var(--teal); color: #fff; text-align: left; padding: 0.65rem 1rem;
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--border-lt); transition: background 0.12s; }
+    tbody tr:nth-child(even) td { background: #f8fafc; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover td { background: #eef4ff !important; }
+    td { padding: 0.7rem 1rem; vertical-align: top; }
+
+    .td-n    { color: var(--text-dim); font-size: 0.72rem; font-weight: 600; width: 36px; text-align: center; vertical-align: middle; }
+    .td-hash { font-family: 'Consolas','Courier New',monospace; color: var(--teal); font-size: 0.78rem; white-space: nowrap; width: 80px; font-weight: 700; vertical-align: middle; }
+    .td-sha  { font-family: 'Consolas','Courier New',monospace; color: var(--text-dim); font-size: 0.7rem; white-space: nowrap; vertical-align: middle; }
+    .td-date { color: var(--text-lo); white-space: nowrap; width: 140px; font-size: 0.78rem; vertical-align: middle; }
+    .td-msg  { color: var(--text-md); vertical-align: middle; }
+    .tag {
+      display: inline-block; border-radius: 4px;
+      font-size: 0.68rem; font-weight: 700; padding: 1px 6px;
+      text-transform: lowercase; margin-right: 5px; vertical-align: middle;
+    }
+    .tag-feat  { background: #dcfce7; color: #166534; }
+    .tag-fix   { background: #fef9c3; color: #854d0e; }
+    .tag-docs  { background: #dbeafe; color: #1e40af; }
+    .tag-data  { background: #ede9fe; color: #5b21b6; }
+    .tag-other { background: #f1f5f9; color: #475569; }
+
+    .pt-n    { color: var(--text-dim); font-size: 0.72rem; font-weight: 600; width: 32px; text-align: center; vertical-align: top; padding-top: 0.8rem; }
+    .pt-date { white-space: nowrap; width: 135px; vertical-align: top; }
+    .pt-date-main { font-size: 0.8rem; font-weight: 700; color: var(--text-md); }
+    .pt-date-time { font-size: 0.71rem; color: var(--text-dim); margin-top: 0.15rem; }
+    .pt-commits { width: 100px; vertical-align: top; }
+    .pt-summary { vertical-align: top; }
+    .pt-sum-text { font-size: 0.85rem; font-weight: 600; color: var(--text-hi); margin-bottom: 0.5rem; line-height: 1.4; }
+    .pt-bullets { list-style: none; }
+    .pt-bullets li { font-size: 0.77rem; color: var(--text-lo); line-height: 1.75; padding-left: 1rem; position: relative; }
+    .pt-bullets li::before { content: '–'; position: absolute; left: 0; color: #d1d5db; }
+    .pt-bullets code {
+      font-family: 'Consolas','Courier New',monospace;
+      background: #f3f4f6; padding: 1px 5px; border-radius: 4px;
+      color: var(--text-md); font-size: 0.74rem; border: 1px solid #e5e7eb;
+    }
+    .commit-pill {
+      display: inline-block; font-family: 'Consolas','Courier New',monospace;
+      font-size: 0.71rem; font-weight: 700; background: var(--teal); color: #fff;
+      border-radius: 5px; padding: 2px 7px; margin: 2px 2px 2px 0; white-space: nowrap;
+    }
+
+    .report-footer { margin-top: 0.5rem; text-align: center; font-size: 0.72rem; color: var(--text-dim); padding-bottom: 1rem; }
+
+    @media (max-width: 640px) {
+      body { padding: 1.25rem 1rem; }
+      .report-header { padding: 1.25rem; }
+      .col-sha { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="report-header">
+    <div class="report-icon">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="report-title">GitHub Commit Log — CREOLIVE DIGITAL</div>
+      <div class="report-sub">
+        <span><a href="https://github.com/creolive-digital/creolive-digital-landing" target="_blank">creolive-digital/creolive-digital-landing</a></span>
+        <span>Branch: <span class="badge">main</span></span>
+        <span><span class="badge green">● Active</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="section-heading">Push Log <small>(newest first)</small></div>
+  <div class="table-card">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date &amp; Time (IST)</th>
+            <th>Commit IDs</th>
+            <th>Summary &amp; Changes</th>
+          </tr>
+        </thead>
+        <tbody id="push-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section-heading">Complete Commit History <small>(newest → oldest)</small></div>
+  <div class="table-card">
+    <div class="table-card-header">
+      <div class="section-label">All Commits</div>
+      <span id="commit-count" style="font-size:0.75rem;color:#9ca3af"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Short ID</th>
+            <th class="col-sha">Full SHA</th>
+            <th>Date &amp; Time</th>
+            <th>Commit Message</th>
+          </tr>
+        </thead>
+        <tbody id="commit-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="report-footer">Generated by Claude Code &nbsp;·&nbsp; creolive-digital-landing / main</div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const pushLog = [
+  // newest push first — populated by push-to-github skill
+];
+
+const commits = [
+  { n:1,  short:'1d3ae2b', full:'1d3ae2b7f69f347f5bf7b93c0a15dc99840d17a2', date:'2026-03-25 15:53', msg:'docs: add progress.html — development tracker with 65 user stories' },
+  { n:2,  short:'bebb59b', full:'bebb59b55c5f641b30323c2d58f0c38f73d3295e', date:'2026-03-25 15:58', msg:'feat: implement US-01-01 — Angular Project Scaffold' },
+  { n:3,  short:'f019498', full:'f019498e3bec8946a07970b67fb4e1000e7a538f', date:'2026-03-25 16:00', msg:'feat: implement US-01-02 — SCSS Token Foundation' },
+  { n:4,  short:'c1154c8', full:'c1154c8e8ce686c3b7aee81a032e1a1e34a64596', date:'2026-03-25 16:03', msg:'feat: implement US-01-03 — .NET Solution Scaffold' },
+  { n:5,  short:'efc9207', full:'efc9207ddd53c5f9d81f1ca9021f0edafcb76c82', date:'2026-03-25 16:07', msg:'feat: implement US-01-04 — Database Setup & Initial Migration' },
+  { n:6,  short:'d2cb5ca', full:'d2cb5ca622dfe9bff49240edcd536b6578e2c269', date:'2026-03-25 16:12', msg:'feat: implement US-01-05 — Core API Infrastructure' },
+  { n:7,  short:'e66dace', full:'e66dace8822896114f4244bffd6ee7fa3ae5ab07', date:'2026-03-25 16:13', msg:'feat: implement US-01-06 — Core Angular Services' },
+  { n:8,  short:'733ed06', full:'733ed063c77c6c2ef33ee0b7bd9d056211cb8a55', date:'2026-03-25 16:14', msg:'feat: implement US-01-07 — Repository Setup & Git Conventions' },
+  { n:9,  short:'b151e73', full:'b151e73e6af91c7583d91b9dbf3a3be7887ef6c1', date:'2026-03-25 16:17', msg:'feat: implement US-02-01 — Global SCSS Utilities & Tokens' },
+  { n:10, short:'96c23c5', full:'96c23c5938abdbd3dda6f95b4eba37bb15894936', date:'2026-03-25 16:19', msg:'feat: implement US-02-02 — Dark / Light Theme System' },
+  { n:11, short:'b27159b', full:'b27159b86425679382ac1a0b32f123100852e7c5', date:'2026-03-25 16:20', msg:'feat: implement US-02-03 — Button Component' },
+  { n:12, short:'f8e7f1f', full:'f8e7f1f1bcf99a7ffac6a68647dc4ab98b90d801', date:'2026-03-25 16:23', msg:'feat: implement US-02-04 — Card Components' },
+  { n:13, short:'838a2e6', full:'838a2e6eaf847b11f4cc044faa26d9459998c8db', date:'2026-03-25 16:27', msg:'feat: implement US-02-05 — Form Components' },
+  { n:14, short:'527e690', full:'527e690478a6bf78ac6f9e7e58886ac72bf6e61a', date:'2026-03-25 16:30', msg:'feat: implement US-02-06 — Navigation Component' },
+  { n:15, short:'e268e03', full:'e268e0377f95217c39492340a025da7a07757160', date:'2026-03-25 16:31', msg:'feat: implement US-02-07 — Badge & Tag Components' },
+  { n:16, short:'220ab4b', full:'220ab4b4a3f44904bee3418f244d574e53ddb311', date:'2026-03-25 16:32', msg:'feat: implement US-02-08 — Toast Notification Service' },
+  { n:17, short:'011bb2d', full:'011bb2d9fdade59aaf773c6a9c8b4976216d6843', date:'2026-03-25 16:34', msg:'feat: implement US-02-09 — Loading & Skeleton States' },
+  { n:18, short:'20a386c', full:'20a386c61e1e4f36a61f64fab7c260cafae5c480', date:'2026-03-25 16:37', msg:'feat: implement US-03-01 — Hero Section' },
+  { n:19, short:'40f3ff4', full:'40f3ff43b1f7609ad48b27cbd37585e4500b2414', date:'2026-03-25 16:38', msg:'feat: implement US-03-02 — Navigation (Dynamic Menu)' },
+  { n:20, short:'4d65e50', full:'4d65e50890b6beebec5e67d85fb853e847364332', date:'2026-03-25 16:40', msg:'feat: implement US-03-03 — About Section' },
+  { n:21, short:'38426db', full:'38426db094c96e8217cb45980fa30158fb5991b1', date:'2026-03-25 16:41', msg:'feat: implement US-03-04 — Services Section' },
+  { n:22, short:'26b7c62', full:'26b7c62958e32fb0a6d242c3b6e723303f82f1c5', date:'2026-03-25 16:44', msg:'feat: implement US-03-05 — Portfolio / Work Showcase Section' },
+  { n:23, short:'1fd697f', full:'1fd697fd07ffc725648aa6dd3b7377473321d592', date:'2026-03-25 16:45', msg:'feat: implement US-03-06 — Why Choose Us Section' },
+  { n:24, short:'f492992', full:'f492992fe62fa5b444b079e798575f4f8ab49351', date:'2026-03-25 16:47', msg:'feat: implement US-03-07 — Testimonials Section' },
+  { n:25, short:'7da3bff', full:'7da3bffcdd2c853918c40ad5e7031c8f28154008', date:'2026-03-25 16:49', msg:'feat: implement US-03-08 — Blog Preview Section' },
+  { n:26, short:'567d178', full:'567d178c0575bc2db3ae6a56081e7aafc68360ec', date:'2026-03-25 16:52', msg:'feat: implement US-03-09 — Contact Section' },
+  { n:27, short:'6e2a853', full:'6e2a853afd58ba6cf4160a10fb4f99e292943a69', date:'2026-03-25 16:54', msg:'feat: implement US-03-10 — Footer' },
+  { n:28, short:'8b017f4', full:'8b017f4882ed00785feaffa730f554ebb563fbdb', date:'2026-03-25 16:55', msg:'feat: implement US-03-11 — Mobile Sticky CTA' },
+  { n:29, short:'127e023', full:'127e0237038fa61c10fda955e3453e443bde598d', date:'2026-03-25 16:57', msg:'feat: implement US-03-12 — Scroll Animations' },
+  { n:30, short:'a4cb185', full:'a4cb185d19d6f62b4cbff0845ab6cbd51369d2c7', date:'2026-03-25 16:59', msg:'feat: implement US-04-01 — Admin Login' },
+  { n:31, short:'9c6f747', full:'9c6f74752e7f3188f896e2cddd9ef2e060677a1a', date:'2026-03-25 17:02', msg:'feat: implement US-04-02 — JWT Token Management' },
+  { n:32, short:'3520b00', full:'3520b00d92ceb6758bf47b5ad341d47a6067ddda', date:'2026-03-25 17:05', msg:'feat: implement US-04-03 — Admin Logout' },
+  { n:33, short:'84730dd', full:'84730dd7181cb3463794da250c7712a027f5982f', date:'2026-03-25 17:06', msg:'feat: implement US-04-04 — Route Protection (AuthGuard)' },
+  { n:34, short:'b80519e', full:'b80519ef2aa55b6f705d1fd20dc14009414d66b3', date:'2026-03-25 17:11', msg:'feat: implement US-04-05 — Backend Auth Endpoints' },
+  { n:35, short:'2f32da6', full:'2f32da603d72be11c9d59a9707c3bcd7e5861739', date:'2026-03-25 17:13', msg:'feat: implement US-04-06 — Security Headers & API Hardening' },
+  { n:36, short:'d9fd55e', full:'d9fd55e19fca61f093258a58531702bad613d9ed', date:'2026-03-25 17:17', msg:'feat: implement US-05-01 — Admin Shell Layout' },
+  { n:37, short:'add68fc', full:'add68fcdf2665221c67ecc9ec86cf512869611a3', date:'2026-03-25 17:19', msg:'feat: implement US-05-02 — Dashboard Overview' },
+  { n:38, short:'1c00a0b', full:'1c00a0b4037e5dd4553fb160e5bc5eecd252018b', date:'2026-03-25 17:24', msg:'feat: implement US-05-03 — Navigation Manager' },
+  { n:39, short:'3988806', full:'3988806c0f82035cf11f219bac9b974d9dbd5db0', date:'2026-03-25 17:30', msg:'feat: implement US-05-04 — Services Manager' },
+  { n:40, short:'d858b9a', full:'d858b9ac33afa628aa5274e7d2f655ab3718a461', date:'2026-03-25 17:35', msg:'feat: implement US-05-05 — Portfolio Manager' },
+  { n:41, short:'1b7527a', full:'1b7527a41b96ac677cc3224a8d7ea7c6ad26c2e4', date:'2026-03-25 17:40', msg:'feat: implement US-05-06 — Testimonials Manager' },
+  { n:42, short:'e8e22da', full:'e8e22dae761150396d07291e077e62e9a79d0bde', date:'2026-03-25 17:43', msg:'feat: implement US-05-07 — Social Media Manager' },
+  { n:43, short:'f37a739', full:'f37a739e06d9f9722d85d00f35c9acbed7db3756', date:'2026-03-25 17:47', msg:'feat: implement US-05-08 — Site Settings Manager' },
+  { n:44, short:'d65c6a4', full:'d65c6a4d8a0f92f6f599d5d60e6588624c693191', date:'2026-03-25 17:50', msg:'feat: implement US-05-09 — File Upload Module' },
+  { n:45, short:'b40cffd', full:'b40cffdc36100af660f773dbcac2b40cd49be6d4', date:'2026-03-25 17:57', msg:'feat: implement US-06-01–05 — Blog Module (public pages, admin CRUD, API)' },
+  { n:46, short:'6c8dbd4', full:'6c8dbd49a36ccc954dbef8896ed4669e8b0a5000', date:'2026-03-25 18:03', msg:'feat: implement US-07-01–05 — Contact & Lead Management (form, email notification, leads admin, CSV export)' },
+  { n:47, short:'9032039', full:'903203904799e7f24c6b442b22a3f1d066dd9c6c', date:'2026-03-25 18:08', msg:'feat: implement US-08-01–07 — SEO & Performance (meta tags, JSON-LD, sitemap, compression)' },
+  { n:48, short:'05f2482', full:'05f2482dd50250a6a811124306e975146311d9ee', date:'2026-03-25 18:11', msg:'feat: implement US-09-01–08 — Deployment & Infrastructure (VPS setup, Nginx, SSL, smoke test)' },
+  { n:49, short:'1a52c51', full:'1a52c51baba4c40a8cb602a4a70d1aaf88278803', date:'2026-03-25 20:38', msg:'docs: add README.md, LICENSE.md and update .gitignore' },
+];
+
+// ── STATS ────────────────────────────────────────────────────────────────────
+
+const firstDate = commits.length ? commits[0].date.split(' ')[0] : '—';
+const lastDate  = commits.length ? commits[commits.length-1].date.split(' ')[0] : '—';
+const statsData = [
+  { label: 'Total Commits', value: commits.length, sub: `${firstDate} → ${lastDate}` },
+  { label: 'Total Pushes',  value: pushLog.length,  sub: 'to main branch' },
+  { label: 'Latest Commit', value: commits.length ? commits[commits.length-1].short : '—', sub: commits.length ? commits[commits.length-1].date : '', mono: true },
+  { label: 'Branch',        value: 'main', sub: 'default branch', mono: true },
+];
+const statsEl = document.getElementById('stats');
+statsData.forEach(s => {
+  statsEl.innerHTML += `
+    <div class="stat-card">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-value" style="${s.mono ? "font-size:1.1rem;font-family:'Consolas',monospace;color:#003c52" : ''}">${s.value}</div>
+      <div class="stat-sub">${s.sub}</div>
+    </div>`;
+});
+
+// ── PUSH TABLE ───────────────────────────────────────────────────────────────
+
+const pushTbody = document.getElementById('push-tbody');
+if (pushLog.length === 0) {
+  pushTbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#9ca3af;padding:2rem;font-size:0.82rem;">No pushes recorded yet.</td></tr>';
+} else {
+  pushLog.forEach((p, i) => {
+    const [datePart, timePart] = p.date.split(' ');
+    const pills = p.commits.map(c => `<span class="commit-pill">${c}</span>`).join('');
+    const bullets = p.bullets.length
+      ? `<ul class="pt-bullets">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+      : '';
+    pushTbody.innerHTML += `
+      <tr>
+        <td class="pt-n">${i + 1}</td>
+        <td class="pt-date"><div class="pt-date-main">${datePart}</div><div class="pt-date-time">${timePart || ''}</div></td>
+        <td class="pt-commits">${pills}</td>
+        <td class="pt-summary"><div class="pt-sum-text">${p.summary}</div>${bullets}</td>
+      </tr>`;
+  });
+}
+
+// ── COMMIT TABLE ─────────────────────────────────────────────────────────────
+
+function tagClass(msg) {
+  if (/^feat[: ]/.test(msg))  return 'tag-feat';
+  if (/^fix[: ]/.test(msg))   return 'tag-fix';
+  if (/^docs[: ]/.test(msg))  return 'tag-docs';
+  if (/^data[: ]/.test(msg))  return 'tag-data';
+  return 'tag-other';
+}
+function tagLabel(msg) {
+  const m = msg.match(/^(\w+):/);
+  return m ? m[1] : 'other';
+}
+
+document.getElementById('commit-count').textContent = `${commits.length} commits`;
+const tbody = document.getElementById('commit-tbody');
+[...commits].reverse().forEach(c => {
+  const tc = tagClass(c.msg);
+  const tl = tagLabel(c.msg);
+  const cleanMsg = c.msg.replace(/^\w+:\s*/, '');
+  tbody.innerHTML += `
+    <tr>
+      <td class="td-n">${c.n}</td>
+      <td class="td-hash">${c.short}</td>
+      <td class="td-sha col-sha">${c.full}</td>
+      <td class="td-date">${c.date}</td>
+      <td class="td-msg"><span class="tag ${tc}">${tl}</span>${cleanMsg}</td>
+    </tr>`;
+});
+</script>
+</body>
+</html>
