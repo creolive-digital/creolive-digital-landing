@@ -1,0 +1,33 @@
+# ── Node / Angular ───────────────────────────────────────────────────────────
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.tgz
+
+# ── .NET / C# ─────────────────────────────────────────────────────────────────
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.vsidx
+*.tmp
+publish/
+TestResults/
+*.trx
+*.coverage
+
+# ── Secrets — never commit ────────────────────────────────────────────────────
+.env
+.env.*
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
