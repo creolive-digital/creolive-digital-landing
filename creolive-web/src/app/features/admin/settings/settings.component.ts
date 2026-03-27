@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { environment } from '../../../../environments/environment';
+import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
 
 interface SiteSettings {
   siteTitle: string; tagline: string; logoLightUrl: string; logoDarkUrl: string;
@@ -16,7 +17,7 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ImageInputComponent],
   template: `
     <div class="page-shell">
       <div class="page-header">
@@ -61,25 +62,16 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
               <div class="form-row">
                 <div class="field">
                   <label class="field__label">Logo (Light)</label>
-                  <input type="url" class="form-input" formControlName="logoLightUrl" placeholder="https://..." />
-                  @if (generalForm.get('logoLightUrl')?.value) {
-                    <img [src]="generalForm.get('logoLightUrl')?.value" alt="Logo light preview" class="logo-preview logo-preview--light" />
-                  }
+                  <app-image-input formControlName="logoLightUrl" />
                 </div>
                 <div class="field">
                   <label class="field__label">Logo (Dark)</label>
-                  <input type="url" class="form-input" formControlName="logoDarkUrl" placeholder="https://..." />
-                  @if (generalForm.get('logoDarkUrl')?.value) {
-                    <img [src]="generalForm.get('logoDarkUrl')?.value" alt="Logo dark preview" class="logo-preview" />
-                  }
+                  <app-image-input formControlName="logoDarkUrl" />
                 </div>
               </div>
               <div class="field field--half">
-                <label class="field__label">Favicon URL</label>
-                <input type="url" class="form-input" formControlName="faviconUrl" placeholder="https://..." />
-                @if (generalForm.get('faviconUrl')?.value) {
-                  <img [src]="generalForm.get('faviconUrl')?.value" alt="Favicon" class="favicon-preview" />
-                }
+                <label class="field__label">Favicon</label>
+                <app-image-input formControlName="faviconUrl" />
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn--primary" [disabled]="saving() === 'general'">
@@ -116,11 +108,8 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
               </div>
               @if (heroForm.get('heroBgStyle')?.value === 'image') {
                 <div class="field">
-                  <label class="field__label">Background Image URL</label>
-                  <input type="url" class="form-input" formControlName="heroBgImageUrl" placeholder="https://..." />
-                  @if (heroForm.get('heroBgImageUrl')?.value) {
-                    <img [src]="heroForm.get('heroBgImageUrl')?.value" alt="Hero bg preview" class="bg-preview" />
-                  }
+                  <label class="field__label">Background Image</label>
+                  <app-image-input formControlName="heroBgImageUrl" />
                 </div>
               }
               <div class="form-actions">

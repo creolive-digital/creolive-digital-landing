@@ -3,11 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { environment } from '../../../../environments/environment';
+import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
 
 @Component({
   selector: 'app-blog-edit-admin',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, ImageInputComponent],
   template: `
     <div class="page-shell">
       <div class="page-header">
@@ -77,11 +78,8 @@ import { environment } from '../../../../environments/environment';
             </div>
 
             <div class="sidebar-card">
-              <h3 class="sidebar-card__title">Thumbnail URL</h3>
-              <input type="url" class="form-input form-input--sm" formControlName="thumbnailUrl" placeholder="https://..." />
-              @if (form.get('thumbnailUrl')?.value) {
-                <img [src]="form.get('thumbnailUrl')?.value" alt="Thumbnail preview" class="thumb-preview" />
-              }
+              <h3 class="sidebar-card__title">Thumbnail</h3>
+              <app-image-input formControlName="thumbnailUrl" />
             </div>
 
             <div class="sidebar-card">

@@ -7,6 +7,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, GripVertical } from 'lucide-
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { ToastService } from '../../../core/services/toast.service';
+import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
 
 interface ServiceItem {
   id: number;
@@ -21,7 +22,7 @@ interface ServiceItem {
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule, SlicePipe],
+  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule, SlicePipe, ImageInputComponent],
   template: `
     @if (panelOpen()) {
       <div class="panel-backdrop" (click)="closePanel()"></div>
@@ -143,8 +144,8 @@ interface ServiceItem {
         </div>
 
         <div class="field">
-          <label class="field__label">Image URL</label>
-          <input type="text" class="field__input" formControlName="imageUrl" placeholder="/uploads/..." />
+          <label class="field__label">Image</label>
+          <app-image-input formControlName="imageUrl" />
         </div>
 
         <div class="field">

@@ -6,6 +6,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, GripVertical, ExternalLink }
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { ToastService } from '../../../core/services/toast.service';
+import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
 
 interface Category { id: number; name: string; slug: string; }
 interface PortfolioImage { id: number; imageUrl: string; sortOrder: number; }
@@ -21,7 +22,7 @@ type Tab = 'items' | 'categories';
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DragDropModule, LucideAngularModule],
+  imports: [ReactiveFormsModule, FormsModule, DragDropModule, LucideAngularModule, ImageInputComponent],
   template: `
     @if (panelOpen()) {
       <div class="panel-backdrop" (click)="closePanel()"></div>
@@ -155,11 +156,8 @@ type Tab = 'items' | 'categories';
             <span class="field__hint">{{ itemForm.controls['description'].value?.length ?? 0 }}/2000</span>
           </div>
           <div class="field">
-            <label class="field__label">Thumbnail URL</label>
-            <input type="text" class="field__input" formControlName="thumbnailUrl" placeholder="/uploads/..." />
-            @if (itemForm.controls['thumbnailUrl'].value) {
-              <img [src]="itemForm.controls['thumbnailUrl'].value" alt="Preview" class="img-preview" />
-            }
+            <label class="field__label">Thumbnail</label>
+            <app-image-input formControlName="thumbnailUrl" />
           </div>
           <div class="field">
             <label class="field__label">Project URL</label>
@@ -193,9 +191,9 @@ type Tab = 'items' | 'categories';
                   </div>
                 }
               </div>
-              <div class="add-image-row">
-                <input type="text" class="field__input" [(ngModel)]="newImageUrl" [ngModelOptions]="{standalone: true}" placeholder="Image URL to add" />
-                <button type="button" class="btn btn--ghost btn--sm" (click)="addImage()">Add</button>
+              <div class="add-image-col">
+                <app-image-input [(ngModel)]="newImageUrl" [ngModelOptions]="{standalone: true}" />
+                <button type="button" class="btn btn--ghost btn--sm" (click)="addImage()">Add to Gallery</button>
               </div>
             </div>
           }
@@ -384,6 +382,7 @@ type Tab = 'items' | 'categories';
 
     .add-image-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
     .add-image-row .field__input { flex: 1; }
+    .add-image-col { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
   `],
 })
 export class PortfolioAdminComponent implements OnInit {

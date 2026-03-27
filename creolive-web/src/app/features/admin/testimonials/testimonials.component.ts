@@ -6,6 +6,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, GripVertical, Star } from 'l
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { ToastService } from '../../../core/services/toast.service';
+import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
 
 interface Testimonial {
   id: number;
@@ -21,7 +22,7 @@ interface Testimonial {
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule],
+  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule, ImageInputComponent],
   template: `
     @if (panelOpen()) {
       <div class="panel-backdrop" (click)="closePanel()"></div>
@@ -135,11 +136,8 @@ interface Testimonial {
         </div>
 
         <div class="field">
-          <label class="field__label">Client Image URL</label>
-          <input type="text" class="field__input" formControlName="imageUrl" placeholder="/uploads/..." />
-          @if (form.controls['imageUrl'].value) {
-            <img [src]="form.controls['imageUrl'].value" alt="Preview" class="avatar-preview" />
-          }
+          <label class="field__label">Client Image</label>
+          <app-image-input formControlName="imageUrl" />
         </div>
 
         <div class="field">
