@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+// US-05-08 · Site Settings Manager
+// Epic: EPIC-05 — Admin Panel Core (CMS)
+
+test.describe('US-05-08 · Site Settings Manager', () => {
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('http://localhost:4200/admin/login');
+    await page.waitForLoadState('networkidle');
+    await page.fill('input[formcontrolname="username"], input[name="username"], input[type="text"]:not([type="password"])', 'admin');
+    await page.fill('input[type="password"]', 'Admin@123!');
+    await page.click('button[type="submit"]');
+    await page.waitForURL(/\/admin\/dashboard/, { timeout: 10000 });
+  });
+
+  test('Settings page renders at /admin/settings', async ({ page }) => {
+    await page.goto('http://localhost:4200/admin/settings');
+    await page.waitForLoadState('networkidle');
+    expect(page.url()).toContain('/admin/settings');
+  });
+
+  test('Settings page has tab navigation', async ({ page }) => {
+    await page.goto('http://localhost:4200/admin/settings');
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500);
+    const tabs = page.locator('[role="tab"], [class*="tab"], button[class*="tab"]');
+    const count = await tabs.count();
+    expect(count).toBeGreaterThan(0);
+  });
+
+});

@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Test Report — Creolive Digital</title>
+  <meta name="color-scheme" content="light" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      color-scheme: light;
+      --bg: #f0f2f5; --surface: #fff; --border: #e2e5ea; --border-lt: #f0f1f3;
+      --text-hi: #111318; --text-md: #374151; --text-lo: #6b7280; --text-dim: #9ca3af;
+      --teal: #003c52;
+      --pass-color: #15803d;   --pass-bg: #f0fdf4;   --pass-bd: #bbf7d0;
+      --fail-color: #b91c1c;   --fail-bg: #fef2f2;   --fail-bd: #fecaca;
+      --part-color: #b45309;   --part-bg: #fffbeb;   --part-bd: #fde68a;
+      --skip-color: #6b7280;   --skip-bg: #f3f4f6;   --skip-bd: #e5e7eb;
+      --ni-color:   #7c3aed;   --ni-bg:   #f5f3ff;   --ni-bd:   #ddd6fe;
+      --run-color:  #0369a1;   --run-bg:  #f0f9ff;   --run-bd:  #bae6fd;
+      --pend-color: #374151;   --pend-bg: #f9fafb;   --pend-bd: #e5e7eb;
+    }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text-hi); min-height: 100vh; padding: 2.5rem 1.5rem; }
+    .page { max-width: 1060px; margin: 0 auto; }
+
+    /* Header */
+    .report-header { background: var(--teal); border-radius: 12px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; display: flex; align-items: flex-start; gap: 1.25rem; box-shadow: 0 2px 8px rgba(0,60,82,.3); color: #fff; }
+    .report-icon { width: 46px; height: 46px; flex-shrink: 0; background: rgba(255,255,255,.15); border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+    .report-icon svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .report-title { font-size: 1.25rem; font-weight: 700; }
+    .report-sub { font-size: 0.82rem; color: rgba(255,255,255,.7); margin-top: 0.35rem; }
+
+    /* Live run banner */
+    .live-banner { display: none; align-items: center; gap: 0.75rem; background: var(--run-bg); border: 1px solid var(--run-bd); border-radius: 10px; padding: 0.75rem 1.25rem; margin-bottom: 1.25rem; font-size: 0.83rem; color: var(--run-color); font-weight: 600; }
+    .live-banner.visible { display: flex; }
+    .live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--run-color); flex-shrink: 0; animation: pulse 1s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    .live-progress { margin-left: auto; font-size: 0.75rem; font-weight: 700; color: var(--run-color); }
+    .auto-refresh-note { font-size: 0.72rem; color: var(--text-dim); font-weight: 400; margin-left: 0.5rem; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.3rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+    .stat-label { font-size: 0.71rem; font-weight: 700; color: var(--text-lo); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.35rem; }
+    .stat-value { font-size: 1.65rem; font-weight: 700; color: var(--text-hi); line-height: 1; }
+    .stat-value.pass { color: var(--pass-color); }
+    .stat-value.fail { color: var(--fail-color); }
+    .stat-value.part { color: var(--part-color); }
+    .stat-value.skip { color: var(--skip-color); }
+    .stat-sub { font-size: 0.73rem; color: var(--text-dim); margin-top: 0.25rem; }
+
+    /* Progress bar */
+    .progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+    .progress-label { display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-size: 0.82rem; }
+    .progress-label span:first-child { font-weight: 600; color: var(--text-md); }
+    .progress-label span:last-child  { color: var(--text-lo); }
+    .progress-track { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+    .progress-seg { height: 100%; border-radius: 999px; transition: width .4s ease; }
+    .progress-seg.pass { background: var(--pass-color); }
+    .progress-seg.fail { background: var(--fail-color); }
+    .progress-seg.part { background: var(--part-color); }
+    .progress-seg.skip { background: #d1d5db; }
+
+    /* Filter bar */
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
+    .filter-label { font-size: 0.75rem; color: var(--text-lo); font-weight: 600; margin-right: 0.25rem; }
+    .filter-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 4px 14px; font-size: 0.75rem; font-weight: 600; cursor: pointer; color: var(--text-lo); transition: all .15s; }
+    .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    /* Epic sections */
+    .epic-section { margin-bottom: 1.25rem; }
+    .epic-header { background: var(--surface); border: 1px solid var(--border); border-radius: 10px 10px 0 0; padding: 0.75rem 1.2rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; user-select: none; }
+    .epic-header:hover { background: #f5f7fa; }
+    .epic-header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .epic-id { font-family: 'Consolas', monospace; font-size: 0.72rem; font-weight: 700; background: var(--teal); color: #fff; border-radius: 5px; padding: 2px 8px; }
+    .epic-title { font-size: 0.9rem; font-weight: 600; color: var(--text-hi); }
+    .epic-header-right { display: flex; align-items: center; gap: 0.75rem; }
+    .epic-chevron { color: var(--text-dim); font-size: 0.8rem; transition: transform .2s; }
+    .epic-section.collapsed .epic-chevron { transform: rotate(-90deg); }
+    .epic-section.collapsed .epic-body { display: none; }
+    .epic-body { background: var(--surface); border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; }
+
+    /* Story rows */
+    .story-row { border-bottom: 1px solid var(--border-lt); }
+    .story-row:last-child { border-bottom: none; }
+    .story-row.hidden-row { display: none; }
+    .story-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 1rem; cursor: pointer; transition: background .1s; }
+    .story-header:hover { background: #f5f8ff; }
+    .story-id { font-family: 'Consolas', monospace; font-size: 0.74rem; color: var(--teal); font-weight: 700; width: 90px; flex-shrink: 0; }
+    .story-title { font-size: 0.83rem; color: var(--text-md); flex: 1; }
+    .story-title.status-pass { color: var(--text-dim); }
+    .story-expand { color: var(--text-dim); font-size: 0.75rem; transition: transform .2s; flex-shrink: 0; }
+    .story-row.expanded .story-expand { transform: rotate(90deg); }
+    .story-detail { display: none; padding: 0 1rem 0.85rem 1rem; border-top: 1px solid var(--border-lt); background: #fafbfc; }
+    .story-row.expanded .story-detail { display: block; }
+
+    /* Criteria list */
+    .criteria-list { list-style: none; margin-top: 0.6rem; }
+    .criterion { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.35rem 0; font-size: 0.8rem; border-bottom: 1px solid var(--border-lt); }
+    .criterion:last-child { border-bottom: none; }
+    .criterion-icon { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.65rem; font-weight: 900; margin-top: 1px; }
+    .criterion-icon.pass { background: var(--pass-bg); color: var(--pass-color); border: 1px solid var(--pass-bd); }
+    .criterion-icon.fail { background: var(--fail-bg); color: var(--fail-color); border: 1px solid var(--fail-bd); }
+    .criterion-icon.skip { background: var(--skip-bg); color: var(--skip-color); border: 1px solid var(--skip-bd); }
+    .criterion-icon.pending { background: var(--pend-bg); color: var(--pend-color); border: 1px solid var(--pend-bd); font-size: 0.55rem; }
+    .criterion-text { color: var(--text-md); flex: 1; line-height: 1.5; }
+    .criterion-error { font-size: 0.74rem; color: var(--fail-color); margin-top: 0.2rem; font-family: 'Consolas', monospace; background: var(--fail-bg); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--fail-bd); white-space: pre-wrap; }
+    .criterion-skipreason { font-size: 0.74rem; color: var(--skip-color); margin-top: 0.2rem; font-style: italic; }
+
+    /* Unit tests section */
+    .unit-tests-section { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--border-lt); }
+    .unit-tests-label { font-size: 0.71rem; font-weight: 700; color: var(--text-lo); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
+
+    /* Skip reason card */
+    .skip-card { background: var(--skip-bg); border: 1px solid var(--skip-bd); border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.8rem; color: var(--skip-color); margin-top: 0.6rem; }
+
+    /* Badge */
+    .badge { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 2px 10px; font-size: 0.69rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+    .badge-pass            { background: var(--pass-bg); color: var(--pass-color); border: 1px solid var(--pass-bd); }
+    .badge-fail            { background: var(--fail-bg); color: var(--fail-color); border: 1px solid var(--fail-bd); }
+    .badge-partial         { background: var(--part-bg); color: var(--part-color); border: 1px solid var(--part-bd); }
+    .badge-skip            { background: var(--skip-bg); color: var(--skip-color); border: 1px solid var(--skip-bd); }
+    .badge-not-implemented { background: var(--ni-bg);   color: var(--ni-color);   border: 1px solid var(--ni-bd); }
+    .badge-pending-run     { background: var(--pend-bg); color: var(--pend-color); border: 1px solid var(--pend-bd); }
+    .badge-running         { background: var(--run-bg);  color: var(--run-color);  border: 1px solid var(--run-bd); }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .badge-pass .badge-dot            { background: var(--pass-color); }
+    .badge-fail .badge-dot            { background: var(--fail-color); }
+    .badge-partial .badge-dot         { background: var(--part-color); }
+    .badge-skip .badge-dot            { background: var(--skip-color); }
+    .badge-not-implemented .badge-dot { background: var(--ni-color); }
+    .badge-pending-run .badge-dot     { background: var(--pend-color); }
+    .badge-running .badge-dot         { background: var(--run-color); animation: pulse 1s ease-in-out infinite; }
+
+    /* Footer */
+    .report-footer { margin-top: 1.5rem; text-align: center; font-size: 0.72rem; color: var(--text-dim); padding-bottom: 1rem; }
+    @media (max-width: 600px) { body { padding: 1.25rem 1rem; } .story-id { display: none; } }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="report-header">
+    <div class="report-icon">
+      <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    </div>
+    <div>
+      <div class="report-title">QA Test Report — Creolive Digital</div>
+      <div class="report-sub" id="report-sub">Loading...</div>
+    </div>
+  </div>
+
+  <div class="live-banner" id="live-banner">
+    <span class="live-dot"></span>
+    <span id="live-text">Running tests…</span>
+    <span class="auto-refresh-note">(auto-refreshing every 5 s)</span>
+    <span class="live-progress" id="live-progress"></span>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Test Pass Rate</span>
+      <span id="progress-pct"></span>
+    </div>
+    <div class="progress-track" id="progress-track"></div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" data-filter="all"             onclick="setFilter('all')">All</button>
+    <button class="filter-btn"        data-filter="pass"            onclick="setFilter('pass')">Pass</button>
+    <button class="filter-btn"        data-filter="fail"            onclick="setFilter('fail')">Fail</button>
+    <button class="filter-btn"        data-filter="partial"         onclick="setFilter('partial')">Partial</button>
+    <button class="filter-btn"        data-filter="skip"            onclick="setFilter('skip')">Skip</button>
+    <button class="filter-btn"        data-filter="not-implemented" onclick="setFilter('not-implemented')">Not Implemented</button>
+  </div>
+
+  <div id="epics-container"></div>
+
+  <div class="report-footer">Generated by Claude Code &nbsp;·&nbsp; QA run: <span id="footer-date"></span></div>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const testRun = {
+  "date": "2026-03-27 11:20",
+  "runStatus": "done",
+  "testedSoFar": 68,
+  "totalToTest": 68,
+  "totalStories": 68,
+  "pass": 34,
+  "fail": 14,
+  "partial": 8,
+  "skip": 12,
+  "notImplemented": 0,
+  "playwrightVersion": "1.58.2",
+  "appUrl": "http://localhost:4200"
+};
+
+const stories = [
+  {
+    "id": "US-01-01",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "Angular Project Scaffold",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Angular 21 project created using Angular CLI",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Standalone component architecture enabled",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "App routing configured with lazy-loaded AdminModule at /admin route",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "SCSS set as the default stylesheet preprocessor",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "environments/ folder set up with environment.ts and environment.prod.ts",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-02",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "SCSS Token Foundation",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "src/styles/_tokens.scss created with all CSS custom properties",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "src/styles/themes/_light.scss and _dark.scss created",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "All files imported in main.scss in correct order",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-03",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": ".NET Solution Scaffold",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Solution CreoliveDigital.sln created with 4 projects",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "appsettings.json with placeholder sections created",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-04",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "Database Setup & Initial Migration",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "EF Core AppDbContext created with all entity DbSets",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Initial migration created and applies cleanly",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Seed data: default Admin, SiteSettings, 5 NavItems",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-05",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "Core API Infrastructure",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "GET /health returns 200 OK",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "CORS policy allows localhost:4200",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "API versioning at /api/v1/",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-06",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "Core Angular Services",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "AuthGuard redirects unauthenticated user from /admin to /admin/login",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "ThemeService toggles data-theme on :root",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-01-07",
+    "epicId": "EPIC-01",
+    "epicTitle": "Project Foundation & Setup",
+    "title": "Repository Setup & Git Conventions",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Git repository initialized with .gitignore covering node_modules, dist, bin, obj",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "README.md created with project overview",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-01",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Global SCSS Utilities & Tokens",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "All color tokens as CSS custom properties on :root",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Typography utility classes (.text-display-2xl etc) visible",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Google Fonts (Syne, Inter) loaded in browser",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-02",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Dark / Light Theme System",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Theme toggle switches between dark and light mode",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Selected theme persists across page refresh via localStorage",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "OS dark/light mode preference auto-applied on first visit",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-03",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Button Component",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Primary button variant renders correctly",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Ghost button variant renders correctly",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Disabled state: not clickable, visually muted",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-04",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Card Components",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "ServiceCard component renders with icon, title, description",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "PortfolioCard component renders with image and overlay on hover",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "BlogCard component renders with thumbnail, tags, title",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "TestimonialCard component renders with quote, name, stars",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-05",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Form Components",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "InputField component renders with label and input",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Error message displays correctly on touched + invalid state",
+        "result": "fail",
+        "error": "\u001b[31mTest timeout of 20000ms exceeded.\u001b[39m | Error: locator.click: Test timeout of 20000ms exceeded. Call log: \u001b[2m  - waiting for locator('#contact input[type=\"text\"]').first()\u001b[22m \u001b[2m    - locator resolved to <input type=\"text\" tabindex=\"-1\" nam",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-06",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Navigation Component",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Navbar renders correctly with logo and nav items",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Mobile hamburger icon visible on small screens",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Backdrop blur applies on scroll > 80px",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-07",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Badge & Tag Components",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Category badge renders uppercase with letter-spacing",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Status badge shows correct semantic colors (published=green)",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-08",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Toast Notification Service",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Success toast appears with green color",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Error toast appears with red color",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-02-09",
+    "epicId": "EPIC-02",
+    "epicTitle": "Design System & Theming Implementation",
+    "title": "Loading & Skeleton States",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Skeleton component renders with shimmer animation",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Route-level progress bar appears during navigation",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-01",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Hero Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Full viewport height hero section (100vh minimum)",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Headline fetched from SiteSettings.Tagline renders",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "CTA row: primary and ghost buttons visible",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Scroll indicator animated bouncing chevron visible",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-02",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Navigation (Dynamic Menu)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Navigation menu items loaded from API",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Only IsVisible=true items rendered",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Items rendered in SortOrder sequence",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-03",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "About Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "About section renders with content from SiteSettings",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Mission and Vision cards visible with icons",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-04",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Services Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Services section renders with live API data",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Grid layout: 3 columns on desktop",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-05",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Portfolio / Work Showcase Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Portfolio items render with live API data",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Category filter tabs rendered dynamically",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "\"All\" filter tab shown by default",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-06",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Why Choose Us Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Stats section renders with animated counters",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Value props list with icons renders",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-07",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Testimonials Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Testimonials render with live API data",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Grid layout works on desktop",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-08",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Blog Preview Section",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Blog preview section renders or is hidden when no posts",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "\"View All Posts\" link navigates to /blog",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-09",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Contact Section",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Contact form renders with all required fields",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Form validation shows errors on blur",
+        "result": "fail",
+        "error": "\u001b[31mTest timeout of 20000ms exceeded.\u001b[39m | Error: locator.click: Test timeout of 20000ms exceeded. Call log: \u001b[2m  - waiting for locator('#contact input').first()\u001b[22m \u001b[2m    - locator resolved to <input type=\"text\" tabindex=\"-1\" name=\"website\" a",
+        "skipReason": ""
+      },
+      {
+        "text": "Loading state on submit button during request",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-10",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Footer",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Footer renders with logo and social icons",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Footer stays dark in light mode",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-11",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Mobile Sticky CTA",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Sticky CTA visible on mobile after scrolling past hero",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Not visible on tablet/desktop (>=768px)",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-03-12",
+    "epicId": "EPIC-03",
+    "epicTitle": "Public Landing Page",
+    "title": "Scroll Animations",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "RevealDirective works on elements with [reveal] attribute",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Section headings animate on scroll",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-01",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "Admin Login",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Login page at /admin/login is accessible",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Form fields: Username and Password visible",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Login with correct credentials redirects to /admin/dashboard",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    29 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Login with wrong credentials shows error message",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Loading state on login button during request",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-02",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "JWT Token Management",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "API calls to admin endpoints include Authorization header",
+        "result": "fail",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m  Expected: \u001b[32mtrue\u001b[39m Received: \u001b[31mfalse\u001b[39m    23 |     await page.waitForTimeout(2000);   24 |     // After successful login",
+        "skipReason": ""
+      },
+      {
+        "text": "Expired refresh token redirects to login with session-expired toast",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-03",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "Admin Logout",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Logout button visible in admin panel top bar",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "After logout, redirect to login page",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Back button after logout triggers redirect to login",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-04",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "Route Protection (AuthGuard)",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Direct navigation to /admin/dashboard without auth redirects to login",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Already-authenticated user visiting /admin/login redirected to dashboard",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-05",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "Backend Auth Endpoints",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "POST /api/v1/auth/login returns 200 with access token on correct credentials",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "POST /api/v1/auth/login returns 401 on wrong credentials",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-04-06",
+    "epicId": "EPIC-04",
+    "epicTitle": "Authentication & Security",
+    "title": "Security Headers & API Hardening",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "X-Content-Type-Options: nosniff header present",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "X-Frame-Options: DENY header present",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-01",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Admin Shell Layout",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Admin layout renders on /admin/* routes after login",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Sidebar nav items visible: Dashboard, Services, Portfolio etc.",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Top bar shows page title per route",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-02",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Dashboard Overview",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "All 4 stat cards render with live counts",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Recent leads table shows latest 5 entries",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Quick action buttons navigate to correct routes",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-03",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Navigation Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Navigation manager loads at /admin/navigation",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Nav items list renders with sortable rows",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Add button opens slide-over panel with form",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-04",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Services Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Services list renders at /admin/services",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "CRUD operations: Create, Read, Update, Delete all functional",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Inline active toggle works",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-05",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Portfolio Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Portfolio list renders at /admin/portfolio",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Category management sub-section visible",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Add portfolio item form renders with all fields",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-06",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Testimonials Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Testimonials list renders at /admin/testimonials",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Add testimonial form renders with star rating picker",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-07",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Social Media Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Social media manager renders at /admin/social-media",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "All 5 platforms listed with URL input and toggle",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-08",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "Site Settings Manager",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Settings page renders at /admin/settings with 4 tabs",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "General tab renders with Site Title, Tagline fields",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-05-09",
+    "epicId": "EPIC-05",
+    "epicTitle": "Admin Panel Core (CMS)",
+    "title": "File Upload Module",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "File upload component renders with drag-and-drop zone",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Client-side validation rejects non-image files",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-06-01",
+    "epicId": "EPIC-06",
+    "epicTitle": "Blog Module",
+    "title": "Blog Landing Page (Public)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Blog page loads at /blog route",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Tag filter bar renders with All option",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Skeleton loading shows during initial load",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-06-02",
+    "epicId": "EPIC-06",
+    "epicTitle": "Blog Module",
+    "title": "Blog Post Detail Page (Public)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Blog post route /blog/:slug resolves",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "404 page shown for unknown slugs",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-06-03",
+    "epicId": "EPIC-06",
+    "epicTitle": "Blog Module",
+    "title": "Blog Admin — Post List",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Blog admin list renders at /admin/blog",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "\"New Post\" button navigates to /admin/blog/new",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Filter by status works",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-06-04",
+    "epicId": "EPIC-06",
+    "epicTitle": "Blog Module",
+    "title": "Blog Admin — Create & Edit Post",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "New post form renders at /admin/blog/new",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Rich text editor renders in the form",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Slug auto-generates from title",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-06-05",
+    "epicId": "EPIC-06",
+    "epicTitle": "Blog Module",
+    "title": "Blog API Endpoints (Backend)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "GET /api/v1/blog returns published posts without auth",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "GET /api/v1/blog/tags returns unique tags",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Admin blog endpoints return 401 without JWT",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-07-01",
+    "epicId": "EPIC-07",
+    "epicTitle": "Contact & Lead Management",
+    "title": "Contact Form Submission (Public)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Contact form submits to POST /api/v1/contact",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "On success: thank-you message shown",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "On validation error (422): field-level errors shown",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-07-02",
+    "epicId": "EPIC-07",
+    "epicTitle": "Contact & Lead Management",
+    "title": "Admin Email Notification",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Email sent asynchronously on form submission",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Email sending requires SMTP configuration and cannot be verified automatically in CI"
+      },
+      {
+        "text": "Email failure does not affect API 201 response",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Email sending requires SMTP configuration and cannot be verified automatically in CI"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-07-03",
+    "epicId": "EPIC-07",
+    "epicTitle": "Contact & Lead Management",
+    "title": "Leads List (Admin)",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Leads list renders at /admin/leads",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Filter by status works (All/Unread/Read)",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Mark as Read changes row styling",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-07-04",
+    "epicId": "EPIC-07",
+    "epicTitle": "Contact & Lead Management",
+    "title": "Lead Detail View (Admin)",
+    "status": "fail",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Lead detail slide-over opens with all lead data",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      },
+      {
+        "text": "Lead automatically marked as read on open",
+        "result": "fail",
+        "error": "TimeoutError: page.waitForURL: Timeout 10000ms exceeded. =========================== logs =========================== waiting for navigation until \"load\" ============================================================    12 |     await page.fill('input[",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-07-05",
+    "epicId": "EPIC-07",
+    "epicTitle": "Contact & Lead Management",
+    "title": "Backend Lead Endpoints",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "POST /api/v1/contact saves to DB and returns 201",
+        "result": "fail",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m  Expected value: \u001b[32m422\u001b[39m Received array: \u001b[31m[200, 201]\u001b[39m    24 |       headers: { 'Content-Type': 'application/json' }   25 |   ",
+        "skipReason": ""
+      },
+      {
+        "text": "GET /api/v1/admin/leads returns paginated results",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "All admin lead endpoints return 401 without JWT",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-01",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Meta Tags & Open Graph",
+    "status": "partial",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Landing page has correct <title> tag",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Open Graph og:title tag present on landing page",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Admin routes have noindex meta tag",
+        "result": "fail",
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m  Expected substring: \u001b[32m\"noindex\"\u001b[39m Received string:    \u001b[31m\"index, follow\"\u001b[39m    27 |     // Admin routes should have noindex   28",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-02",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Structured Data (JSON-LD)",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "JSON-LD script tag present in landing page source",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-03",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Sitemap & Robots.txt",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "GET /sitemap.xml returns valid XML",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "GET /robots.txt returns correct directives",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-04",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Image Optimization",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Uploaded images available as WebP format",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: WebP image optimization requires checking uploaded files on server filesystem"
+      },
+      {
+        "text": "Portfolio/blog images are lazy loaded",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: WebP image optimization requires checking uploaded files on server filesystem"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-05",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Angular Build Optimization",
+    "status": "pass",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Production build completes without errors",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      },
+      {
+        "text": "Admin module is lazy loaded (not in initial bundle)",
+        "result": "pass",
+        "error": "",
+        "skipReason": ""
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-06",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Server & Nginx Performance",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Gzip compression enabled on static assets",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Nginx performance configuration is production-only and cannot be verified in local dev environment"
+      },
+      {
+        "text": "HTTP/2 enabled on Nginx",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Nginx performance configuration is production-only and cannot be verified in local dev environment"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-08-07",
+    "epicId": "EPIC-08",
+    "epicTitle": "SEO & Performance",
+    "title": "Lighthouse Audit & Fixes",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Lighthouse Performance score >= 90",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Lighthouse audit scores require running lighthouse CLI against production URL with specific thresholds"
+      },
+      {
+        "text": "Lighthouse Accessibility score >= 95",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Lighthouse audit scores require running lighthouse CLI against production URL with specific thresholds"
+      },
+      {
+        "text": "Lighthouse SEO score >= 95",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Lighthouse audit scores require running lighthouse CLI against production URL with specific thresholds"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-01",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "Contabo VPS Server Setup",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Ubuntu 22.04 LTS installed with required packages",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: VPS server setup requires SSH access to production server to verify UFW rules, fail2ban, swap etc."
+      },
+      {
+        "text": "UFW firewall configured with SSH, HTTP, HTTPS rules",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: VPS server setup requires SSH access to production server to verify UFW rules, fail2ban, swap etc."
+      },
+      {
+        "text": "SSH key authentication enforced",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: VPS server setup requires SSH access to production server to verify UFW rules, fail2ban, swap etc."
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-02",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "MS SQL Server Setup",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "MS SQL Server 2022 installed and running",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: MS SQL least privilege user verification requires server-side SQL access"
+      },
+      {
+        "text": "Application DB user has least privilege",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: MS SQL least privilege user verification requires server-side SQL access"
+      },
+      {
+        "text": "EF Core migrations applied cleanly",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: MS SQL least privilege user verification requires server-side SQL access"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-03",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "ASP.NET Core API Deployment",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "systemctl status creolive-api shows active (running)",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: systemd service verification requires SSH access to production server"
+      },
+      {
+        "text": "curl http://localhost:5000/health returns 200 OK",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: systemd service verification requires SSH access to production server"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-04",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "Angular Frontend Build & Deployment",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Production build command runs without errors",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: production build deployment to /var/www/creolive/browser/ requires server access"
+      },
+      {
+        "text": "index.html present at correct deploy path",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: production build deployment to /var/www/creolive/browser/ requires server access"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-05",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "Nginx Configuration",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "nginx -t passes without errors",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Nginx configuration verification requires SSH access to production server (nginx -t, redirect checks)"
+      },
+      {
+        "text": "Port 80 to HTTPS 301 redirect configured",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: Nginx configuration verification requires SSH access to production server (nginx -t, redirect checks)"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-06",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "SSL Certificate (Let's Encrypt)",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "certbot renew --dry-run completes successfully",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: SSL certificate verification requires production domain access and certbot commands on the server"
+      },
+      {
+        "text": "HSTS header present in HTTP response",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: SSL certificate verification requires production domain access and certbot commands on the server"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-07",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "Deployment Process Documentation",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "docs/deployment-guide.md created and complete",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: deployment guide completeness requires reviewing docs/deployment-guide.md content with a team member"
+      },
+      {
+        "text": "scripts/deploy-api.sh and deploy-web.sh created",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: deployment guide completeness requires reviewing docs/deployment-guide.md content with a team member"
+      }
+    ],
+    "unitTests": []
+  },
+  {
+    "id": "US-09-08",
+    "epicId": "EPIC-09",
+    "epicTitle": "Deployment & Infrastructure",
+    "title": "Smoke Test & Go-Live Checklist",
+    "status": "skip",
+    "skipReason": "",
+    "criteria": [
+      {
+        "text": "Homepage loads at production URL",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: SSL padlock and production URL checks require access to live production environment"
+      },
+      {
+        "text": "Admin login works with correct credentials",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: SSL padlock and production URL checks require access to live production environment"
+      },
+      {
+        "text": "SSL padlock shows green",
+        "result": "skip",
+        "error": "",
+        "skipReason": "Requires manual verification: SSL padlock and production URL checks require access to live production environment"
+      }
+    ],
+    "unitTests": []
+  }
+];
+
+// ── AUTO-REFRESH ──────────────────────────────────────────────────────────────
+let _refreshTimer = null;
+
+function startAutoRefresh() {
+  if (_refreshTimer) return;
+  _refreshTimer = setInterval(() => {
+    if (testRun.runStatus === 'running') {
+      location.reload();
+    } else {
+      stopAutoRefresh();
+    }
+  }, 5000);
+}
+
+function stopAutoRefresh() {
+  if (_refreshTimer) {
+    clearInterval(_refreshTimer);
+    _refreshTimer = null;
+  }
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+let currentFilter = 'all';
+
+function statusBadge(s) {
+  const map = {
+    'pass':            '<span class="badge badge-pass"><span class="badge-dot"></span>Pass</span>',
+    'fail':            '<span class="badge badge-fail"><span class="badge-dot"></span>Fail</span>',
+    'partial':         '<span class="badge badge-partial"><span class="badge-dot"></span>Partial</span>',
+    'skip':            '<span class="badge badge-skip"><span class="badge-dot"></span>Skip</span>',
+    'not-implemented': '<span class="badge badge-not-implemented"><span class="badge-dot"></span>Not Impl.</span>',
+    'pending-run':     '<span class="badge badge-pending-run"><span class="badge-dot"></span>Queued</span>',
+    'running':         '<span class="badge badge-running"><span class="badge-dot"></span>Running…</span>',
+  };
+  return map[s] || map['skip'];
+}
+
+function criterionIcon(r) {
+  if (r === 'pass')    return '<div class="criterion-icon pass">✓</div>';
+  if (r === 'fail')    return '<div class="criterion-icon fail">✗</div>';
+  if (r === 'pending') return '<div class="criterion-icon pending">…</div>';
+  return '<div class="criterion-icon skip">–</div>';
+}
+
+function render() {
+  const total    = testRun.totalStories || stories.length;
+  const passRate = total ? Math.round(((testRun.pass + testRun.partial * 0.5) / total) * 100) : 0;
+  const isRunning = testRun.runStatus === 'running';
+
+  const banner = document.getElementById('live-banner');
+  if (isRunning) {
+    banner.classList.add('visible');
+    document.getElementById('live-text').textContent =
+      `Running tests… story ${testRun.testedSoFar} of ${testRun.totalToTest}`;
+    document.getElementById('live-progress').textContent =
+      `${testRun.totalToTest ? Math.round((testRun.testedSoFar / testRun.totalToTest) * 100) : 0}%`;
+    startAutoRefresh();
+  } else {
+    banner.classList.remove('visible');
+    stopAutoRefresh();
+  }
+
+  document.getElementById('report-sub').textContent =
+    `Run date: ${testRun.date || '—'}  ·  Playwright ${testRun.playwrightVersion || '—'}  ·  ${testRun.appUrl || '—'}` +
+    (isRunning ? `  ·  ⏳ ${testRun.testedSoFar}/${testRun.totalToTest} tested` : '');
+  document.getElementById('footer-date').textContent = testRun.date || '—';
+
+  const statsEl = document.getElementById('stats');
+  statsEl.innerHTML = [
+    { label: 'Total',     value: total,                  sub: 'stories',         cls: '' },
+    { label: 'Pass',      value: testRun.pass,           sub: 'all criteria ok', cls: 'pass' },
+    { label: 'Fail',      value: testRun.fail,           sub: 'has failures',    cls: 'fail' },
+    { label: 'Partial',   value: testRun.partial,        sub: 'some pass/fail',  cls: 'part' },
+    { label: 'Skip',      value: testRun.skip,           sub: 'manual/infra',    cls: 'skip' },
+    { label: 'Not Impl.', value: testRun.notImplemented, sub: 'pending stories', cls: 'skip' },
+    { label: 'Pass Rate', value: passRate + '%',         sub: `${testRun.pass} of ${total}`,
+      cls: passRate >= 80 ? 'pass' : passRate >= 50 ? 'part' : 'fail' },
+  ].map(s => `<div class="stat-card"><div class="stat-label">${s.label}</div><div class="stat-value ${s.cls}">${s.value}</div><div class="stat-sub">${s.sub}</div></div>`).join('');
+
+  const track = document.getElementById('progress-track');
+  const pct   = total ? (v) => (v / total * 100).toFixed(1) : () => '0';
+  track.innerHTML = [
+    { cls: 'pass', w: pct(testRun.pass) },
+    { cls: 'part', w: pct(testRun.partial) },
+    { cls: 'fail', w: pct(testRun.fail) },
+    { cls: 'skip', w: pct(testRun.skip + testRun.notImplemented) },
+  ].map(s => `<div class="progress-seg ${s.cls}" style="width:${s.w}%"></div>`).join('');
+  document.getElementById('progress-pct').textContent = `${passRate}% pass rate`;
+
+  const epics = [...new Map(stories.map(s => [s.epicId, { id: s.epicId, title: s.epicTitle }])).values()];
+  const container = document.getElementById('epics-container');
+  container.innerHTML = '';
+
+  epics.forEach(epic => {
+    const es       = stories.filter(s => s.epicId === epic.id);
+    const filtered = currentFilter === 'all' ? es : es.filter(s => s.status === currentFilter);
+    if (!filtered.length) return;
+
+    const epicPass  = es.filter(s => s.status === 'pass').length;
+    const epicTotal = es.length;
+
+    const storiesHtml = es.map(s => {
+      const isHidden = currentFilter !== 'all' && s.status !== currentFilter;
+
+      const criteriaHtml = s.criteria && s.criteria.length
+        ? `<ul class="criteria-list">${s.criteria.map(c => `
+            <li class="criterion">
+              ${criterionIcon(c.result || 'pending')}
+              <div class="criterion-text">
+                ${c.text}
+                ${c.error      ? `<div class="criterion-error">${c.error}</div>` : ''}
+                ${c.skipReason ? `<div class="criterion-skipreason">${c.skipReason}</div>` : ''}
+              </div>
+            </li>`).join('')}</ul>`
+        : '';
+
+      const unitHtml = s.unitTests && s.unitTests.length
+        ? `<div class="unit-tests-section">
+             <div class="unit-tests-label">Unit Tests</div>
+             <ul class="criteria-list">${s.unitTests.map(u => `
+               <li class="criterion">
+                 ${criterionIcon(u.result)}
+                 <div class="criterion-text">${u.name}${u.error ? `<div class="criterion-error">${u.error}</div>` : ''}</div>
+               </li>`).join('')}</ul>
+           </div>`
+        : '';
+
+      const skipHtml = s.skipReason
+        ? `<div class="skip-card">${s.skipReason}</div>`
+        : '';
+
+      return `
+        <div class="story-row${isHidden ? ' hidden-row' : ''}" data-status="${s.status}" id="story-${s.id}">
+          <div class="story-header" onclick="toggleStory('${s.id}')">
+            <span class="story-id">${s.id}</span>
+            <span class="story-title${s.status === 'pass' ? ' status-pass' : ''}">${s.title}</span>
+            ${statusBadge(s.status)}
+            <span class="story-expand">▶</span>
+          </div>
+          <div class="story-detail">
+            ${skipHtml}
+            ${criteriaHtml}
+            ${unitHtml}
+          </div>
+        </div>`;
+    }).join('');
+
+    container.innerHTML += `
+      <div class="epic-section" id="epic-${epic.id}">
+        <div class="epic-header" onclick="toggleEpic('${epic.id}')">
+          <div class="epic-header-left">
+            <span class="epic-id">${epic.id}</span>
+            <span class="epic-title">${epic.title}</span>
+          </div>
+          <div class="epic-header-right">
+            <span style="font-size:0.72rem;color:var(--text-lo)">${epicPass}/${epicTotal} pass</span>
+            <span class="epic-chevron">▾</span>
+          </div>
+        </div>
+        <div class="epic-body">${storiesHtml}</div>
+      </div>`;
+  });
+}
+
+function toggleEpic(id)  { document.getElementById('epic-'  + id).classList.toggle('collapsed'); }
+function toggleStory(id) { document.getElementById('story-' + id).classList.toggle('expanded'); }
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
