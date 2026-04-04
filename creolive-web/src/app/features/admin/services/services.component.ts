@@ -7,7 +7,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, GripVertical } from 'lucide-
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { ToastService } from '../../../core/services/toast.service';
-import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 
 interface ServiceItem {
   id: number;
@@ -22,7 +22,7 @@ interface ServiceItem {
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule, SlicePipe, ImageInputComponent],
+  imports: [ReactiveFormsModule, DragDropModule, LucideAngularModule, SlicePipe, ImageUploadComponent],
   template: `
     @if (panelOpen()) {
       <div class="panel-backdrop" (click)="closePanel()"></div>
@@ -145,7 +145,7 @@ interface ServiceItem {
 
         <div class="field">
           <label class="field__label">Image</label>
-          <app-image-input formControlName="imageUrl" />
+          <app-image-upload formControlName="imageUrl" />
         </div>
 
         <div class="field">
@@ -175,27 +175,27 @@ interface ServiceItem {
     .sm { display: flex; flex-direction: column; gap: 1rem; }
     .sm__header {
       display: flex; align-items: center; justify-content: space-between;
-      background: var(--bg-surface,#fff); border: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border: 1px solid var(--border-default);
       border-radius: 12px; padding: 1rem 1.25rem;
     }
     .sm__count { font-size: 0.82rem; color: var(--text-secondary,#6b7280); margin: 0; }
 
     .sm__table-wrap {
-      background: var(--bg-surface,#fff); border: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border: 1px solid var(--border-default);
       border-radius: 12px; overflow: hidden;
     }
 
     .data-table { width: 100%; border-collapse: collapse; }
-    .data-table thead { border-bottom: 1px solid var(--border-color,#e2e5ea); }
+    .data-table thead { border-bottom: 1px solid var(--border-default); }
     .data-table th {
       padding: 0.6rem 1rem; font-size: 0.72rem; font-weight: 700;
       color: var(--text-secondary,#6b7280); text-transform: uppercase;
       letter-spacing: 0.05em; text-align: left;
     }
     .th-drag { width: 40px; }
-    .data-row { border-bottom: 1px solid var(--border-color,#f0f1f3); transition: background .1s; }
+    .data-row { border-bottom: 1px solid var(--border-default); transition: background .1s; }
     .data-row:last-child { border-bottom: none; }
-    .data-row:hover { background: var(--bg-page,#f5f8ff); }
+    .data-row:hover { background: var(--bg-base); }
     .data-table td { padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--text-primary,#111318); vertical-align: middle; }
 
     .td-drag { cursor: grab; color: var(--text-secondary,#9ca3af); width: 40px; }
@@ -203,7 +203,7 @@ interface ServiceItem {
     .td-actions { display: flex; gap: 0.25rem; align-items: center; }
 
     .title-cell { display: flex; align-items: center; gap: 0.75rem; }
-    .thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; flex-shrink: 0; border: 1px solid var(--border-color,#e2e5ea); }
+    .thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 6px; flex-shrink: 0; border: 1px solid var(--border-default); }
     .title-cell__name { font-weight: 600; }
     .title-cell__desc { font-size: 0.75rem; color: var(--text-secondary,#6b7280); margin-top: 2px; }
 
@@ -214,17 +214,17 @@ interface ServiceItem {
       display: flex; align-items: center; justify-content: center;
       transition: background .15s, color .15s;
     }
-    .icon-btn:hover { background: var(--bg-page,#f0f2f5); color: var(--text-primary,#111318); }
+    .icon-btn:hover { background: var(--bg-base); color: var(--text-primary,#111318); }
     .icon-btn--danger:hover { background: rgba(220,38,38,.08); color: #dc2626; }
 
     .toggle {
       width: 44px; height: 24px; border-radius: 999px;
-      border: 1px solid var(--border-color,#e2e5ea);
-      background: var(--border-color,#e5e7eb);
+      border: 1px solid var(--border-default);
+      background: var(--border-default);
       cursor: pointer; position: relative; padding: 0;
       transition: background .2s, border-color .2s;
     }
-    .toggle--on { background: var(--color-primary,#00b4d8); border-color: var(--color-primary,#00b4d8); }
+    .toggle--on { background: var(--color-primary,var(--accent)); border-color: var(--color-primary,var(--accent)); }
     .toggle__thumb {
       position: absolute; top: 2px; left: 2px;
       width: 18px; height: 18px; border-radius: 50%; background: #fff;
@@ -240,19 +240,19 @@ interface ServiceItem {
     }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
     .btn--primary {
-      background: var(--color-primary,#00b4d8); border: 1px solid var(--color-primary,#00b4d8); color: #fff;
+      background: var(--color-primary,var(--accent)); border: 1px solid var(--color-primary,var(--accent)); color: #fff;
     }
     .btn--primary:hover:not(:disabled) { background: #009bbf; }
     .btn--ghost {
-      background: transparent; border: 1px solid var(--border-color,#e2e5ea);
+      background: transparent; border: 1px solid var(--border-default);
       color: var(--text-secondary,#6b7280);
     }
-    .btn--ghost:hover { background: var(--bg-page,#f0f2f5); }
+    .btn--ghost:hover { background: var(--bg-base); }
 
     .skeleton-list { display: flex; flex-direction: column; gap: 1px; padding: 0.5rem; }
     .skeleton-row {
       height: 54px; border-radius: 8px;
-      background: linear-gradient(90deg, var(--border-color,#e5e7eb) 25%,#f3f4f6 50%,var(--border-color,#e5e7eb) 75%);
+      background: linear-gradient(90deg, var(--border-default) 25%,#f3f4f6 50%,var(--border-default) 75%);
       background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
@@ -260,7 +260,7 @@ interface ServiceItem {
     .empty-state { display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem; text-align: center; }
     .empty-state p { font-size: 0.9rem; color: var(--text-secondary,#6b7280); }
 
-    .drag-placeholder-row { height: 54px; background: var(--bg-page,#f5f8ff); }
+    .drag-placeholder-row { height: 54px; background: var(--bg-base); }
     .cdk-drag-preview td { padding: 0; }
 
     .panel-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 299; }
@@ -268,7 +268,7 @@ interface ServiceItem {
     .slide-panel {
       position: fixed; top: 0; right: 0; height: 100vh;
       width: min(520px, 100vw);
-      background: var(--bg-surface,#fff); border-left: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border-left: 1px solid var(--border-default);
       box-shadow: -8px 0 32px rgba(0,0,0,.12); z-index: 300;
       display: flex; flex-direction: column;
       transform: translateX(100%);
@@ -278,7 +278,7 @@ interface ServiceItem {
 
     .slide-panel__header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color,#e2e5ea);
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-default);
     }
     .slide-panel__title { font-size: 1rem; font-weight: 700; color: var(--text-primary,#111318); margin: 0; }
     .slide-panel__close {
@@ -289,7 +289,7 @@ interface ServiceItem {
     .slide-panel__footer {
       display: flex; gap: 0.75rem; justify-content: flex-end;
       margin-top: auto; padding-top: 1rem;
-      border-top: 1px solid var(--border-color,#e2e5ea);
+      border-top: 1px solid var(--border-default);
     }
 
     .field { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -297,12 +297,12 @@ interface ServiceItem {
     .field__label { font-size: 0.82rem; font-weight: 600; color: var(--text-primary,#111318); }
     .req { color: #dc2626; }
     .field__input {
-      padding: 0.6rem 0.85rem; border: 1px solid var(--border-color,#e2e5ea);
+      padding: 0.6rem 0.85rem; border: 1px solid var(--border-default);
       border-radius: 8px; font-size: 0.85rem;
       color: var(--text-primary,#111318); background: var(--bg-surface,#fff);
       outline: none; transition: border-color .15s;
     }
-    .field__input:focus { border-color: var(--color-primary,#00b4d8); }
+    .field__input:focus { border-color: var(--color-primary,var(--accent)); }
     .field__input--error { border-color: #dc2626; }
     .field__textarea { resize: vertical; font-family: inherit; }
     .field__hint { font-size: 0.72rem; color: var(--text-secondary,#9ca3af); }

@@ -1,10 +1,10 @@
 import {
-  Component, Input, inject, signal, computed,
+  Component, Input, inject, signal,
   HostListener, OnInit, OnDestroy, PLATFORM_ID,
 } from '@angular/core';
-import { isPlatformBrowser, NgFor, NgClass } from '@angular/common';
+import { isPlatformBrowser, NgFor } from '@angular/common';
+import { Router } from '@angular/router';
 import { LucideAngularModule, Menu, X } from 'lucide-angular';
-import { ThemeService } from '../../../core/services/theme.service';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { ButtonComponent } from '../button/button.component';
 
@@ -16,7 +16,7 @@ export interface NavItem {
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [NgFor, NgClass, LucideAngularModule, ThemeToggleComponent, ButtonComponent],
+  imports: [NgFor, LucideAngularModule, ThemeToggleComponent, ButtonComponent],
   template: `
     <header
       class="navbar"
@@ -27,7 +27,7 @@ export interface NavItem {
         <!-- Logo -->
         <a href="#" class="navbar__logo" aria-label="Creolive Digital — home" (click)="scrollTop($event)">
           <img
-            src="images/logo-full.png"
+            src="images/main-full-logo.png"
             alt="Creolive Digital"
             class="navbar__logo-img"
             width="140"
@@ -42,8 +42,8 @@ export interface NavItem {
               <a
                 class="navbar__link"
                 [class.navbar__link--active]="activeSection() === item.anchor"
-                href="{{ '#' + item.anchor }}"
-                (click)="scrollTo($event, item.anchor)"
+                [href]="item.anchor.startsWith('/') ? item.anchor : '#' + item.anchor"
+                (click)="navigate($event, item.anchor)"
               >{{ item.label }}</a>
             </li>
           </ul>
@@ -95,7 +95,7 @@ export interface NavItem {
     >
       <div class="drawer__header">
         <img
-          src="images/logo-full.png"
+          src="images/main-full-logo.png"
           alt="Creolive Digital"
           class="drawer__logo"
           width="120"
@@ -116,8 +116,8 @@ export interface NavItem {
           <a
             class="drawer__link"
             [class.drawer__link--active]="activeSection() === item.anchor"
-            href="{{ '#' + item.anchor }}"
-            (click)="scrollTo($event, item.anchor)"
+            [href]="item.anchor.startsWith('/') ? item.anchor : '#' + item.anchor"
+            (click)="navigate($event, item.anchor)"
           >{{ item.label }}</a>
         </li>
       </ul>
@@ -134,19 +134,18 @@ export interface NavItem {
 export class NavbarComponent implements OnInit, OnDestroy {
   @Input() navItems: NavItem[] = [];
 
-  private readonly themeService = inject(ThemeService);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly router = inject(Router);
 
   readonly scrolled = signal(false);
   readonly drawerOpen = signal(false);
   readonly activeSection = signal('');
 
-  readonly isDark = computed(() => this.themeService.theme() === 'dark');
-
   readonly menuIcon = Menu;
   readonly closeIcon = X;
 
   private observers: IntersectionObserver[] = [];
+  private rafId: number | null = null;
 
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
@@ -156,11 +155,16 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.observers.forEach(o => o.disconnect());
+    if (this.rafId !== null) cancelAnimationFrame(this.rafId);
   }
 
   @HostListener('window:scroll')
   onWindowScroll(): void {
-    this.scrolled.set(window.scrollY > 80);
+    if (this.rafId !== null) return;
+    this.rafId = requestAnimationFrame(() => {
+      this.scrolled.set(window.scrollY > 80);
+      this.rafId = null;
+    });
   }
 
   @HostListener('window:keydown.escape')
@@ -178,15 +182,35 @@ export class NavbarComponent implements OnInit, OnDestroy {
     document.body.style.overflow = '';
   }
 
-  scrollTo(event: Event, anchor: string): void {
+  navigate(event: Event, anchor: string): void {
     event.preventDefault();
     this.closeDrawer();
-    const el = document.getElementById(anchor);
-    if (el) {
-      const offset = 72; // navbar height
-      const top = el.getBoundingClientRect().top + window.scrollY - offset;
-      window.scrollTo({ top, behavior: 'smooth' });
+    if (anchor.startsWith('/')) {
+      this.router.navigate([anchor]);
+    } else {
+      const el = document.getElementById(anchor);
+      if (el) {
+        const offset = 72;
+        const top = el.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      } else {
+        // Element not on current page — navigate to home then scroll
+        this.router.navigate(['/']).then(() => {
+          setTimeout(() => {
+            const target = document.getElementById(anchor);
+            if (target) {
+              const offset = 72;
+              const top = target.getBoundingClientRect().top + window.scrollY - offset;
+              window.scrollTo({ top, behavior: 'smooth' });
+            }
+          }, 100);
+        });
+      }
     }
+  }
+
+  scrollTo(event: Event, anchor: string): void {
+    this.navigate(event, anchor);
   }
 
   scrollTop(event: Event): void {

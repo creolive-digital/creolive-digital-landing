@@ -3,8 +3,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { LucideAngularModule, Menu, ChevronDown, LogOut, User } from 'lucide-angular';
-import { AuthService } from '../../../../core/services/auth.service';
+import { LucideAngularModule, Menu, ChevronDown, User } from 'lucide-angular';
 import { LayoutService } from '../layout.service';
 import { LogoutButtonComponent } from '../logout-button/logout-button.component';
 
@@ -28,7 +27,7 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
         <h1 class="topbar__title">{{ pageTitle() }}</h1>
       </div>
 
-      <!-- Right side: user menu -->
+      <!-- Right side actions -->
       <div class="topbar__actions">
         <div class="user-menu" #userMenu>
           <button
@@ -41,6 +40,7 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
             <div class="user-menu__avatar" aria-hidden="true">
               <lucide-icon [img]="UserIcon" size="16" />
             </div>
+            <span class="user-menu__name">Admin</span>
             <lucide-icon
               [img]="ChevronDownIcon"
               size="14"
@@ -52,7 +52,7 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
 
           @if (userMenuOpen()) {
             <div class="user-menu__dropdown" role="menu">
-              <div class="user-menu__item user-menu__item--logout" role="menuitem">
+              <div class="user-menu__item" role="menuitem">
                 <app-logout-button />
               </div>
             </div>
@@ -64,8 +64,8 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
   styles: [`
     .topbar {
       height: 64px;
-      background: var(--bg-surface, #fff);
-      border-bottom: 1px solid var(--border-color, #e2e5ea);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-default);
       display: flex;
       align-items: center;
       padding: 0 1.5rem;
@@ -73,41 +73,38 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
       position: sticky;
       top: 0;
       z-index: 100;
+      transition: background var(--duration-moderate) var(--ease-default),
+                  border-color var(--duration-moderate) var(--ease-default);
     }
 
     .topbar__hamburger {
       background: transparent;
       border: none;
-      color: var(--text-secondary, #6b7280);
+      color: var(--text-secondary);
       cursor: pointer;
       padding: 6px;
       border-radius: 8px;
       display: none;
       align-items: center;
       justify-content: center;
-      transition: background .15s;
+      transition: background .15s, color .15s;
     }
-    .topbar__hamburger:hover {
-      background: var(--bg-page, #f0f2f5);
-      color: var(--text-primary, #111318);
-    }
-    @media (max-width: 1023px) {
-      .topbar__hamburger { display: flex; }
-    }
+    .topbar__hamburger:hover { background: var(--bg-overlay); color: var(--text-primary); }
+    @media (max-width: 1023px) { .topbar__hamburger { display: flex; } }
 
     .topbar__title-area { flex: 1; }
-
     .topbar__title {
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--text-primary, #111318);
+      font-family: 'Oxanium', sans-serif;
+      color: var(--text-primary);
       margin: 0;
     }
 
     .topbar__actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
 
     /* ── User menu ──────────────────────────────────────────────────────── */
@@ -118,46 +115,45 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
       align-items: center;
       gap: 0.4rem;
       background: transparent;
-      border: 1px solid var(--border-color, #e2e5ea);
+      border: 1px solid var(--border-default);
       border-radius: 8px;
       padding: 0.35rem 0.65rem;
       cursor: pointer;
-      color: var(--text-secondary, #6b7280);
-      transition: background .15s, color .15s;
+      color: var(--text-secondary);
+      transition: background .15s, color .15s, border-color .15s;
     }
-    .user-menu__trigger:hover {
-      background: var(--bg-page, #f0f2f5);
-      color: var(--text-primary, #111318);
-    }
-    .user-menu__trigger:focus-visible {
-      outline: 2px solid var(--color-primary, #00b4d8);
-      outline-offset: 2px;
-    }
+    .user-menu__trigger:hover { background: var(--bg-overlay); color: var(--text-primary); border-color: var(--border-strong); }
+    .user-menu__trigger:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     .user-menu__avatar {
-      width: 28px;
-      height: 28px;
+      width: 28px; height: 28px;
       border-radius: 50%;
-      background: var(--color-primary, #00b4d8);
-      color: #fff;
+      background: linear-gradient(135deg, #00d4ff, #4ade80);
+      color: #000;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .user-menu__chevron {
-      transition: transform .2s;
+    .user-menu__name {
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: 'Oxanium', sans-serif;
+      color: var(--text-primary);
     }
+    @media (max-width: 480px) { .user-menu__name { display: none; } }
+
+    .user-menu__chevron { transition: transform .2s; }
     .user-menu__chevron--open { transform: rotate(180deg); }
 
     .user-menu__dropdown {
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      background: var(--bg-surface, #fff);
-      border: 1px solid var(--border-color, #e2e5ea);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
       border-radius: 10px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
       min-width: 160px;
       overflow: hidden;
       animation: dropIn .15s ease;
@@ -169,7 +165,6 @@ import { LogoutButtonComponent } from '../logout-button/logout-button.component'
     }
 
     .user-menu__item { padding: 0.5rem 0.75rem; }
-    .user-menu__item--logout { border-top: 1px solid var(--border-color, #e2e5ea); }
   `],
 })
 export class AdminTopbarComponent implements OnInit {
@@ -179,7 +174,6 @@ export class AdminTopbarComponent implements OnInit {
 
   protected readonly MenuIcon = Menu;
   protected readonly ChevronDownIcon = ChevronDown;
-  protected readonly LogOutIcon = LogOut;
   protected readonly UserIcon = User;
 
   readonly pageTitle = signal('Dashboard');
@@ -190,8 +184,7 @@ export class AdminTopbarComponent implements OnInit {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
-    if (!target.closest('.user-menu')) {
+    if (!(event.target as HTMLElement).closest('.user-menu')) {
       this.userMenuOpen.set(false);
     }
   }
@@ -203,9 +196,7 @@ export class AdminTopbarComponent implements OnInit {
       .subscribe(() => this.updateTitle());
   }
 
-  toggleUserMenu(): void {
-    this.userMenuOpen.update(v => !v);
-  }
+  toggleUserMenu(): void { this.userMenuOpen.update(v => !v); }
 
   private updateTitle(): void {
     let route = this.activatedRoute.snapshot;

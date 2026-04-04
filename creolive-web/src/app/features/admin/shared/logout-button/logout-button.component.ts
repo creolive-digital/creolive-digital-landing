@@ -107,7 +107,7 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
       border-color: rgba(255,255,255,.3);
     }
     .logout-btn:focus-visible {
-      outline: 2px solid var(--color-primary, #00b4d8);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -129,7 +129,7 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
     .dialog {
       position: relative;
       background: var(--bg-surface, #1a2332);
-      border: 1px solid var(--border-color, rgba(255,255,255,.12));
+      border: 1px solid var(--border-default);
       border-radius: 14px;
       padding: 2rem 2rem 1.75rem;
       width: min(420px, calc(100vw - 2rem));
@@ -158,13 +158,13 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
     .dialog__title {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text-primary, #f1f5f9);
+      color: var(--text-primary);
       margin-bottom: 0.5rem;
     }
 
     .dialog__desc {
       font-size: 0.85rem;
-      color: var(--text-secondary, #94a3b8);
+      color: var(--text-secondary);
       line-height: 1.55;
       margin-bottom: 1.5rem;
     }
@@ -188,18 +188,18 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
     }
     .dialog__btn:disabled { opacity: .6; cursor: not-allowed; }
     .dialog__btn:focus-visible {
-      outline: 2px solid var(--color-primary, #00b4d8);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
     .dialog__btn--cancel {
       background: transparent;
-      border: 1px solid var(--border-color, rgba(255,255,255,.15));
-      color: var(--text-secondary, #94a3b8);
+      border: 1px solid var(--border-default);
+      color: var(--text-secondary);
     }
     .dialog__btn--cancel:hover:not(:disabled) {
       background: rgba(255,255,255,.06);
-      color: var(--text-primary, #f1f5f9);
+      color: var(--text-primary);
     }
 
     .dialog__btn--confirm {
@@ -229,7 +229,7 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
       border-radius: 6px;
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-secondary, #94a3b8);
+      color: var(--text-secondary);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -238,10 +238,10 @@ import { LucideAngularModule, LogOut, X, AlertTriangle } from 'lucide-angular';
     }
     .dialog__close:hover:not(:disabled) {
       background: rgba(255,255,255,.08);
-      color: var(--text-primary, #f1f5f9);
+      color: var(--text-primary);
     }
     .dialog__close:focus-visible {
-      outline: 2px solid var(--color-primary, #00b4d8);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   `],

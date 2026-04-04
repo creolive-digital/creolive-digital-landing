@@ -6,7 +6,7 @@ import { LucideAngularModule, Plus, Pencil, Trash2, GripVertical, ExternalLink }
 import { environment } from '../../../../environments/environment';
 import { ApiResponse } from '../../../core/models/api-response.model';
 import { ToastService } from '../../../core/services/toast.service';
-import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 
 interface Category { id: number; name: string; slug: string; }
 interface PortfolioImage { id: number; imageUrl: string; sortOrder: number; }
@@ -22,7 +22,7 @@ type Tab = 'items' | 'categories';
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule, DragDropModule, LucideAngularModule, ImageInputComponent],
+  imports: [ReactiveFormsModule, FormsModule, DragDropModule, LucideAngularModule, ImageUploadComponent],
   template: `
     @if (panelOpen()) {
       <div class="panel-backdrop" (click)="closePanel()"></div>
@@ -157,7 +157,7 @@ type Tab = 'items' | 'categories';
           </div>
           <div class="field">
             <label class="field__label">Thumbnail</label>
-            <app-image-input formControlName="thumbnailUrl" />
+            <app-image-upload formControlName="thumbnailUrl" />
           </div>
           <div class="field">
             <label class="field__label">Project URL</label>
@@ -191,9 +191,9 @@ type Tab = 'items' | 'categories';
                   </div>
                 }
               </div>
-              <div class="add-image-col">
-                <app-image-input [(ngModel)]="newImageUrl" [ngModelOptions]="{standalone: true}" />
-                <button type="button" class="btn btn--ghost btn--sm" (click)="addImage()">Add to Gallery</button>
+              <div class="add-image-row">
+                <app-image-upload [(ngModel)]="newImageUrl" [ngModelOptions]="{standalone: true}" />
+                <button type="button" class="btn btn--ghost btn--sm" (click)="addImage()" [disabled]="!newImageUrl">Add</button>
               </div>
             </div>
           }
@@ -232,7 +232,7 @@ type Tab = 'items' | 'categories';
 
     .tab-bar {
       display: flex; align-items: center; gap: 0.5rem;
-      background: var(--bg-surface,#fff); border: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border: 1px solid var(--border-default);
       border-radius: 12px; padding: 0.75rem 1.25rem;
     }
     .tab-bar__spacer { flex: 1; }
@@ -244,25 +244,25 @@ type Tab = 'items' | 'categories';
       transition: background .15s, color .15s;
     }
     .tab-btn--active {
-      background: var(--color-primary,#00b4d8);
+      background: var(--color-primary,var(--accent));
       color: #fff;
     }
-    .tab-btn:not(.tab-btn--active):hover { background: var(--bg-page,#f0f2f5); color: var(--text-primary,#111318); }
+    .tab-btn:not(.tab-btn--active):hover { background: var(--bg-base); color: var(--text-primary,#111318); }
 
     .filter-row { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
     .filter-label { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary,#6b7280); }
     .filter-btn {
       padding: 3px 12px; border-radius: 999px;
-      border: 1px solid var(--border-color,#e2e5ea); background: transparent;
+      border: 1px solid var(--border-default); background: transparent;
       font-size: 0.75rem; font-weight: 600; color: var(--text-secondary,#6b7280); cursor: pointer;
       transition: background .15s;
     }
-    .filter-btn--active { background: var(--color-primary,#00b4d8); border-color: var(--color-primary,#00b4d8); color: #fff; }
+    .filter-btn--active { background: var(--color-primary,var(--accent)); border-color: var(--color-primary,var(--accent)); color: #fff; }
 
     /* Grid */
     .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
     .portfolio-card {
-      background: var(--bg-surface,#fff); border: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border: 1px solid var(--border-default);
       border-radius: 12px; overflow: hidden; position: relative;
       transition: box-shadow .2s;
     }
@@ -270,12 +270,12 @@ type Tab = 'items' | 'categories';
     .portfolio-card--inactive { opacity: .6; }
     .portfolio-card__thumb { width: 100%; height: 150px; object-fit: cover; display: block; }
     .portfolio-card__no-img {
-      height: 150px; background: var(--bg-page,#f0f2f5);
+      height: 150px; background: var(--bg-base);
       display: flex; align-items: center; justify-content: center;
       font-size: 0.78rem; color: var(--text-secondary,#9ca3af);
     }
     .portfolio-card__body { padding: 0.75rem; }
-    .portfolio-card__cat { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary,#00b4d8); }
+    .portfolio-card__cat { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-primary,var(--accent)); }
     .portfolio-card__title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary,#111318); margin: 0.2rem 0 0.5rem; }
     .portfolio-card__actions { display: flex; gap: 0.25rem; }
     .portfolio-card__inactive-badge {
@@ -286,10 +286,10 @@ type Tab = 'items' | 'categories';
     }
 
     /* Categories */
-    .cat-list { background: var(--bg-surface,#fff); border: 1px solid var(--border-color,#e2e5ea); border-radius: 12px; overflow: hidden; }
+    .cat-list { background: var(--bg-surface,#fff); border: 1px solid var(--border-default); border-radius: 12px; overflow: hidden; }
     .cat-row {
       display: flex; align-items: center; padding: 0.85rem 1.25rem;
-      border-bottom: 1px solid var(--border-color,#f0f1f3);
+      border-bottom: 1px solid var(--border-default);
     }
     .cat-row:last-child { border-bottom: none; }
     .cat-row__info { flex: 1; }
@@ -305,7 +305,7 @@ type Tab = 'items' | 'categories';
       display: flex; align-items: center; justify-content: center;
       transition: background .15s;
     }
-    .icon-btn:hover { background: var(--bg-page,#f0f2f5); color: var(--text-primary,#111318); }
+    .icon-btn:hover { background: var(--bg-base); color: var(--text-primary,#111318); }
     .icon-btn--danger:hover { background: rgba(220,38,38,.08); color: #dc2626; }
     .icon-btn--sm { width: 24px; height: 24px; }
 
@@ -315,16 +315,16 @@ type Tab = 'items' | 'categories';
       font-size: 0.84rem; font-weight: 600; cursor: pointer;
     }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
-    .btn--primary { background: var(--color-primary,#00b4d8); border: 1px solid var(--color-primary,#00b4d8); color: #fff; }
+    .btn--primary { background: var(--color-primary,var(--accent)); border: 1px solid var(--color-primary,var(--accent)); color: #fff; }
     .btn--primary:hover:not(:disabled) { background: #009bbf; }
-    .btn--ghost { background: transparent; border: 1px solid var(--border-color,#e2e5ea); color: var(--text-secondary,#6b7280); }
-    .btn--ghost:hover { background: var(--bg-page,#f0f2f5); }
+    .btn--ghost { background: transparent; border: 1px solid var(--border-default); color: var(--text-secondary,#6b7280); }
+    .btn--ghost:hover { background: var(--bg-base); }
     .btn--sm { padding: 0.35rem 0.65rem; font-size: 0.78rem; }
 
     .grid-skeleton { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
     .skeleton-card {
       height: 220px; border-radius: 12px;
-      background: linear-gradient(90deg, var(--border-color,#e5e7eb) 25%,#f3f4f6 50%,var(--border-color,#e5e7eb) 75%);
+      background: linear-gradient(90deg, var(--border-default) 25%,#f3f4f6 50%,var(--border-default) 75%);
       background-size: 200% 100%; animation: shimmer 1.4s infinite;
     }
     @keyframes shimmer { to { background-position: -200% 0; } }
@@ -335,7 +335,7 @@ type Tab = 'items' | 'categories';
     .slide-panel {
       position: fixed; top: 0; right: 0; height: 100vh;
       width: min(540px, 100vw);
-      background: var(--bg-surface,#fff); border-left: 1px solid var(--border-color,#e2e5ea);
+      background: var(--bg-surface,#fff); border-left: 1px solid var(--border-default);
       box-shadow: -8px 0 32px rgba(0,0,0,.12); z-index: 300;
       display: flex; flex-direction: column;
       transform: translateX(100%); transition: transform .3s cubic-bezier(0.4,0,0.2,1);
@@ -345,44 +345,43 @@ type Tab = 'items' | 'categories';
 
     .slide-panel__header {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color,#e2e5ea);
+      padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-default);
     }
     .slide-panel__title { font-size: 1rem; font-weight: 700; color: var(--text-primary,#111318); margin: 0; }
     .slide-panel__close { background: transparent; border: none; color: var(--text-secondary,#6b7280); cursor: pointer; font-size: 1rem; padding: 4px 8px; border-radius: 6px; }
     .slide-panel__body { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; gap: 1.25rem; overflow-y: auto; }
-    .slide-panel__footer { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-color,#e2e5ea); }
+    .slide-panel__footer { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border-default); }
 
     .field { display: flex; flex-direction: column; gap: 0.4rem; }
     .field--row { flex-direction: row; align-items: center; justify-content: space-between; }
     .field__label { font-size: 0.82rem; font-weight: 600; color: var(--text-primary,#111318); }
     .req { color: #dc2626; }
     .field__input {
-      padding: 0.6rem 0.85rem; border: 1px solid var(--border-color,#e2e5ea); border-radius: 8px;
+      padding: 0.6rem 0.85rem; border: 1px solid var(--border-default); border-radius: 8px;
       font-size: 0.85rem; color: var(--text-primary,#111318); background: var(--bg-surface,#fff);
       outline: none; transition: border-color .15s;
     }
-    .field__input:focus { border-color: var(--color-primary,#00b4d8); }
+    .field__input:focus { border-color: var(--color-primary,var(--accent)); }
     .field__input--error { border-color: #dc2626; }
     .field__textarea { resize: vertical; font-family: inherit; }
     .field__hint { font-size: 0.72rem; color: var(--text-secondary,#9ca3af); }
 
-    .img-preview { width: 100%; max-height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color,#e2e5ea); margin-top: 0.4rem; }
+    .img-preview { width: 100%; max-height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-default); margin-top: 0.4rem; }
 
-    .toggle { width: 44px; height: 24px; border-radius: 999px; border: 1px solid var(--border-color,#e2e5ea); background: var(--border-color,#e5e7eb); cursor: pointer; position: relative; padding: 0; transition: background .2s; }
-    .toggle--on { background: var(--color-primary,#00b4d8); border-color: var(--color-primary,#00b4d8); }
+    .toggle { width: 44px; height: 24px; border-radius: 999px; border: 1px solid var(--border-default); background: var(--border-default); cursor: pointer; position: relative; padding: 0; transition: background .2s; }
+    .toggle--on { background: var(--color-primary,var(--accent)); border-color: var(--color-primary,var(--accent)); }
     .toggle__thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
     .toggle--on .toggle__thumb { transform: translateX(20px); }
 
     .gallery-edit { display: flex; flex-direction: column; gap: 6px; }
     .gallery-edit__item {
       display: flex; align-items: center; gap: 8px;
-      background: var(--bg-page,#f0f2f5); border-radius: 8px; padding: 6px 8px;
+      background: var(--bg-base); border-radius: 8px; padding: 6px 8px;
     }
     .gallery-edit__thumb { width: 48px; height: 36px; object-fit: cover; border-radius: 5px; flex-shrink: 0; }
 
     .add-image-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
     .add-image-row .field__input { flex: 1; }
-    .add-image-col { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem; }
   `],
 })
 export class PortfolioAdminComponent implements OnInit {

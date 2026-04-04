@@ -16,7 +16,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 
         <!-- Logo -->
         <div class="login-card__logo">
-          <img src="images/logo-full.png" alt="CREOLIVE DIGITAL" width="160" height="40" />
+          <img src="images/main-full-logo.png" alt="CREOLIVE DIGITAL" width="160" height="40" />
         </div>
 
         <h1 class="login-card__title">Admin Sign In</h1>

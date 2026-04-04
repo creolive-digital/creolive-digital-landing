@@ -7,6 +7,7 @@ import {
 import { ApiService } from '../../../../core/services/api.service';
 import { Service } from '../../../../core/models/service.model';
 import { ServiceCardComponent, ServiceCardData } from '../../../../shared/components/service-card/service-card.component';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 const ICON_MAP: Record<string, LucideIconData> = {
   Globe, Code2, Smartphone, TrendingUp, BrainCircuit, PenTool,
@@ -17,13 +18,13 @@ const SKELETON_RANGE = [1, 2, 3, 4, 5, 6];
 @Component({
   selector: 'app-services-section',
   standalone: true,
-  imports: [NgFor, NgIf, ServiceCardComponent],
+  imports: [NgFor, NgIf, ServiceCardComponent, RevealDirective],
   template: `
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="services__inner">
 
         <!-- Section header -->
-        <div class="services__header">
+        <div class="services__header" appReveal="fadeInUp">
           <span class="services__eyebrow">What We Do</span>
           <h2 id="services-title" class="services__title">Services Tailored for Growth</h2>
           <p class="services__subtitle">
@@ -40,12 +41,13 @@ const SKELETON_RANGE = [1, 2, 3, 4, 5, 6];
           />
         </div>
 
-        <!-- Live cards -->
+        <!-- Live cards — stagger each card via revealDelay -->
         <div *ngIf="!loading()" class="services__grid">
           <div
             *ngFor="let svc of services(); let i = index"
             class="services__card-wrap"
-            [style.animation-delay]="(i * 0.1) + 's'"
+            appReveal="scaleIn"
+            [revealDelay]="i * 80"
           >
             <app-service-card [data]="svc" [index]="i + 1" />
           </div>

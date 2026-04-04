@@ -6,19 +6,20 @@ import { isPlatformBrowser, NgFor, NgIf } from '@angular/common';
 import { ApiService } from '../../../../core/services/api.service';
 import { Testimonial } from '../../../../core/models/testimonial.model';
 import { TestimonialCardComponent, TestimonialCardData } from '../../../../shared/components/testimonial-card/testimonial-card.component';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 const SKELETON_RANGE = [1, 2, 3];
 
 @Component({
   selector: 'app-testimonials-section',
   standalone: true,
-  imports: [NgFor, NgIf, TestimonialCardComponent],
+  imports: [NgFor, NgIf, TestimonialCardComponent, RevealDirective],
   template: `
     <section *ngIf="testimonials().length > 0 || loading()" class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
       <div class="testimonials__inner">
 
         <!-- Header -->
-        <div class="testimonials__header">
+        <div class="testimonials__header" appReveal="fadeInUp">
           <span class="testimonials__eyebrow">Client Stories</span>
           <h2 id="testimonials-title" class="testimonials__title">What Our Clients Say</h2>
         </div>
@@ -29,7 +30,8 @@ const SKELETON_RANGE = [1, 2, 3];
         </div>
 
         <!-- Desktop grid -->
-        <div *ngIf="!loading()" class="testimonials__grid testimonials__grid--desktop">
+        <div *ngIf="!loading()" class="testimonials__grid testimonials__grid--desktop"
+          appReveal="staggerChildren" [staggerDelay]="100">
           <app-testimonial-card
             *ngFor="let t of testimonials()"
             [data]="toCardData(t)"

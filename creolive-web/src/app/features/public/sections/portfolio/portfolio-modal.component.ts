@@ -26,7 +26,11 @@ import { PortfolioItem } from '../../../../core/models/portfolio.model';
 
         <!-- Gallery -->
         <div class="modal__gallery">
-          <div class="modal__main-image-wrap">
+          <div
+            class="modal__main-image-wrap"
+            (touchstart)="onTouchStart($event)"
+            (touchend)="onTouchEnd($event)"
+          >
             <button *ngIf="allImages().length > 1" class="modal__nav modal__nav--prev" aria-label="Previous image" (click)="prev()">
               <lucide-icon [img]="chevLeft" size="22" aria-hidden="true" />
             </button>
@@ -111,5 +115,18 @@ export class PortfolioModalComponent {
     if (e.key === 'Escape') this.close.emit();
     if (e.key === 'ArrowLeft') this.prev();
     if (e.key === 'ArrowRight') this.next();
+  }
+
+  private touchStartX = 0;
+
+  onTouchStart(e: TouchEvent): void {
+    this.touchStartX = e.changedTouches[0].clientX;
+  }
+
+  onTouchEnd(e: TouchEvent): void {
+    const dx = e.changedTouches[0].clientX - this.touchStartX;
+    if (Math.abs(dx) > 50) {
+      dx < 0 ? this.next() : this.prev();
+    }
   }
 }

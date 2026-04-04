@@ -16,12 +16,40 @@
 
 // ── Base Styles ──────────────────────────────────────────────────────────────
 
+h1, h2, h3, h4, h5, h6,
+.section__title,
+.stat-card__value,
+.page-title,
+.topbar__title {
+  font-family: var(--font-display);
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg-base);
   color: var(--text-primary);
   transition:
     background-color var(--duration-moderate) var(--ease-default),
+    color var(--duration-moderate) var(--ease-default);
+}
+
+// Smooth theme transitions for all section and card elements
+section,
+header,
+footer,
+[class*="__card"],
+[class*="__form-card"],
+[class*="__featured"],
+[class*="__inner"],
+[class*="__eyebrow"],
+[class*="__title"],
+[class*="__subtitle"],
+[class*="__body"],
+[class*="__filter"] {
+  transition:
+    background var(--duration-moderate) var(--ease-default),
+    background-color var(--duration-moderate) var(--ease-default),
+    border-color var(--duration-moderate) var(--ease-default),
     color var(--duration-moderate) var(--ease-default);
 }
 

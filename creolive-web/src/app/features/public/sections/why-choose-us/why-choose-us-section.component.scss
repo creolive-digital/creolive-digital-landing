@@ -1,9 +1,33 @@
 @use '../../../../../styles/layout/breakpoints' as bp;
 
 .why {
-  background: #001a3a;
+  background: var(--section-bg-grad-why);
   padding: var(--space-20) var(--space-6);
-  color: #fff;
+  color: var(--heading-color);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--decor-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--decor-grid) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--decor-radial) 0%, transparent 70%);
+    pointer-events: none;
+  }
 
   @include bp.respond-to('md') {
     padding: var(--space-24) var(--space-8);
@@ -12,6 +36,8 @@
   &__inner {
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-14);
@@ -29,7 +55,7 @@
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: var(--space-8);
-    color: #fff;
+    color: var(--heading-color);
   }
 
   &__stat-grid {
@@ -43,9 +69,10 @@
     align-items: baseline;
     gap: 2px;
     font-size: clamp(2.5rem, 5vw, 3.5rem);
-    font-weight: 900;
+    font-weight: 800;
+    font-family: var(--font-display);
     line-height: 1;
-    background: linear-gradient(135deg, var(--color-primary, #0052a5) 0%, var(--color-green, #00a86b) 100%);
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-alt) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -54,7 +81,7 @@
   &__stat-plus {
     font-size: 2rem;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--color-primary, #0052a5) 0%, var(--color-green, #00a86b) 100%);
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-alt) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -62,7 +89,7 @@
 
   &__stat-label {
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--muted-color);
     margin-top: var(--space-2);
     font-weight: 500;
   }
@@ -71,7 +98,7 @@
   &__props-title {
     font-size: 1.375rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--heading-color);
     margin-bottom: var(--space-6);
   }
 
@@ -96,24 +123,24 @@
     width: 36px;
     height: 36px;
     border-radius: var(--radius-md);
-    background: rgba(0, 168, 107, 0.15);
-    border: 1px solid rgba(0, 168, 107, 0.3);
+    background: var(--accent-alt-dim);
+    border: 1px solid var(--accent-alt-border);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-green, #00a86b);
+    color: var(--accent-alt);
   }
 
   &__prop-title {
     font-size: 0.9375rem;
     font-weight: 700;
-    color: #fff;
+    color: var(--heading-color);
     margin-bottom: var(--space-1);
   }
 
   &__prop-desc {
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--muted-color);
     line-height: 1.6;
   }
 }

@@ -18,11 +18,13 @@ export interface PortfolioCardData {
       <ng-container *ngIf="!skeleton; else skeletonTpl">
         <div class="portfolio-card__image-wrap">
           <img
-            [src]="data?.thumbnailUrl || 'assets/images/placeholder.webp'"
+            [src]="data?.thumbnailUrl || PLACEHOLDER"
             [alt]="data?.title"
             class="portfolio-card__image"
             loading="lazy"
+            (error)="onImgError($event)"
           />
+          <div class="portfolio-card__overlay-glow" aria-hidden="true"></div>
           <div class="portfolio-card__overlay" aria-hidden="true">
             <span class="portfolio-card__badge">{{ data?.categoryName }}</span>
             <h3 class="portfolio-card__title">{{ data?.title }}</h3>
@@ -51,4 +53,9 @@ export class PortfolioCardComponent {
   @Input() skeleton = false;
 
   readonly externalLinkIcon = ExternalLink;
+  readonly PLACEHOLDER = '/images/img-placeholder.svg';
+
+  onImgError(event: Event): void {
+    (event.target as HTMLImageElement).src = this.PLACEHOLDER;
+  }
 }

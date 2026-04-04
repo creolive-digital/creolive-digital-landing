@@ -30,11 +30,14 @@ interface NavItem {
       <!-- Logo area -->
       <div class="sidebar__logo">
         @if (!layout.sidebarCollapsed()) {
-          <span class="sidebar__brand">CREOLIVE<br><em>DIGITAL</em></span>
+          <a routerLink="/admin/dashboard" class="sidebar__logo-link">
+            <img src="images/main-full-logo.png" alt="CREOLIVE DIGITAL" class="sidebar__logo-full" />
+          </a>
         } @else {
-          <span class="sidebar__brand-icon">CD</span>
+          <a routerLink="/admin/dashboard" class="sidebar__logo-link sidebar__logo-link--mini">
+            <img src="images/main-mini-logo.png" alt="CD" class="sidebar__logo-mini" />
+          </a>
         }
-        <!-- Mobile close button -->
         <button
           class="sidebar__mobile-close"
           (click)="layout.closeMobileDrawer()"
@@ -71,13 +74,15 @@ interface NavItem {
         class="sidebar__collapse-btn"
         (click)="layout.toggleSidebar()"
         [attr.aria-label]="layout.sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
-        [attr.title]="layout.sidebarCollapsed() ? 'Expand' : 'Collapse'"
       >
         <lucide-icon
           [img]="layout.sidebarCollapsed() ? ChevronRightIcon : ChevronLeftIcon"
           size="16"
           aria-hidden="true"
         />
+        @if (!layout.sidebarCollapsed()) {
+          <span class="sidebar__collapse-label">Collapse</span>
+        }
       </button>
     </aside>
   `,
@@ -86,7 +91,8 @@ interface NavItem {
     .sidebar-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,.55);
+      background: rgba(0,0,0,.6);
+      backdrop-filter: blur(4px);
       z-index: 199;
       display: none;
     }
@@ -97,35 +103,27 @@ interface NavItem {
     /* ── Sidebar shell ──────────────────────────────────────────────────── */
     .sidebar {
       position: fixed;
-      top: 0;
-      left: 0;
+      top: 0; left: 0;
       height: 100vh;
       width: 240px;
-      background: #001429;
-      color: #fff;
+      background: #020c18;
+      border-right: 1px solid rgba(0,212,255,0.08);
       display: flex;
       flex-direction: column;
-      transition: width .25s ease, transform .25s ease;
+      transition: width .25s cubic-bezier(0.16,1,0.3,1), transform .25s cubic-bezier(0.16,1,0.3,1);
       z-index: 200;
       overflow: hidden;
     }
 
-    /* Collapsed (icon-only, 64px) */
     .sidebar--collapsed { width: 64px; }
-    .sidebar--collapsed .sidebar__label { display: none; }
 
-    /* Mobile: hide off-screen by default, slide in when open */
     @media (max-width: 767px) {
-      .sidebar {
-        transform: translateX(-100%);
-        box-shadow: 4px 0 20px rgba(0,0,0,.4);
-      }
+      .sidebar { transform: translateX(-100%); box-shadow: 8px 0 40px rgba(0,0,0,.6); width: 260px; }
       .sidebar--open { transform: translateX(0); }
       .sidebar__collapse-btn { display: none; }
     }
     @media (min-width: 768px) and (max-width: 1023px) {
       .sidebar { width: 64px; }
-      .sidebar__label { display: none !important; }
       .sidebar__mobile-close { display: none; }
     }
     @media (min-width: 1024px) {
@@ -135,56 +133,62 @@ interface NavItem {
     /* ── Logo area ──────────────────────────────────────────────────────── */
     .sidebar__logo {
       height: 64px;
-      padding: 0 1.25rem;
+      padding: 0 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(255,255,255,.08);
+      border-bottom: 1px solid rgba(0,212,255,0.08);
       flex-shrink: 0;
     }
 
-    .sidebar__brand {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #fff;
-      line-height: 1.3;
+    .sidebar__logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex: 1;
+      min-width: 0;
     }
-    .sidebar__brand em {
-      font-style: normal;
-      color: var(--color-primary, #00b4d8);
-    }
+    .sidebar__logo-link--mini { justify-content: center; }
 
-    .sidebar__brand-icon {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--color-primary, #00b4d8);
-      letter-spacing: 0.05em;
+    .sidebar__logo-full {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      max-width: 160px;
+    }
+    .sidebar__logo-mini {
+      height: 34px;
+      width: 34px;
+      object-fit: contain;
+      border-radius: 6px;
     }
 
     .sidebar__mobile-close {
       background: transparent;
       border: none;
-      color: rgba(255,255,255,.6);
+      color: rgba(255,255,255,.5);
       cursor: pointer;
-      padding: 4px;
+      padding: 6px;
       display: flex;
       align-items: center;
       border-radius: 6px;
+      flex-shrink: 0;
+      transition: color .15s, background .15s;
     }
-    .sidebar__mobile-close:hover { color: #fff; }
+    .sidebar__mobile-close:hover { color: #fff; background: rgba(255,255,255,.08); }
 
     /* ── Nav ────────────────────────────────────────────────────────────── */
     .sidebar__nav {
       flex: 1;
-      padding: 0.75rem 0;
+      padding: 0.625rem 0.5rem;
       overflow-y: auto;
       overflow-x: hidden;
+      scrollbar-width: none;
     }
+    .sidebar__nav::-webkit-scrollbar { display: none; }
     .sidebar__nav ul {
       list-style: none;
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -194,62 +198,52 @@ interface NavItem {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.6rem 1.25rem;
-      color: rgba(255,255,255,.65);
+      padding: 0.6rem 0.75rem;
+      color: rgba(255,255,255,.55);
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 500;
-      border-radius: 0;
-      transition: background .15s, color .15s;
+      font-family: 'Oxanium', sans-serif;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background .15s, color .15s, border-color .15s;
       white-space: nowrap;
-      position: relative;
     }
-    .sidebar__link:hover {
-      background: rgba(255,255,255,.07);
-      color: #fff;
-    }
+    .sidebar__link:hover { background: rgba(255,255,255,.07); color: #fff; }
     .sidebar__link--active {
-      background: var(--color-primary, #00b4d8) !important;
-      color: #fff !important;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15) 0%, rgba(74,222,128,0.08) 100%) !important;
+      color: #00d4ff !important;
+      border-color: rgba(0,212,255,0.2) !important;
     }
-    .sidebar__link--active::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: rgba(255,255,255,.5);
-      border-radius: 0 2px 2px 0;
+    .sidebar__link--active .sidebar__icon {
+      color: #00d4ff;
+      filter: drop-shadow(0 0 6px rgba(0,212,255,0.5));
     }
-
     .sidebar__icon { flex-shrink: 0; }
 
-    /* Collapsed: center icons */
-    .sidebar--collapsed .sidebar__link {
-      padding: 0.6rem;
-      justify-content: center;
-    }
-    .sidebar--collapsed .sidebar__link::before { display: none; }
+    .sidebar--collapsed .sidebar__link { padding: 0.65rem; justify-content: center; gap: 0; }
 
     /* ── Collapse button ────────────────────────────────────────────────── */
     .sidebar__collapse-btn {
       height: 44px;
+      padding: 0 0.75rem;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 0.5rem;
       background: transparent;
       border: none;
-      border-top: 1px solid rgba(255,255,255,.08);
-      color: rgba(255,255,255,.4);
+      border-top: 1px solid rgba(0,212,255,0.08);
+      color: rgba(255,255,255,.35);
       cursor: pointer;
       flex-shrink: 0;
+      font-family: 'Oxanium', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
       transition: color .15s, background .15s;
+      white-space: nowrap;
+      overflow: hidden;
     }
-    .sidebar__collapse-btn:hover {
-      background: rgba(255,255,255,.05);
-      color: #fff;
-    }
+    .sidebar__collapse-btn:hover { background: rgba(255,255,255,.04); color: rgba(255,255,255,.7); }
   `],
 })
 export class AdminSidebarComponent {
@@ -260,19 +254,17 @@ export class AdminSidebarComponent {
   protected readonly ChevronRightIcon = ChevronRight;
 
   readonly navItems: NavItem[] = [
-    { label: 'Dashboard',    icon: LayoutDashboard,      route: '/admin/dashboard' },
-    { label: 'Navigation',   icon: Navigation,            route: '/admin/navigation' },
-    { label: 'Services',     icon: Briefcase,             route: '/admin/services' },
-    { label: 'Portfolio',    icon: Image,                 route: '/admin/portfolio' },
-    { label: 'Testimonials', icon: MessageSquareQuote,    route: '/admin/testimonials' },
-    { label: 'Social Media', icon: Share2,                route: '/admin/social-media' },
-    { label: 'Site Settings',icon: Settings,              route: '/admin/settings' },
-    { label: 'Blog',         icon: BookOpen,              route: '/admin/blog' },
-    { label: 'Leads',        icon: Inbox,                 route: '/admin/leads' },
+    { label: 'Dashboard',    icon: LayoutDashboard,   route: '/admin/dashboard' },
+    { label: 'Navigation',   icon: Navigation,         route: '/admin/navigation' },
+    { label: 'Services',     icon: Briefcase,          route: '/admin/services' },
+    { label: 'Portfolio',    icon: Image,              route: '/admin/portfolio' },
+    { label: 'Testimonials', icon: MessageSquareQuote, route: '/admin/testimonials' },
+    { label: 'Social Media', icon: Share2,             route: '/admin/social-media' },
+    { label: 'Site Settings',icon: Settings,           route: '/admin/settings' },
+    { label: 'Blog',         icon: BookOpen,           route: '/admin/blog' },
+    { label: 'Leads',        icon: Inbox,              route: '/admin/leads' },
   ];
 
   @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.layout.closeMobileDrawer();
-  }
+  onEscape(): void { this.layout.closeMobileDrawer(); }
 }

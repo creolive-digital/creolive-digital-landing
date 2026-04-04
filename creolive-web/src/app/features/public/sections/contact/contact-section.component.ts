@@ -12,6 +12,7 @@ import { TextareaFieldComponent } from '../../../../shared/components/textarea-f
 import { SelectFieldComponent, SelectOption } from '../../../../shared/components/select-field/select-field.component';
 import { RadioGroupComponent, RadioOption } from '../../../../shared/components/radio-group/radio-group.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 const BUDGET_OPTIONS: SelectOption[] = [
   { value: 'under-1k',  label: 'Under $1,000' },
@@ -35,13 +36,14 @@ const CONTACT_METHOD_OPTIONS: RadioOption[] = [
     NgIf, NgFor, ReactiveFormsModule, LucideAngularModule,
     InputFieldComponent, TextareaFieldComponent, SelectFieldComponent,
     RadioGroupComponent, ButtonComponent,
+    RevealDirective,
   ],
   template: `
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__inner">
 
         <!-- Left: info -->
-        <div class="contact__info">
+        <div class="contact__info" appReveal="fadeInLeft">
           <span class="contact__eyebrow">Get in Touch</span>
           <h2 id="contact-title" class="contact__title">Let's Build Something Amazing</h2>
           <p class="contact__subtitle">
@@ -99,7 +101,7 @@ const CONTACT_METHOD_OPTIONS: RadioOption[] = [
         </div>
 
         <!-- Right: form -->
-        <div class="contact__form-card">
+        <div class="contact__form-card" appReveal="fadeInRight">
 
           <!-- Success state -->
           <div *ngIf="submitted()" class="contact__success">

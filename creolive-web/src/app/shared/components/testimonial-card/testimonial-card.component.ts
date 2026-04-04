@@ -24,13 +24,14 @@ export interface TestimonialCardData {
         <hr class="testimonial-card__divider" />
         <div class="testimonial-card__footer">
           <img
-            *ngIf="data?.imageUrl"
+            *ngIf="data?.imageUrl && !imgError"
             [src]="data!.imageUrl"
             [alt]="data?.clientName"
             class="testimonial-card__avatar"
             loading="lazy"
+            (error)="imgError = true"
           />
-          <div class="testimonial-card__avatar-placeholder" *ngIf="!data?.imageUrl" aria-hidden="true">
+          <div class="testimonial-card__avatar-placeholder" *ngIf="!data?.imageUrl || imgError" aria-hidden="true">
             {{ data?.clientName?.charAt(0) }}
           </div>
           <div class="testimonial-card__info">
@@ -67,6 +68,7 @@ export interface TestimonialCardData {
 export class TestimonialCardComponent {
   @Input() data: TestimonialCardData | null = null;
   @Input() skeleton = false;
+  imgError = false;
 
   readonly quoteIcon = Quote;
 

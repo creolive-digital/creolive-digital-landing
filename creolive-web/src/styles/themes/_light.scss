@@ -1,16 +1,100 @@
 // ── Light Theme ───────────────────────────────────────────────────────────────
 
 :root[data-theme='light'] {
+  // ─── Base backgrounds ────────────────────────────────────────────────────
   --bg-base:        #FFFFFF;
   --bg-surface:     #F5F7FA;
   --bg-elevated:    #FFFFFF;
   --bg-overlay:     #EEF2F7;
 
+  // ─── Text ────────────────────────────────────────────────────────────────
   --text-primary:   #0D1117;
   --text-secondary: #4A5568;
   --text-muted:     #718096;
   --text-inverse:   #FFFFFF;
 
+  // ─── Borders ─────────────────────────────────────────────────────────────
   --border-default: #E2E8F0;
   --border-strong:  #CBD5E0;
+
+  // ─── Section backgrounds ──────────────────────────────────────────────────
+  --section-bg:            #ffffff;
+  --section-bg-alt:        #f5f7fa;
+  --section-bg-grad:       linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+  --section-bg-grad-alt:   linear-gradient(180deg, #f5f7fa 0%, #ffffff 50%, #f5f7fa 100%);
+  --section-bg-grad-why:   linear-gradient(160deg, #f5f7fa 0%, #ffffff 50%, #eef2f7 100%);
+  --section-bg-grad-port:  linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%);
+  --section-bg-grad-blog:  linear-gradient(180deg, #eef2f7 0%, #f5f7fa 100%);
+
+  // ─── Cards ───────────────────────────────────────────────────────────────
+  --card-bg:              #ffffff;
+  --card-bg-hover:        #fafbff;
+  --card-border:          #e2e8f0;
+  --card-border-hover:    rgba(0, 82, 165, 0.35);
+  --card-shadow-hover:    0 12px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 82, 165, 0.15);
+
+  // ─── Section typography ───────────────────────────────────────────────────
+  --heading-color:  #0d1117;
+  --body-color:     #4a5568;
+  --muted-color:    #718096;
+  --dimmed-color:   #a0aec0;
+  --label-color:    #a0aec0;
+
+  // ─── Accent palette ───────────────────────────────────────────────────────
+  --accent:              #0052a5;
+  --accent-dim:          rgba(0, 82, 165, 0.1);
+  --accent-border:       rgba(0, 82, 165, 0.3);
+  --accent-glow-sm:      rgba(0, 82, 165, 0.12);
+  --accent-alt:          #6a9430;
+  --accent-alt-dim:      rgba(106, 148, 48, 0.1);
+  --accent-alt-border:   rgba(106, 148, 48, 0.3);
+  --accent-3:            #7c3aed;
+  --accent-3-dim:        rgba(124, 58, 237, 0.08);
+  --accent-3-border:     rgba(124, 58, 237, 0.25);
+
+  // ─── Gradient headings ────────────────────────────────────────────────────
+  --gradient-heading:        linear-gradient(135deg, #0d1117 0%, #0052a5 60%, #6a9430 100%);
+  --gradient-heading-cyan:   linear-gradient(135deg, #0d1117 0%, #0052a5 100%);
+  --gradient-heading-green:  linear-gradient(135deg, #0d1117 0%, #6a9430 60%, #0052a5 100%);
+  --gradient-heading-purple: linear-gradient(135deg, #0d1117 0%, #7c3aed 60%, #0052a5 100%);
+
+  // ─── Decorative patterns (subtle in light mode) ───────────────────────────
+  --decor-dot:          rgba(0, 82, 165, 0.04);
+  --decor-grid:         rgba(0, 82, 165, 0.03);
+  --decor-radial:       rgba(0, 82, 165, 0.05);
+  --decor-radial-green: rgba(106, 148, 48, 0.05);
+
+  // ─── Filter buttons ───────────────────────────────────────────────────────
+  --filter-bg:            #f5f7fa;
+  --filter-border:        #e2e8f0;
+  --filter-text:          #718096;
+  --filter-bg-hover:      #eef2f7;
+  --filter-border-hover:  rgba(0, 82, 165, 0.4);
+  --filter-text-hover:    #0052a5;
+  --filter-bg-active:     rgba(0, 82, 165, 0.1);
+  --filter-border-active: rgba(0, 82, 165, 0.5);
+  --filter-text-active:   #0052a5;
+
+  // ─── Footer ──────────────────────────────────────────────────────────────
+  --footer-bg:            linear-gradient(180deg, #f5f7fa 0%, #eef2f7 100%);
+  --footer-border-top:    rgba(0, 82, 165, 0.08);
+  --footer-text:          #718096;
+  --footer-tagline:       #0d1117;
+  --footer-desc:          #718096;
+  --footer-link:          #4a5568;
+  --footer-link-hover:    #0052a5;
+  --footer-title:         #0052a5;
+  --footer-copyright:     #a0aec0;
+  --footer-credit:        rgba(0, 82, 165, 0.6);
+  --footer-social-bg:     #ffffff;
+  --footer-social-border: #e2e8f0;
+  --footer-social-text:   #718096;
+  --footer-bottom-border: rgba(0, 82, 165, 0.06);
+
+  // ─── Navbar ──────────────────────────────────────────────────────────────
+  --navbar-scrolled-bg:     rgba(255, 255, 255, 0.95);
+  --navbar-scrolled-border: rgba(0, 82, 165, 0.12);
+  --navbar-scrolled-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --navbar-link-hover:      #0052a5;
+  --navbar-link-active:     #0052a5;
 }

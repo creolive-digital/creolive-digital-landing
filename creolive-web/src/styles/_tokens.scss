@@ -68,10 +68,38 @@
   --shadow-green:   0 8px 24px rgba(141, 198, 63, 0.30);
   --shadow-red:     0 8px 24px rgba(237, 28, 36, 0.25);
 
+  // ─── Neon / Glow Palette ──────────────────────────────────────────────────
+  --neon-cyan:        #00d4ff;
+  --neon-cyan-dim:    rgba(0, 212, 255, 0.15);
+  --neon-cyan-glow:   0 0 20px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 212, 255, 0.15);
+  --neon-green:       #4ade80;
+  --neon-green-dim:   rgba(74, 222, 128, 0.12);
+  --neon-green-glow:  0 0 20px rgba(74, 222, 128, 0.35), 0 0 60px rgba(74, 222, 128, 0.12);
+  --neon-purple:      #a78bfa;
+  --neon-purple-dim:  rgba(167, 139, 250, 0.12);
+
+  // ─── Glass surfaces ───────────────────────────────────────────────────────
+  --glass-bg:         rgba(255, 255, 255, 0.04);
+  --glass-bg-hover:   rgba(255, 255, 255, 0.08);
+  --glass-border:     rgba(255, 255, 255, 0.10);
+  --glass-border-hover: rgba(0, 212, 255, 0.35);
+  --glass-blur:       blur(16px);
+
+  // ─── Gradient text ────────────────────────────────────────────────────────
+  --gradient-text-primary: linear-gradient(135deg, #fff 0%, #00d4ff 50%, #4ade80 100%);
+  --gradient-text-cyan:    linear-gradient(90deg, #00d4ff 0%, #4ade80 100%);
+  --gradient-hero-dark:    linear-gradient(160deg, #020c18 0%, #051530 40%, #0a2040 70%, #071828 100%);
+
+  // ─── Glow shadows ─────────────────────────────────────────────────────────
+  --shadow-glow-cyan:    0 8px 32px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.15);
+  --shadow-glow-green:   0 8px 32px rgba(74, 222, 128, 0.2), 0 0 0 1px rgba(74, 222, 128, 0.12);
+  --shadow-glow-card:    0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-glow-card-hover: 0 12px 40px rgba(0, 212, 255, 0.2), 0 0 0 1px rgba(0, 212, 255, 0.25);
+
   // ─── Typography ───────────────────────────────────────────────────────────
-  --font-display: 'Syne', sans-serif;
-  --font-body:    'Inter', sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --font-display: 'Oxanium', 'Syne Variable', 'Syne', system-ui, sans-serif;
+  --font-body:    'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Cascadia Code', monospace;
 
   // ─── Animation Durations ──────────────────────────────────────────────────
   --duration-instant:  50ms;

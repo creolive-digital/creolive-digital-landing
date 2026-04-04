@@ -1,8 +1,10 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Title, Meta } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
 import { BlogCardComponent, BlogCardData } from '../../../shared/components/blog-card/blog-card.component';
+import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
+import { NavService } from '../../../core/services/nav.service';
+import { BlogPostSummaryDto } from '../../../core/models/blog.model';
 import { environment } from '../../../../environments/environment';
 
 interface TagDto { id: number; name: string; slug: string; postCount: number; }
@@ -11,8 +13,9 @@ interface ApiPage<T> { data: T[]; pagination: { totalItems: number; page: number
 @Component({
   selector: 'app-blog',
   standalone: true,
-  imports: [RouterLink, BlogCardComponent],
+  imports: [BlogCardComponent, NavbarComponent],
   template: `
+    <app-navbar [navItems]="navService.navItems()" />
     <main class="blog-page">
       <!-- Hero banner -->
       <section class="blog-hero">
@@ -81,6 +84,7 @@ interface ApiPage<T> { data: T[]; pagination: { totalItems: number; page: number
     </main>
   `,
   styles: [`
+    .blog-page { padding-top: 72px; }
     .blog-hero {
       background: linear-gradient(135deg, #001829 0%, #003c52 60%, #005a7a 100%);
       padding: 4rem 1.5rem 3rem;
@@ -140,9 +144,10 @@ export class BlogComponent implements OnInit {
   private title = inject(Title);
   private meta  = inject(Meta);
   private api   = environment.apiUrl;
+  readonly navService = inject(NavService);
 
   tags       = signal<TagDto[]>([]);
-  posts      = signal<any[]>([]);
+  posts      = signal<BlogPostSummaryDto[]>([]);
   loading    = signal(true);
   loadingMore= signal(false);
   activeTag  = signal('');
@@ -154,6 +159,7 @@ export class BlogComponent implements OnInit {
   canLoadMore = signal(false);
 
   ngOnInit(): void {
+    this.navService.load();
     this.title.setTitle('Blog | CREOLIVE DIGITAL');
     this.meta.updateTag({ name: 'description', content: 'Insights, tutorials, and digital strategy articles from CREOLIVE DIGITAL.' });
 
@@ -186,7 +192,7 @@ export class BlogComponent implements OnInit {
     if (tag) params['tag'] = tag;
 
     const qs = new URLSearchParams(params).toString();
-    this.http.get<ApiPage<any>>(`${this.api}/blog?${qs}`)
+    this.http.get<ApiPage<BlogPostSummaryDto>>(`${this.api}/blog?${qs}`)
       .subscribe({
         next: res => {
           this.totalItems = res.pagination.totalItems;
@@ -200,7 +206,7 @@ export class BlogComponent implements OnInit {
       });
   }
 
-  toCardData(post: any): BlogCardData {
+  toCardData(post: BlogPostSummaryDto): BlogCardData {
     return {
       title:            post.title,
       slug:             post.slug,

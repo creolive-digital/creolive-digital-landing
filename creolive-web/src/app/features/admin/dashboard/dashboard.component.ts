@@ -157,8 +157,8 @@ interface DashboardData {
     }
 
     .stat-card {
-      background: var(--bg-surface, #fff);
-      border: 1px solid var(--border-color, #e2e5ea);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
       border-radius: 12px;
       padding: 1.3rem 1.5rem;
       position: relative;
@@ -175,7 +175,7 @@ interface DashboardData {
       margin-bottom: 0.85rem;
       position: relative;
     }
-    .stat-card--teal  .stat-card__icon { background: rgba(0,180,216,.12); color: #00b4d8; }
+    .stat-card--teal  .stat-card__icon { background: rgba(0,180,216,.12); color: var(--accent); }
     .stat-card--blue  .stat-card__icon { background: rgba(59,130,246,.12); color: #3b82f6; }
     .stat-card--purple .stat-card__icon { background: rgba(139,92,246,.12); color: #8b5cf6; }
     .stat-card--red   .stat-card__icon { background: rgba(220,38,38,.12);  color: #dc2626; }
@@ -200,20 +200,21 @@ interface DashboardData {
 
     .stat-card__value {
       font-size: 1.9rem;
+      font-family: 'Oxanium', sans-serif;
       font-weight: 800;
-      color: var(--text-primary, #111318);
+      color: var(--text-primary);
       line-height: 1;
       margin-bottom: 0.35rem;
     }
     .stat-card__label {
       font-size: 0.8rem;
       font-weight: 500;
-      color: var(--text-secondary, #6b7280);
+      color: var(--text-secondary);
     }
 
     /* ── Skeleton ───────────────────────────────────────────────────────── */
     .skeleton {
-      background: linear-gradient(90deg, var(--border-color, #e5e7eb) 25%, #f3f4f6 50%, var(--border-color, #e5e7eb) 75%);
+      background: linear-gradient(90deg, var(--border-default) 25%, #f3f4f6 50%, var(--border-default) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
       border-radius: 6px;
@@ -227,8 +228,8 @@ interface DashboardData {
 
     /* ── Section ────────────────────────────────────────────────────────── */
     .section {
-      background: var(--bg-surface, #fff);
-      border: 1px solid var(--border-color, #e2e5ea);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
       border-radius: 12px;
       padding: 1.5rem;
     }
@@ -241,14 +242,14 @@ interface DashboardData {
     .section__title {
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--text-primary, #111318);
+      color: var(--text-primary);
       margin: 0 0 1rem;
     }
     .section__header .section__title { margin: 0; }
     .section__link {
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--color-primary, #00b4d8);
+      color: var(--accent);
       text-decoration: none;
     }
     .section__link:hover { text-decoration: underline; }
@@ -260,18 +261,18 @@ interface DashboardData {
       align-items: center;
       gap: 0.4rem;
       padding: 0.55rem 1rem;
-      background: var(--bg-page, #f0f2f5);
-      border: 1px solid var(--border-color, #e2e5ea);
+      background: var(--bg-base);
+      border: 1px solid var(--border-default);
       border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-primary, #111318);
+      color: var(--text-primary);
       text-decoration: none;
       transition: background .15s, border-color .15s;
     }
     .qa-btn:hover {
-      background: var(--color-primary, #00b4d8);
-      border-color: var(--color-primary, #00b4d8);
+      background: var(--accent);
+      border-color: var(--accent);
       color: #fff;
     }
 
@@ -287,21 +288,21 @@ interface DashboardData {
       padding: 0.5rem 0.75rem;
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--text-secondary, #6b7280);
+      color: var(--text-secondary);
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      border-bottom: 1px solid var(--border-color, #e2e5ea);
+      border-bottom: 1px solid var(--border-default);
     }
     .leads-table__row {
-      border-bottom: 1px solid var(--border-color, #f0f1f3);
+      border-bottom: 1px solid var(--border-default);
       cursor: pointer;
       transition: background .1s;
     }
-    .leads-table__row:hover { background: var(--bg-page, #f5f8ff); }
+    .leads-table__row:hover { background: var(--bg-overlay); }
     .leads-table__row--unread { background: rgba(0,180,216,.04); }
-    .leads-table__row:focus-visible { outline: 2px solid var(--color-primary, #00b4d8); }
-    .leads-table td { padding: 0.65rem 0.75rem; color: var(--text-primary, #111318); }
-    .leads-table__email { color: var(--text-secondary, #6b7280); font-size: 0.78rem; }
+    .leads-table__row:focus-visible { outline: 2px solid var(--accent); }
+    .leads-table td { padding: 0.65rem 0.75rem; color: var(--text-primary); }
+    .leads-table__email { color: var(--text-secondary); font-size: 0.78rem; }
     .leads-table__name { font-weight: 600; }
 
     .badge {
@@ -317,7 +318,7 @@ interface DashboardData {
 
     .empty-state {
       font-size: 0.85rem;
-      color: var(--text-secondary, #6b7280);
+      color: var(--text-secondary);
       padding: 1rem 0;
     }
     .table-skeleton { display: flex; flex-direction: column; gap: 8px; }

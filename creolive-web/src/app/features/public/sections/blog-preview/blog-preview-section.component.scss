@@ -1,8 +1,19 @@
 @use '../../../../../styles/layout/breakpoints' as bp;
 
 .blog-preview {
-  background: var(--bg-surface);
+  background: var(--section-bg-grad-blog);
   padding: var(--space-20) var(--space-6);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--accent-3-dim) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
 
   @include bp.respond-to('md') {
     padding: var(--space-24) var(--space-8);
@@ -11,6 +22,8 @@
   &__inner {
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
+    z-index: 1;
   }
 
   // ── Header ──────────────────────────────────────────────────────────────────
@@ -25,22 +38,30 @@
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-green);
+    letter-spacing: 0.12em;
+    color: var(--accent-3);
     margin-bottom: var(--space-3);
+    padding: 4px 14px;
+    border: 1px solid var(--accent-3-border);
+    border-radius: var(--radius-full);
+    background: var(--accent-3-dim);
   }
 
   &__title {
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
     font-weight: 800;
-    color: var(--text-primary);
+    background: var(--gradient-heading-purple);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
     margin-bottom: var(--space-4);
-    line-height: 1.2;
+    line-height: 1.15;
+    padding-bottom: 2px;
   }
 
   &__subtitle {
     font-size: 1.0625rem;
-    color: var(--text-secondary);
+    color: var(--muted-color);
     line-height: 1.65;
   }
 
@@ -57,15 +78,19 @@
 
   // ── Featured ────────────────────────────────────────────────────────────────
   &__featured {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
     border-radius: var(--radius-xl);
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: box-shadow var(--duration-normal);
+    backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 
-    &:hover { box-shadow: var(--shadow-lg); }
+    &:hover {
+      border-color: var(--accent-3-border);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--accent-3-dim);
+    }
   }
 
   &__featured-img-link { display: block; }
@@ -103,8 +128,9 @@
     display: inline-block;
     padding: 3px 10px;
     border-radius: var(--radius-full);
-    background: var(--bg-overlay);
-    color: var(--text-secondary);
+    background: var(--accent-3-dim);
+    border: 1px solid var(--accent-3-border);
+    color: var(--accent-3);
     font-size: 0.75rem;
     font-weight: 600;
   }
@@ -112,16 +138,16 @@
   &__featured-title {
     font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--heading-color);
     margin-bottom: var(--space-3);
     line-height: 1.3;
 
-    a { color: inherit; text-decoration: none; &:hover { color: var(--color-primary); } }
+    a { color: inherit; text-decoration: none; &:hover { color: var(--accent-3); } }
   }
 
   &__featured-excerpt {
     font-size: 0.9375rem;
-    color: var(--text-secondary);
+    color: var(--muted-color);
     line-height: 1.65;
     flex: 1;
     margin-bottom: var(--space-4);
@@ -142,7 +168,7 @@
     align-items: center;
     gap: var(--space-1);
     font-size: 0.8125rem;
-    color: var(--text-muted);
+    color: var(--dimmed-color);
   }
 
   &__read-link {
@@ -151,11 +177,11 @@
     gap: var(--space-2);
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-primary);
+    color: var(--accent-3);
     text-decoration: none;
-    transition: gap var(--duration-fast);
+    transition: gap 0.2s ease, color 0.2s ease;
 
-    &:hover { gap: var(--space-3); }
+    &:hover { gap: var(--space-3); color: var(--accent); }
   }
 
   // ── Secondary ───────────────────────────────────────────────────────────────
@@ -168,9 +194,9 @@
   // ── Skeleton ─────────────────────────────────────────────────────────────────
   &__featured-skeleton {
     height: 400px;
-    background: var(--bg-overlay);
+    background: var(--card-bg);
     border-radius: var(--radius-xl);
-    animation: shimmer 1.5s infinite linear;
+    animation: shimmer 1.8s infinite linear;
   }
 
   &__secondary-skeleton {
@@ -181,9 +207,9 @@
 
   &__secondary-skeleton-card {
     height: 180px;
-    background: var(--bg-overlay);
+    background: var(--card-bg);
     border-radius: var(--radius-xl);
-    animation: shimmer 1.5s infinite linear;
+    animation: shimmer 1.8s infinite linear;
   }
 
   // ── CTA ─────────────────────────────────────────────────────────────────────

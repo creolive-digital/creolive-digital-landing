@@ -1,16 +1,100 @@
 // ── Dark Theme ────────────────────────────────────────────────────────────────
 
 :root[data-theme='dark'] {
+  // ─── Base backgrounds ────────────────────────────────────────────────────
   --bg-base:        #0D1117;
   --bg-surface:     #161B22;
   --bg-elevated:    #21262D;
   --bg-overlay:     #2D333B;
 
+  // ─── Text ────────────────────────────────────────────────────────────────
   --text-primary:   #F0F6FC;
   --text-secondary: #8B949E;
   --text-muted:     #6E7681;
   --text-inverse:   #0D1117;
 
+  // ─── Borders ─────────────────────────────────────────────────────────────
   --border-default: #30363D;
   --border-strong:  #484F58;
+
+  // ─── Section backgrounds ──────────────────────────────────────────────────
+  --section-bg:            #020c18;
+  --section-bg-alt:        #051530;
+  --section-bg-grad:       linear-gradient(180deg, #020c18 0%, #071828 100%);
+  --section-bg-grad-alt:   linear-gradient(180deg, #020c18 0%, #051530 50%, #020c18 100%);
+  --section-bg-grad-why:   linear-gradient(160deg, #071828 0%, #020c18 50%, #0a2040 100%);
+  --section-bg-grad-port:  linear-gradient(180deg, #051530 0%, #020c18 100%);
+  --section-bg-grad-blog:  linear-gradient(180deg, #051530 0%, #020c18 100%);
+
+  // ─── Cards ───────────────────────────────────────────────────────────────
+  --card-bg:              rgba(255, 255, 255, 0.025);
+  --card-bg-hover:        rgba(0, 212, 255, 0.04);
+  --card-border:          rgba(255, 255, 255, 0.07);
+  --card-border-hover:    rgba(0, 212, 255, 0.28);
+  --card-shadow-hover:    0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 255, 0.12), 0 0 50px rgba(0, 212, 255, 0.06);
+
+  // ─── Section typography ───────────────────────────────────────────────────
+  --heading-color:  #ffffff;
+  --body-color:     rgba(255, 255, 255, 0.7);
+  --muted-color:    rgba(255, 255, 255, 0.5);
+  --dimmed-color:   rgba(255, 255, 255, 0.35);
+  --label-color:    rgba(255, 255, 255, 0.35);
+
+  // ─── Accent palette ───────────────────────────────────────────────────────
+  --accent:              #00d4ff;
+  --accent-dim:          rgba(0, 212, 255, 0.1);
+  --accent-border:       rgba(0, 212, 255, 0.3);
+  --accent-glow-sm:      rgba(0, 212, 255, 0.15);
+  --accent-alt:          #4ade80;
+  --accent-alt-dim:      rgba(74, 222, 128, 0.1);
+  --accent-alt-border:   rgba(74, 222, 128, 0.3);
+  --accent-3:            #a78bfa;
+  --accent-3-dim:        rgba(167, 139, 250, 0.1);
+  --accent-3-border:     rgba(167, 139, 250, 0.3);
+
+  // ─── Gradient headings ────────────────────────────────────────────────────
+  --gradient-heading:        linear-gradient(135deg, #fff 0%, #00d4ff 60%, #4ade80 100%);
+  --gradient-heading-cyan:   linear-gradient(135deg, #fff 0%, #00d4ff 100%);
+  --gradient-heading-green:  linear-gradient(135deg, #fff 0%, #4ade80 60%, #00d4ff 100%);
+  --gradient-heading-purple: linear-gradient(135deg, #fff 0%, #a78bfa 60%, #00d4ff 100%);
+
+  // ─── Decorative patterns ──────────────────────────────────────────────────
+  --decor-dot:          rgba(0, 212, 255, 0.06);
+  --decor-grid:         rgba(0, 212, 255, 0.04);
+  --decor-radial:       rgba(0, 212, 255, 0.07);
+  --decor-radial-green: rgba(74, 222, 128, 0.05);
+
+  // ─── Filter buttons ───────────────────────────────────────────────────────
+  --filter-bg:            rgba(255, 255, 255, 0.03);
+  --filter-border:        rgba(255, 255, 255, 0.12);
+  --filter-text:          rgba(255, 255, 255, 0.5);
+  --filter-bg-hover:      rgba(0, 212, 255, 0.06);
+  --filter-border-hover:  rgba(0, 212, 255, 0.4);
+  --filter-text-hover:    #00d4ff;
+  --filter-bg-active:     rgba(0, 212, 255, 0.12);
+  --filter-border-active: rgba(0, 212, 255, 0.5);
+  --filter-text-active:   #00d4ff;
+
+  // ─── Footer ──────────────────────────────────────────────────────────────
+  --footer-bg:            linear-gradient(180deg, #020c18 0%, #010810 100%);
+  --footer-border-top:    rgba(0, 212, 255, 0.08);
+  --footer-text:          rgba(255, 255, 255, 0.55);
+  --footer-tagline:       rgba(255, 255, 255, 0.8);
+  --footer-desc:          rgba(255, 255, 255, 0.4);
+  --footer-link:          rgba(255, 255, 255, 0.45);
+  --footer-link-hover:    #00d4ff;
+  --footer-title:         #00d4ff;
+  --footer-copyright:     rgba(255, 255, 255, 0.25);
+  --footer-credit:        rgba(0, 212, 255, 0.4);
+  --footer-social-bg:     rgba(255, 255, 255, 0.05);
+  --footer-social-border: rgba(255, 255, 255, 0.1);
+  --footer-social-text:   rgba(255, 255, 255, 0.5);
+  --footer-bottom-border: rgba(0, 212, 255, 0.06);
+
+  // ─── Navbar ──────────────────────────────────────────────────────────────
+  --navbar-scrolled-bg:     rgba(2, 12, 24, 0.88);
+  --navbar-scrolled-border: rgba(0, 212, 255, 0.12);
+  --navbar-scrolled-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 212, 255, 0.06);
+  --navbar-link-hover:      #00d4ff;
+  --navbar-link-active:     #00d4ff;
 }

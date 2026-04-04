@@ -1,23 +1,33 @@
 // ── Keyframes ─────────────────────────────────────────────────────────────────
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-40px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(-24px); }
+  from { opacity: 0; transform: translateX(-50px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fadeInRight {
-  from { opacity: 0; transform: translateX(24px); }
+  from { opacity: 0; transform: translateX(50px); }
   to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.88); }
   to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.75) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes skeletonPulse {
@@ -45,84 +55,102 @@
   to   { opacity: 0; transform: translateX(100%); }
 }
 
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+  50%       { box-shadow: 0 0 50px rgba(0, 212, 255, 0.7), 0 0 100px rgba(0, 212, 255, 0.2); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 // ── Animation Utility Classes ─────────────────────────────────────────────────
 
-.animate-fadeInUp {
-  animation: fadeInUp var(--duration-crawl) var(--ease-out) both;
-}
+.animate-fadeInUp    { animation: fadeInUp    var(--duration-crawl) var(--ease-out) both; }
+.animate-fadeInLeft  { animation: fadeInLeft  var(--duration-crawl) var(--ease-out) both; }
+.animate-fadeInRight { animation: fadeInRight var(--duration-crawl) var(--ease-out) both; }
+.animate-scaleIn     { animation: scaleIn     var(--duration-slow)  var(--ease-out) both; }
+.animate-spin        { animation: spin        1s var(--ease-linear) infinite; }
+.animate-pulse       { animation: pulse       2s var(--ease-default) infinite; }
 
-.animate-fadeInLeft {
-  animation: fadeInLeft var(--duration-crawl) var(--ease-out) both;
-}
+// ── Scroll-reveal (applied via RevealDirective) ────────────────────────────────
 
-.animate-fadeInRight {
-  animation: fadeInRight var(--duration-crawl) var(--ease-out) both;
-}
+$_ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+$_dur: 0.75s;
 
-.animate-scaleIn {
-  animation: scaleIn var(--duration-slow) var(--ease-out) both;
-}
-
-.animate-spin {
-  animation: spin 1s var(--ease-linear) infinite;
-}
-
-.animate-pulse {
-  animation: pulse 2s var(--ease-default) infinite;
-}
-
-// ── Scroll-reveal (applied via RevealDirective) ───────────────────────────────
-// Legacy class-based reveal (still used in some components)
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity var(--duration-crawl) var(--ease-out),
-    transform var(--duration-crawl) var(--ease-out);
-
-  &.visible { opacity: 1; transform: translateY(0); }
-}
-
-// RevealDirective variant classes
-$_transition: var(--duration-crawl, 0.6s) var(--ease-out, ease-out);
-
+// Hidden states + transition — revealed class removes the transform/opacity hide
 .reveal-fadeInUp {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity $_transition, transform $_transition;
+  opacity: 0; transform: translateY(44px);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
+  &.revealed { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-fadeInDown {
+  opacity: 0; transform: translateY(-44px);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
   &.revealed { opacity: 1; transform: translateY(0); }
 }
 
 .reveal-fadeInLeft {
-  opacity: 0; transform: translateX(-30px);
-  transition: opacity $_transition, transform $_transition;
+  opacity: 0; transform: translateX(-60px);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
   &.revealed { opacity: 1; transform: translateX(0); }
 }
 
 .reveal-fadeInRight {
-  opacity: 0; transform: translateX(30px);
-  transition: opacity $_transition, transform $_transition;
+  opacity: 0; transform: translateX(60px);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
   &.revealed { opacity: 1; transform: translateX(0); }
 }
 
 .reveal-scaleIn {
-  opacity: 0; transform: scale(0.92);
-  transition: opacity $_transition, transform $_transition;
+  opacity: 0; transform: scale(0.88);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
   &.revealed { opacity: 1; transform: scale(1); }
 }
 
+.reveal-scaleUp {
+  opacity: 0; transform: scale(0.75) translateY(24px);
+  transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
+  &.revealed { opacity: 1; transform: scale(1) translateY(0); }
+}
+
 .reveal-staggerChildren {
-  // Container itself is always visible; children animate
+  // Container itself is always visible; children animate in via transition-delay
   .stagger-child {
-    opacity: 0; transform: translateY(20px);
-    transition: opacity $_transition, transform $_transition;
+    opacity: 0; transform: translateY(28px);
+    transition: opacity $_dur $_ease-reveal, transform $_dur $_ease-reveal;
   }
   &.revealed .stagger-child { opacity: 1; transform: translateY(0); }
 }
 
-// ── Stagger delays (legacy — for child elements) ──────────────────────────────
+// ── Legacy scroll reveal (.reveal + .reveal--visible) ─────────────────────────
 
-@for $i from 1 through 8 {
-  .stagger-#{$i} { transition-delay: #{($i - 1) * 80}ms; }
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.7s $_ease-reveal,
+    transform 0.7s $_ease-reveal;
+
+  &--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &--delay-1 { transition-delay: 0.1s; }
+  &--delay-2 { transition-delay: 0.2s; }
+  &--delay-3 { transition-delay: 0.3s; }
+
+  // legacy .visible modifier
+  &.visible { opacity: 1; transform: translateY(0); }
 }
 
 // ── Reduced motion ────────────────────────────────────────────────────────────

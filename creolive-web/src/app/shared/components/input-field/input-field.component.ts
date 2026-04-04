@@ -1,6 +1,6 @@
 import { Component, Input, forwardRef, inject } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, ReactiveFormsModule, FormControl } from '@angular/forms';
-import { NgIf, NgClass } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { LucideAngularModule, AlertCircle, CheckCircle, type LucideIconData } from 'lucide-angular';
 
 let nextId = 0;
@@ -8,7 +8,7 @@ let nextId = 0;
 @Component({
   selector: 'app-input-field',
   standalone: true,
-  imports: [NgIf, NgClass, ReactiveFormsModule, LucideAngularModule],
+  imports: [NgIf, ReactiveFormsModule, LucideAngularModule],
   providers: [{
     provide: NG_VALUE_ACCESSOR,
     useExisting: forwardRef(() => InputFieldComponent),

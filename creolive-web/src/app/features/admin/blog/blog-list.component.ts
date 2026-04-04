@@ -117,8 +117,8 @@ interface BlogPost {
   styles: [`
     .page-shell { padding: 1.5rem 2rem; }
     .page-header { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
-    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary, #111); margin: 0 0 0.25rem; }
-    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary, #6b7280); margin: 0; }
+    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
     .header-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
 
     .filter-tabs { display: flex; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }

@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
 import { NavService } from '../../../core/services/nav.service';
 import { SiteSettingsService } from '../../../core/services/site-settings.service';
@@ -22,7 +21,7 @@ const BRAND_COLORS: Record<string, string> = {
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink],
+  imports: [NgFor, NgIf],
   template: `
     <footer class="footer" role="contentinfo">
       <div class="footer__inner">
@@ -31,7 +30,7 @@ const BRAND_COLORS: Record<string, string> = {
         <div class="footer__col footer__col--brand">
           <a href="#" class="footer__logo-link" (click)="scrollTop($event)" aria-label="CREOLIVE DIGITAL — home">
             <img
-              src="images/logo-full.png"
+              src="images/main-full-logo.png"
               alt="CREOLIVE DIGITAL"
               class="footer__logo"
               width="140"

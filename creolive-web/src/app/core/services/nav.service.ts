@@ -5,7 +5,7 @@ import { NavItem } from '../../shared/components/navbar/navbar.component';
 interface ApiNavItem {
   id: number;
   label: string;
-  anchor: string;
+  href: string;
   sortOrder: number;
   isVisible: boolean;
 }
@@ -33,7 +33,7 @@ export class NavService {
         const visible = items
           .filter(i => i.isVisible)
           .sort((a, b) => a.sortOrder - b.sortOrder)
-          .map(i => ({ label: i.label, anchor: i.anchor }));
+          .map(i => ({ label: i.label, anchor: i.href.replace(/^#/, '') }));
         if (visible.length > 0) this.navItems.set(visible);
       },
       error: () => {

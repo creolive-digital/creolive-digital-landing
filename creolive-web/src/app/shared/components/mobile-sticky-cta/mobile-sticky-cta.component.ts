@@ -1,11 +1,11 @@
 import { Component, OnInit, OnDestroy, signal, PLATFORM_ID, inject } from '@angular/core';
-import { isPlatformBrowser, NgIf } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 import { LucideAngularModule, ArrowRight } from 'lucide-angular';
 
 @Component({
   selector: 'app-mobile-sticky-cta',
   standalone: true,
-  imports: [NgIf, LucideAngularModule],
+  imports: [LucideAngularModule],
   template: `
     <div
       class="sticky-cta"

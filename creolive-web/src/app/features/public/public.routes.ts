@@ -17,4 +17,10 @@ export const PUBLIC_ROUTES: Routes = [
     loadComponent: () =>
       import('./blog/blog-post.component').then(m => m.BlogPostComponent),
   },
+  {
+    path: 'academy',
+    loadComponent: () =>
+      import('./academy/academy-countdown.component').then(m => m.AcademyCountdownComponent),
+    data: { title: 'Academy — Coming Soon' },
+  },
 ];

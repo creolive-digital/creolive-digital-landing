@@ -14,7 +14,7 @@ import { SkeletonComponent } from '../../../../shared/components/skeleton/skelet
       <div class="about__inner">
 
         <!-- Text column -->
-        <div class="about__text" appReveal>
+        <div class="about__text" appReveal="fadeInLeft">
           <div *ngIf="settings.loading(); else textContent">
             <app-skeleton width="60%" height="40px" variant="text" />
             <div class="about__skeleton-body">
@@ -64,7 +64,7 @@ import { SkeletonComponent } from '../../../../shared/components/skeleton/skelet
         </div>
 
         <!-- Visual column -->
-        <div class="about__visual" appReveal [revealThreshold]="0.1">
+        <div class="about__visual" appReveal="fadeInRight" [revealThreshold]="0.1">
           <div class="about__image-frame">
             <img
               src="images/about-illustration.svg"

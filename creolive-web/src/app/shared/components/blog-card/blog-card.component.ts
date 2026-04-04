@@ -7,8 +7,8 @@ export interface BlogCardData {
   title: string;
   slug: string;
   excerpt: string;
-  thumbnailUrl: string;
-  publishedAt: string;
+  thumbnailUrl: string | null;
+  publishedAt: string | null;
   tags: string[];
   readTimeMinutes?: number;
 }
@@ -23,10 +23,11 @@ export interface BlogCardData {
         <a [routerLink]="['/blog', data?.slug]" class="blog-card__image-link" tabindex="-1" aria-hidden="true">
           <div class="blog-card__image-wrap">
             <img
-              [src]="data?.thumbnailUrl || 'assets/images/placeholder.webp'"
+              [src]="data?.thumbnailUrl || PLACEHOLDER"
               [alt]="data?.title"
               class="blog-card__image"
               loading="lazy"
+              (error)="onImgError($event)"
             />
           </div>
         </a>
@@ -70,4 +71,9 @@ export class BlogCardComponent {
 
   readonly calendarIcon = Calendar;
   readonly clockIcon = Clock;
+  readonly PLACEHOLDER = '/images/img-placeholder.svg';
+
+  onImgError(event: Event): void {
+    (event.target as HTMLImageElement).src = this.PLACEHOLDER;
+  }
 }

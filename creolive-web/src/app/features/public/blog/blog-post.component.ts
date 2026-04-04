@@ -1,18 +1,36 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Title, Meta } from '@angular/platform-browser';
+import { Title, Meta, DomSanitizer } from '@angular/platform-browser';
+import { SecurityContext } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { BlogCardComponent, BlogCardData } from '../../../shared/components/blog-card/blog-card.component';
+import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
+import { NavService } from '../../../core/services/nav.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { JsonLdService } from '../../../core/services/json-ld.service';
 import { environment } from '../../../../environments/environment';
 
+interface BlogPostDetailDto {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  thumbnailUrl: string | null;
+  publishedAt: string | null;
+  createdAt: string;
+  readTimeMin: number;
+  tags: string[];
+  relatedPosts: Array<{ title: string; slug: string; excerpt: string; thumbnailUrl: string | null; publishedAt: string | null; readTimeMin: number; tags: string[]; }>;
+}
+
 @Component({
   selector: 'app-blog-post',
   standalone: true,
-  imports: [RouterLink, DatePipe, BlogCardComponent],
+  imports: [RouterLink, DatePipe, BlogCardComponent, NavbarComponent],
   template: `
+    <app-navbar [navItems]="navService.navItems()" />
     <main class="post-page">
       @if (loading()) {
         <div class="post-skeleton">
@@ -33,13 +51,20 @@ import { environment } from '../../../../environments/environment';
         <!-- Hero image -->
         @if (post()!.thumbnailUrl) {
           <div class="post-hero">
-            <img [src]="post()!.thumbnailUrl" [alt]="post()!.title" class="post-hero__img" />
+            <img
+              [src]="post()!.thumbnailUrl || '/images/img-placeholder.svg'"
+              [alt]="post()!.title"
+              class="post-hero__img"
+              onerror="this.src='/images/img-placeholder.svg'"
+            />
           </div>
+        } @else {
+          <div class="post-hero post-hero--placeholder" aria-hidden="true"></div>
         }
 
         <div class="post-content-wrap">
           <!-- Tags -->
-          @if (post()!.tags?.length) {
+          @if (post()!.tags.length) {
             <div class="post-tags">
               @for (tag of post()!.tags; track tag) {
                 <span class="post-tag">{{ tag }}</span>
@@ -58,13 +83,13 @@ import { environment } from '../../../../environments/environment';
           </div>
 
           <!-- Content -->
-          <div class="post-body" [innerHTML]="post()!.content"></div>
+          <div class="post-body" [innerHTML]="sanitizedContent()"></div>
 
           <a routerLink="/blog" class="back-link">← Back to Blog</a>
         </div>
 
         <!-- Related posts -->
-        @if (post()!.relatedPosts?.length) {
+        @if (post()!.relatedPosts.length) {
           <section class="related-section">
             <div class="related-inner">
               <h2 class="related-title">Related Articles</h2>
@@ -80,8 +105,10 @@ import { environment } from '../../../../environments/environment';
     </main>
   `,
   styles: [`
+    .post-page { padding-top: 72px; }
     .post-hero { width: 100%; max-height: 480px; overflow: hidden; }
     .post-hero__img { width: 100%; height: 480px; object-fit: cover; display: block; }
+    .post-hero--placeholder { height: 240px; background: linear-gradient(135deg, #001829 0%, #003c52 60%, #005a7a 100%); }
 
     .post-content-wrap { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem; }
 
@@ -127,21 +154,29 @@ import { environment } from '../../../../environments/environment';
   `],
 })
 export class BlogPostComponent implements OnInit {
-  private http   = inject(HttpClient);
-  private route  = inject(ActivatedRoute);
-  private title  = inject(Title);
-  private meta   = inject(Meta);
-  private seo    = inject(SeoService);
-  private jsonLd = inject(JsonLdService);
-  private api    = environment.apiUrl;
+  private http      = inject(HttpClient);
+  private route     = inject(ActivatedRoute);
+  private title     = inject(Title);
+  private meta      = inject(Meta);
+  private seo       = inject(SeoService);
+  private jsonLd    = inject(JsonLdService);
+  private sanitizer = inject(DomSanitizer);
+  private api       = environment.apiUrl;
+  readonly navService = inject(NavService);
 
   loading  = signal(true);
   notFound = signal(false);
-  post     = signal<any | null>(null);
+  post     = signal<BlogPostDetailDto | null>(null);
+
+  sanitizedContent = computed(() => {
+    const content = this.post()?.content ?? '';
+    return this.sanitizer.sanitize(SecurityContext.HTML, content) ?? '';
+  });
 
   ngOnInit(): void {
+    this.navService.load();
     const slug = this.route.snapshot.paramMap.get('slug') ?? '';
-    this.http.get<{ data: any }>(`${this.api}/blog/${slug}`)
+    this.http.get<{ data: BlogPostDetailDto }>(`${this.api}/blog/${slug}`)
       .subscribe({
         next: res => {
           this.post.set(res.data);
@@ -163,7 +198,7 @@ export class BlogPostComponent implements OnInit {
       });
   }
 
-  toCardData(post: any): BlogCardData {
+  toCardData(post: BlogPostDetailDto['relatedPosts'][number]): BlogCardData {
     return { title: post.title, slug: post.slug, excerpt: post.excerpt, thumbnailUrl: post.thumbnailUrl, publishedAt: post.publishedAt, tags: post.tags ?? [], readTimeMinutes: post.readTimeMin };
   }
 }

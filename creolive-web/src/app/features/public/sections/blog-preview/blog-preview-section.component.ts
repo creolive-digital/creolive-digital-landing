@@ -41,16 +41,16 @@ import { ButtonComponent } from '../../../../shared/components/button/button.com
             <a [routerLink]="['/blog', featuredPost()!.slug]" class="blog-preview__featured-img-link">
               <div class="blog-preview__featured-img-wrap">
                 <img
-                  [src]="featuredPost()!.coverImageUrl || ''"
+                  [src]="featuredPost()!.coverImageUrl || '/images/img-placeholder.svg'"
                   [alt]="featuredPost()!.title"
                   class="blog-preview__featured-img"
                   loading="lazy"
-                  onerror="this.src='https://placehold.co/700x394/003c7a/ffffff?text=CREOLIVE+DIGITAL'"
+                  onerror="this.src='/images/img-placeholder.svg'"
                 />
               </div>
             </a>
             <div class="blog-preview__featured-body">
-              <div *ngIf="featuredPost()!.tags?.length" class="blog-preview__tags">
+              <div *ngIf="featuredPost()!.tags.length" class="blog-preview__tags">
                 <span *ngFor="let tag of featuredPost()!.tags.slice(0,3)" class="blog-preview__tag">{{ tag.name }}</span>
               </div>
               <h3 class="blog-preview__featured-title">

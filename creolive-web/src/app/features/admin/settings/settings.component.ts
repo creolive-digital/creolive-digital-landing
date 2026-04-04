@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { environment } from '../../../../environments/environment';
-import { ImageInputComponent } from '../../../shared/components/image-input/image-input.component';
+import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 
 interface SiteSettings {
   siteTitle: string; tagline: string; logoLightUrl: string; logoDarkUrl: string;
@@ -17,7 +17,7 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, ImageInputComponent],
+  imports: [ReactiveFormsModule, ImageUploadComponent],
   template: `
     <div class="page-shell">
       <div class="page-header">
@@ -62,16 +62,16 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
               <div class="form-row">
                 <div class="field">
                   <label class="field__label">Logo (Light)</label>
-                  <app-image-input formControlName="logoLightUrl" />
+                  <app-image-upload formControlName="logoLightUrl" />
                 </div>
                 <div class="field">
                   <label class="field__label">Logo (Dark)</label>
-                  <app-image-input formControlName="logoDarkUrl" />
+                  <app-image-upload formControlName="logoDarkUrl" />
                 </div>
               </div>
               <div class="field field--half">
                 <label class="field__label">Favicon</label>
-                <app-image-input formControlName="faviconUrl" />
+                <app-image-upload formControlName="faviconUrl" />
               </div>
               <div class="form-actions">
                 <button type="submit" class="btn btn--primary" [disabled]="saving() === 'general'">
@@ -109,7 +109,7 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
               @if (heroForm.get('heroBgStyle')?.value === 'image') {
                 <div class="field">
                   <label class="field__label">Background Image</label>
-                  <app-image-input formControlName="heroBgImageUrl" />
+                  <app-image-upload formControlName="heroBgImageUrl" />
                 </div>
               }
               <div class="form-actions">
@@ -195,8 +195,8 @@ type Tab = 'general' | 'hero' | 'contact' | 'stats';
   styles: [`
     .page-shell { padding: 1.5rem 2rem; max-width: 860px; }
     .page-header { margin-bottom: 1.5rem; }
-    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary, #111); margin: 0 0 0.25rem; }
-    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary, #6b7280); margin: 0; }
+    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
 
     .skeleton-card { height: 400px; background: #e5e7eb; border-radius: 12px; animation: shimmer 1.5s infinite; }
     @keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:.5} }

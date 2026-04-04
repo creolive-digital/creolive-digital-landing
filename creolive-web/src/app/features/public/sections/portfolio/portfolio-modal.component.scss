@@ -1,8 +1,8 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
   z-index: var(--z-modal, 1000);
   display: flex;
   align-items: center;
@@ -12,15 +12,16 @@
 }
 
 .modal {
-  background: var(--bg-surface);
+  background: linear-gradient(160deg, #0a1628 0%, #051020 100%);
+  border: 1px solid rgba(0, 212, 255, 0.15);
   border-radius: var(--radius-2xl, 20px);
   width: 100%;
   max-width: 860px;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  animation: modalIn 0.3s var(--ease-spring) both;
-  box-shadow: var(--shadow-xl);
+  animation: modalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  box-shadow: 0 32px 100px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 212, 255, 0.15);
 
   &__close {
     position: absolute;
@@ -29,15 +30,16 @@
     z-index: 2;
     width: 36px; height: 36px;
     border-radius: var(--radius-full);
-    background: var(--bg-overlay);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
-    transition: background-color var(--duration-fast), color var(--duration-fast);
+    color: rgba(255, 255, 255, 0.6);
+    transition: all 0.2s ease;
 
-    &:hover { background: var(--bg-overlay); color: var(--text-primary); }
-    &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    &:hover { background: rgba(0, 212, 255, 0.12); border-color: rgba(0, 212, 255, 0.3); color: #00d4ff; }
+    &:focus-visible { outline: 2px solid #00d4ff; outline-offset: 2px; }
   }
 
   &__gallery {
@@ -48,7 +50,8 @@
     position: relative;
     border-radius: var(--radius-xl);
     overflow: hidden;
-    background: var(--bg-overlay);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 212, 255, 0.1);
   }
 
   &__main-image {
@@ -66,14 +69,16 @@
     z-index: 1;
     width: 40px; height: 40px;
     border-radius: var(--radius-full);
-    background: rgba(0,0,0,0.5);
-    color: #fff;
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    color: #00d4ff;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color var(--duration-fast);
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
 
-    &:hover { background: rgba(0,0,0,0.8); }
+    &:hover { background: rgba(0, 212, 255, 0.2); box-shadow: 0 0 16px rgba(0, 212, 255, 0.3); }
 
     &--prev { left: var(--space-3); }
     &--next { right: var(--space-3); }
@@ -90,15 +95,18 @@
     width: 64px; height: 48px;
     border-radius: var(--radius-md);
     overflow: hidden;
-    border: 2px solid transparent;
-    transition: border-color var(--duration-fast);
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
     cursor: pointer;
 
     img { width: 100%; height: 100%; object-fit: cover; }
 
-    &--active { border-color: var(--color-primary); }
+    &--active {
+      border-color: #00d4ff;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+    }
 
-    &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    &:focus-visible { outline: 2px solid #00d4ff; outline-offset: 2px; }
   }
 
   &__content {
@@ -110,7 +118,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--color-green);
+    color: #4ade80;
     display: block;
     margin-bottom: var(--space-2);
   }
@@ -118,13 +126,13 @@
   &__title {
     font-size: clamp(1.25rem, 3vw, 1.75rem);
     font-weight: 800;
-    color: var(--text-primary);
+    color: #fff;
     margin-bottom: var(--space-3);
   }
 
   &__desc {
     font-size: 0.9375rem;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.55);
     line-height: 1.7;
     margin-bottom: var(--space-5);
   }
@@ -133,16 +141,20 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
-    padding: 10px 20px;
+    padding: 10px 22px;
     border-radius: var(--radius-full);
-    background: var(--color-primary);
-    color: #fff;
+    background: rgba(0, 212, 255, 0.12);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    color: #00d4ff;
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
-    transition: opacity var(--duration-fast);
+    transition: all 0.25s ease;
 
-    &:hover { opacity: 0.88; }
+    &:hover {
+      background: rgba(0, 212, 255, 0.2);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
+    }
   }
 }
 

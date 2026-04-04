@@ -4,6 +4,7 @@ import { AdminSidebarComponent } from './shared/sidebar/admin-sidebar.component'
 import { AdminTopbarComponent } from './shared/topbar/admin-topbar.component';
 import { LayoutService } from './shared/layout.service';
 import { SeoService } from '../../core/services/seo.service';
+import { ThemeService } from '../../core/services/theme.service';
 
 @Component({
   selector: 'app-admin-layout',
@@ -26,7 +27,8 @@ import { SeoService } from '../../core/services/seo.service';
     .admin-shell {
       display: flex;
       min-height: 100vh;
-      background: var(--bg-page, #f0f2f5);
+      background: var(--bg-base);
+      transition: background var(--duration-moderate) var(--ease-default);
     }
 
     /* Offset body for the fixed 240px sidebar */
@@ -64,6 +66,10 @@ import { SeoService } from '../../core/services/seo.service';
 export class AdminLayoutComponent implements OnInit {
   readonly layout = inject(LayoutService);
   private seo = inject(SeoService);
+  private theme = inject(ThemeService);
 
-  ngOnInit(): void { this.seo.setNoindex(); }
+  ngOnInit(): void {
+    this.seo.setNoindex();
+    this.theme.setTheme('light');
+  }
 }

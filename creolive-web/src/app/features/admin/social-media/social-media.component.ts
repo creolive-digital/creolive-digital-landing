@@ -89,8 +89,8 @@ const PLATFORM_ICONS: Record<string, string> = {
   styles: [`
     .page-shell { padding: 1.5rem 2rem; max-width: 800px; }
     .page-header { margin-bottom: 1.5rem; }
-    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary, #111); margin: 0 0 0.25rem; }
-    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary, #6b7280); margin: 0; }
+    .page-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+    .page-subtitle { font-size: 0.875rem; color: var(--text-secondary); margin: 0; }
 
     .skeleton-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
     .skeleton-row { height: 56px; background: #e5e7eb; border-radius: 8px; animation: shimmer 1.5s infinite; }

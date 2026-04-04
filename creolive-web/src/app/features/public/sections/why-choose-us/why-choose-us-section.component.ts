@@ -1,8 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { NgFor, NgIf } from '@angular/common';
+import { NgFor } from '@angular/common';
 import { LucideAngularModule, CheckCircle } from 'lucide-angular';
 import { SiteSettingsService } from '../../../../core/services/site-settings.service';
 import { CounterDirective } from '../../../../shared/directives/counter.directive';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 interface ValueProp {
   title: string;
@@ -20,13 +21,13 @@ const VALUE_PROPS: ValueProp[] = [
 @Component({
   selector: 'app-why-choose-us-section',
   standalone: true,
-  imports: [NgFor, NgIf, LucideAngularModule, CounterDirective],
+  imports: [NgFor, LucideAngularModule, CounterDirective, RevealDirective],
   template: `
     <section class="why" aria-labelledby="why-title">
       <div class="why__inner">
 
         <!-- Left: stats -->
-        <div class="why__stats">
+        <div class="why__stats" appReveal="fadeInLeft">
           <h2 id="why-title" class="why__title">Numbers Don't Lie</h2>
 
           <div class="why__stat-grid">
@@ -65,7 +66,7 @@ const VALUE_PROPS: ValueProp[] = [
         </div>
 
         <!-- Right: value props -->
-        <div class="why__props">
+        <div class="why__props" appReveal="fadeInRight">
           <h3 class="why__props-title">Why CREOLIVE DIGITAL?</h3>
           <ul class="why__prop-list" role="list">
             <li

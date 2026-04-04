@@ -3,7 +3,11 @@ import {
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
-export type RevealVariant = 'fadeInUp' | 'fadeInLeft' | 'fadeInRight' | 'scaleIn' | 'staggerChildren';
+export type RevealVariant =
+  | 'fadeInUp' | 'fadeInDown'
+  | 'fadeInLeft' | 'fadeInRight'
+  | 'scaleIn' | 'scaleUp'
+  | 'staggerChildren';
 
 @Directive({
   selector: '[appReveal]',
@@ -12,9 +16,13 @@ export type RevealVariant = 'fadeInUp' | 'fadeInLeft' | 'fadeInRight' | 'scaleIn
 export class RevealDirective implements OnInit, OnDestroy {
   /** Animation variant — also accepted as `appReveal` binding value */
   @Input('appReveal') variant: RevealVariant | '' = 'fadeInUp';
-  @Input() revealThreshold = 0.15;
+  @Input() revealThreshold = 0.12;
+  /** Extra root margin to trigger reveal slightly before element enters viewport */
+  @Input() revealMargin = '0px 0px -60px 0px';
+  /** ms delay applied to this element before revealing */
+  @Input() revealDelay = 0;
   /** ms delay between stagger children */
-  @Input() staggerDelay = 100;
+  @Input() staggerDelay = 90;
 
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
@@ -36,12 +44,15 @@ export class RevealDirective implements OnInit, OnDestroy {
       return;
     }
 
-    // Apply initial hidden state
     el.classList.add(`reveal-${variant}`);
+
+    if (this.revealDelay > 0) {
+      el.style.transitionDelay = `${this.revealDelay}ms`;
+    }
 
     if (variant === 'staggerChildren') {
       Array.from(el.children).forEach((child, i) => {
-        (child as HTMLElement).style.animationDelay = `${i * this.staggerDelay}ms`;
+        (child as HTMLElement).style.transitionDelay = `${i * this.staggerDelay}ms`;
         (child as HTMLElement).classList.add('stagger-child');
       });
     }
@@ -51,7 +62,10 @@ export class RevealDirective implements OnInit, OnDestroy {
         el.classList.add('revealed');
         this.observer?.disconnect();
       }
-    }, { threshold: this.revealThreshold });
+    }, {
+      threshold: this.revealThreshold,
+      rootMargin: this.revealMargin,
+    });
 
     this.observer.observe(el);
   }

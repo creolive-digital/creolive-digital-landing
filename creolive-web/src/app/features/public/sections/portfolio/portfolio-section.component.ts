@@ -5,6 +5,7 @@ import { PortfolioCategory, PortfolioItem } from '../../../../core/models/portfo
 import { PortfolioCardComponent, PortfolioCardData } from '../../../../shared/components/portfolio-card/portfolio-card.component';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { PortfolioModalComponent } from './portfolio-modal.component';
+import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 const PAGE_SIZE = 6;
 const SKELETON_RANGE = [1, 2, 3, 4, 5, 6];
@@ -12,13 +13,13 @@ const SKELETON_RANGE = [1, 2, 3, 4, 5, 6];
 @Component({
   selector: 'app-portfolio-section',
   standalone: true,
-  imports: [NgFor, NgIf, PortfolioCardComponent, ButtonComponent, PortfolioModalComponent],
+  imports: [NgFor, NgIf, PortfolioCardComponent, ButtonComponent, PortfolioModalComponent, RevealDirective],
   template: `
     <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
       <div class="portfolio__inner">
 
         <!-- Header -->
-        <div class="portfolio__header">
+        <div class="portfolio__header" appReveal="fadeInUp">
           <span class="portfolio__eyebrow">Our Work</span>
           <h2 id="portfolio-title" class="portfolio__title">Work That Speaks for Itself</h2>
           <p class="portfolio__subtitle">
