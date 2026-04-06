@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, effect } from '@angular/core';
 import { HeroSectionComponent } from './sections/hero/hero-section.component';
 import { AboutSectionComponent } from './sections/about/about-section.component';
 import { ServicesSectionComponent } from './sections/services/services-section.component';
@@ -13,6 +13,7 @@ import { NavbarComponent } from '../../shared/components/navbar/navbar.component
 import { NavService } from '../../core/services/nav.service';
 import { SeoService } from '../../core/services/seo.service';
 import { JsonLdService } from '../../core/services/json-ld.service';
+import { SiteSettingsService } from '../../core/services/site-settings.service';
 
 @Component({
   selector: 'app-public-layout',
@@ -39,20 +40,33 @@ import { JsonLdService } from '../../core/services/json-ld.service';
 })
 export class PublicLayoutComponent implements OnInit {
   readonly navService = inject(NavService);
-  private seo    = inject(SeoService);
-  private jsonLd = inject(JsonLdService);
+  private seo          = inject(SeoService);
+  private jsonLd       = inject(JsonLdService);
+  private siteSettings = inject(SiteSettingsService);
+
+  constructor() {
+    effect(() => { this.applySeo(); });
+  }
 
   ngOnInit(): void {
     this.navService.load();
-    this.seo.set({
-      title:       'CREOLIVE DIGITAL — Where Imagination Becomes Real',
-      description: 'CREOLIVE DIGITAL is a full-service digital agency specialising in web design, branding, and digital marketing. We turn ideas into impactful digital experiences.',
-      type:        'website',
-    });
+    this.siteSettings.load();
+  }
+
+  private applySeo(): void {
+    const s = this.siteSettings.settings();
+    const title = s?.siteTitle
+      ? `${s.siteTitle} — ${s.tagline || 'Where Imagination Becomes Real'}`
+      : 'CREOLIVE DIGITAL — Where Imagination Becomes Real';
+    const description = s?.tagline ||
+      'CREOLIVE DIGITAL is a full-service digital agency specialising in web design, branding, and digital marketing.';
+    const logo = s?.logoLightUrl || 'https://creolive.digital/images/main-full-logo.png';
+
+    this.seo.set({ title, description, type: 'website' });
     this.jsonLd.setSchema(this.jsonLd.organizationSchema({
-      name:   'CREOLIVE DIGITAL',
+      name:   s?.siteTitle || 'CREOLIVE DIGITAL',
       url:    'https://creolive.digital',
-      logo:   'https://creolive.digital/assets/images/logo-light.webp',
+      logo,
       sameAs: [],
     }));
   }

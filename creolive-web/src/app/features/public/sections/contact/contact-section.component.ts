@@ -57,8 +57,8 @@ const CONTACT_METHOD_OPTIONS: RadioOption[] = [
               </div>
               <div>
                 <p class="contact__detail-label">Email Us</p>
-                <a href="mailto:hello@creolivedigital.com" class="contact__detail-value">
-                  hello&#64;creolivedigital.com
+                <a [href]="'mailto:' + (settings.settings()?.contactEmail || 'hello@creolivedigital.com')" class="contact__detail-value">
+                  {{ settings.settings()?.contactEmail || 'hello&#64;creolivedigital.com' }}
                 </a>
               </div>
             </div>
@@ -69,7 +69,9 @@ const CONTACT_METHOD_OPTIONS: RadioOption[] = [
               </div>
               <div>
                 <p class="contact__detail-label">Call Us</p>
-                <a href="tel:+12345678900" class="contact__detail-value">+1 (234) 567-8900</a>
+                <a [href]="'tel:' + (settings.settings()?.contactPhone || '')" class="contact__detail-value">
+                  {{ settings.settings()?.contactPhone || '+1 (234) 567-8900' }}
+                </a>
               </div>
             </div>
 
@@ -79,7 +81,7 @@ const CONTACT_METHOD_OPTIONS: RadioOption[] = [
               </div>
               <div>
                 <p class="contact__detail-label">Our Location</p>
-                <p class="contact__detail-value">Remote-First · Global</p>
+                <p class="contact__detail-value">{{ settings.settings()?.address || 'Remote-First · Global' }}</p>
               </div>
             </div>
           </div>
@@ -237,6 +239,7 @@ export class ContactSectionComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.settings.load();
     this.api.get<Service[]>('/services').subscribe({
       next: data => {
         this.serviceOptions.set(

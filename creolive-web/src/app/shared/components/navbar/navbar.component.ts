@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { LucideAngularModule, Menu, X } from 'lucide-angular';
 import { ThemeToggleComponent } from '../theme-toggle/theme-toggle.component';
 import { ButtonComponent } from '../button/button.component';
+import { SiteSettingsService } from '../../../core/services/site-settings.service';
 
 export interface NavItem {
   label: string;
@@ -27,8 +28,8 @@ export interface NavItem {
         <!-- Logo -->
         <a href="#" class="navbar__logo" aria-label="Creolive Digital — home" (click)="scrollTop($event)">
           <img
-            src="images/main-full-logo.png"
-            alt="Creolive Digital"
+            [src]="siteSettings.settings()?.logoLightUrl || 'images/main-full-logo.png'"
+            [alt]="siteSettings.settings()?.siteTitle || 'Creolive Digital'"
             class="navbar__logo-img"
             width="140"
             height="36"
@@ -57,7 +58,7 @@ export interface NavItem {
             variant="primary"
             size="sm"
             (click)="scrollTo($event, 'contact')"
-          >Let's Build Together</app-button>
+          >{{ siteSettings.settings()?.ctaText || "Let's Build Together" }}</app-button>
         </div>
 
         <!-- Hamburger -->
@@ -95,8 +96,8 @@ export interface NavItem {
     >
       <div class="drawer__header">
         <img
-          src="images/main-full-logo.png"
-          alt="Creolive Digital"
+          [src]="siteSettings.settings()?.logoLightUrl || 'images/main-full-logo.png'"
+          [alt]="siteSettings.settings()?.siteTitle || 'Creolive Digital'"
           class="drawer__logo"
           width="120"
           height="30"
@@ -124,7 +125,7 @@ export interface NavItem {
 
       <div class="drawer__footer">
         <app-button variant="primary" size="md" [fullWidth]="true" (click)="scrollTo($event, 'contact')">
-          Let's Build Together
+          {{ siteSettings.settings()?.ctaText || "Let's Build Together" }}
         </app-button>
       </div>
     </nav>
@@ -136,6 +137,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly router = inject(Router);
+  readonly siteSettings = inject(SiteSettingsService);
 
   readonly scrolled = signal(false);
   readonly drawerOpen = signal(false);

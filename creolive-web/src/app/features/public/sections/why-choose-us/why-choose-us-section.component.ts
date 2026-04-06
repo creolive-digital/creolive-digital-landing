@@ -57,7 +57,7 @@ const VALUE_PROPS: ValueProp[] = [
 
             <div class="why__stat">
               <div class="why__stat-value">
-                <span [appCounter]="98"></span>
+                <span [appCounter]="settings.settings()?.satisfactionRate ?? 98"></span>
                 <span class="why__stat-plus">%</span>
               </div>
               <p class="why__stat-label">Client Satisfaction</p>

@@ -28,10 +28,10 @@
 
   // ─── Cards ───────────────────────────────────────────────────────────────
   --card-bg:              rgba(255, 255, 255, 0.025);
-  --card-bg-hover:        rgba(0, 212, 255, 0.04);
+  --card-bg-hover:        rgba(40, 73, 240, 0.05);
   --card-border:          rgba(255, 255, 255, 0.07);
-  --card-border-hover:    rgba(0, 212, 255, 0.28);
-  --card-shadow-hover:    0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 255, 0.12), 0 0 50px rgba(0, 212, 255, 0.06);
+  --card-border-hover:    rgba(40, 73, 240, 0.35);
+  --card-shadow-hover:    0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(40, 73, 240, 0.15), 0 0 50px rgba(40, 73, 240, 0.08);
 
   // ─── Section typography ───────────────────────────────────────────────────
   --heading-color:  #ffffff;
@@ -41,60 +41,71 @@
   --label-color:    rgba(255, 255, 255, 0.35);
 
   // ─── Accent palette ───────────────────────────────────────────────────────
-  --accent:              #00d4ff;
-  --accent-dim:          rgba(0, 212, 255, 0.1);
-  --accent-border:       rgba(0, 212, 255, 0.3);
-  --accent-glow-sm:      rgba(0, 212, 255, 0.15);
-  --accent-alt:          #4ade80;
-  --accent-alt-dim:      rgba(74, 222, 128, 0.1);
-  --accent-alt-border:   rgba(74, 222, 128, 0.3);
-  --accent-3:            #a78bfa;
-  --accent-3-dim:        rgba(167, 139, 250, 0.1);
-  --accent-3-border:     rgba(167, 139, 250, 0.3);
+  --accent:              #5B7BFF;
+  --accent-dim:          rgba(91, 123, 255, 0.12);
+  --accent-border:       rgba(91, 123, 255, 0.30);
+  --accent-glow-sm:      rgba(91, 123, 255, 0.15);
+  --accent-alt:          #A7E500;
+  --accent-alt-dim:      rgba(167, 229, 0, 0.10);
+  --accent-alt-border:   rgba(167, 229, 0, 0.30);
+  --accent-3:            #F45B69;
+  --accent-3-dim:        rgba(244, 91, 105, 0.10);
+  --accent-3-border:     rgba(244, 91, 105, 0.30);
 
   // ─── Gradient headings ────────────────────────────────────────────────────
-  --gradient-heading:        linear-gradient(135deg, #fff 0%, #00d4ff 60%, #4ade80 100%);
-  --gradient-heading-cyan:   linear-gradient(135deg, #fff 0%, #00d4ff 100%);
-  --gradient-heading-green:  linear-gradient(135deg, #fff 0%, #4ade80 60%, #00d4ff 100%);
-  --gradient-heading-purple: linear-gradient(135deg, #fff 0%, #a78bfa 60%, #00d4ff 100%);
+  --gradient-heading:        linear-gradient(135deg, #fff 0%, #5B7BFF 60%, #A7E500 100%);
+  --gradient-heading-cyan:   linear-gradient(135deg, #fff 0%, #5B7BFF 100%);
+  --gradient-heading-green:  linear-gradient(135deg, #fff 0%, #A7E500 60%, #5B7BFF 100%);
+  --gradient-heading-purple: linear-gradient(135deg, #fff 0%, #F45B69 60%, #5B7BFF 100%);
 
   // ─── Decorative patterns ──────────────────────────────────────────────────
-  --decor-dot:          rgba(0, 212, 255, 0.06);
-  --decor-grid:         rgba(0, 212, 255, 0.04);
-  --decor-radial:       rgba(0, 212, 255, 0.07);
-  --decor-radial-green: rgba(74, 222, 128, 0.05);
+  --decor-dot:          rgba(91, 123, 255, 0.06);
+  --decor-grid:         rgba(91, 123, 255, 0.04);
+  --decor-radial:       rgba(91, 123, 255, 0.07);
+  --decor-radial-green: rgba(167, 229, 0, 0.05);
 
   // ─── Filter buttons ───────────────────────────────────────────────────────
   --filter-bg:            rgba(255, 255, 255, 0.03);
   --filter-border:        rgba(255, 255, 255, 0.12);
   --filter-text:          rgba(255, 255, 255, 0.5);
-  --filter-bg-hover:      rgba(0, 212, 255, 0.06);
-  --filter-border-hover:  rgba(0, 212, 255, 0.4);
-  --filter-text-hover:    #00d4ff;
-  --filter-bg-active:     rgba(0, 212, 255, 0.12);
-  --filter-border-active: rgba(0, 212, 255, 0.5);
-  --filter-text-active:   #00d4ff;
+  --filter-bg-hover:      rgba(91, 123, 255, 0.08);
+  --filter-border-hover:  rgba(91, 123, 255, 0.40);
+  --filter-text-hover:    #5B7BFF;
+  --filter-bg-active:     rgba(91, 123, 255, 0.14);
+  --filter-border-active: rgba(91, 123, 255, 0.50);
+  --filter-text-active:   #5B7BFF;
 
   // ─── Footer ──────────────────────────────────────────────────────────────
   --footer-bg:            linear-gradient(180deg, #020c18 0%, #010810 100%);
-  --footer-border-top:    rgba(0, 212, 255, 0.08);
+  --footer-border-top:    rgba(91, 123, 255, 0.08);
   --footer-text:          rgba(255, 255, 255, 0.55);
   --footer-tagline:       rgba(255, 255, 255, 0.8);
   --footer-desc:          rgba(255, 255, 255, 0.4);
   --footer-link:          rgba(255, 255, 255, 0.45);
-  --footer-link-hover:    #00d4ff;
-  --footer-title:         #00d4ff;
+  --footer-link-hover:    #5B7BFF;
+  --footer-title:         #5B7BFF;
   --footer-copyright:     rgba(255, 255, 255, 0.25);
-  --footer-credit:        rgba(0, 212, 255, 0.4);
+  --footer-credit:        rgba(91, 123, 255, 0.4);
   --footer-social-bg:     rgba(255, 255, 255, 0.05);
   --footer-social-border: rgba(255, 255, 255, 0.1);
   --footer-social-text:   rgba(255, 255, 255, 0.5);
-  --footer-bottom-border: rgba(0, 212, 255, 0.06);
+  --footer-bottom-border: rgba(91, 123, 255, 0.06);
 
   // ─── Navbar ──────────────────────────────────────────────────────────────
   --navbar-scrolled-bg:     rgba(2, 12, 24, 0.88);
-  --navbar-scrolled-border: rgba(0, 212, 255, 0.12);
-  --navbar-scrolled-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 212, 255, 0.06);
-  --navbar-link-hover:      #00d4ff;
-  --navbar-link-active:     #00d4ff;
+  --navbar-scrolled-border: rgba(91, 123, 255, 0.12);
+  --navbar-scrolled-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(91, 123, 255, 0.06);
+  --navbar-link-hover:      #5B7BFF;
+  --navbar-link-active:     #5B7BFF;
+
+  // ─── Neon overrides for dark (remapped to brand) ──────────────────────────
+  --neon-cyan:        #5B7BFF;
+  --neon-cyan-dim:    rgba(91, 123, 255, 0.15);
+  --neon-cyan-glow:   0 0 20px rgba(91, 123, 255, 0.4), 0 0 60px rgba(91, 123, 255, 0.15);
+  --neon-green:       #A7E500;
+  --neon-green-dim:   rgba(167, 229, 0, 0.12);
+  --neon-green-glow:  0 0 20px rgba(167, 229, 0, 0.35), 0 0 60px rgba(167, 229, 0, 0.12);
+  --glass-border-hover: rgba(91, 123, 255, 0.35);
+  --shadow-glow-cyan:   0 8px 32px rgba(91, 123, 255, 0.25), 0 0 0 1px rgba(91, 123, 255, 0.15);
+  --shadow-glow-card-hover: 0 12px 40px rgba(91, 123, 255, 0.2), 0 0 0 1px rgba(91, 123, 255, 0.25);
 }

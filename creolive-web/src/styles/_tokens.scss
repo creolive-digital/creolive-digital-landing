@@ -4,34 +4,35 @@
 
 :root {
   // ─── Brand Colors ─────────────────────────────────────────────────────────
-  --color-primary:       #0052A5;
-  --color-primary-100:   #E6F0FA;
-  --color-primary-200:   #99C0E8;
-  --color-primary-300:   #4D90D0;
-  --color-primary-400:   #0066CC;
-  --color-primary-600:   #003D7A;
-  --color-primary-700:   #002952;
-  --color-primary-800:   #001429;
+  --color-primary:       #2849F0;
+  --color-primary-100:   #EAEDFE;
+  --color-primary-200:   #B3BEFC;
+  --color-primary-300:   #7D91FB;
+  --color-primary-400:   #5268F3;
+  --color-primary-600:   #1E3ACC;
+  --color-primary-700:   #152BA8;
+  --color-primary-800:   #0C1C75;
 
-  --color-green:         #8DC63F;
-  --color-green-100:     #EFF8E0;
-  --color-green-200:     #C6E896;
-  --color-green-600:     #6A9430;
-  --color-green-700:     #476420;
+  --color-green:         #A7E500;
+  --color-green-100:     #F0FBCC;
+  --color-green-200:     #D4F57A;
+  --color-green-600:     #7DAB00;
+  --color-green-700:     #547200;
 
-  --color-red:           #ED1C24;
-  --color-red-100:       #FDE7E8;
-  --color-red-200:       #F8999C;
-  --color-red-600:       #B21419;
+  --color-red:           #F45B69;
+  --color-red-100:       #FEE8EA;
+  --color-red-200:       #FAB2B9;
+  --color-red-600:       #D14050;
 
+  --color-surface:       #F5F6FA;
   --color-white:         #FFFFFF;
 
   // ─── Gradients ────────────────────────────────────────────────────────────
-  --gradient-hero:         linear-gradient(135deg, #002952 0%, #0052A5 50%, #003D7A 100%);
-  --gradient-cta:          linear-gradient(135deg, #0052A5 0%, #0066CC 100%);
-  --gradient-accent:       linear-gradient(135deg, #8DC63F 0%, #6A9430 100%);
+  --gradient-hero:         linear-gradient(135deg, #0C1C75 0%, #2849F0 50%, #1E3ACC 100%);
+  --gradient-cta:          linear-gradient(135deg, #2849F0 0%, #F45B69 100%);
+  --gradient-accent:       linear-gradient(135deg, #A7E500 0%, #7DAB00 100%);
   --gradient-dark-section: linear-gradient(180deg, #0D1117 0%, #161B22 100%);
-  --gradient-card-hover:   linear-gradient(135deg, rgba(0, 82, 165, 0.08) 0%, rgba(141, 198, 63, 0.05) 100%);
+  --gradient-card-hover:   linear-gradient(135deg, rgba(40, 73, 240, 0.08) 0%, rgba(167, 229, 0, 0.05) 100%);
 
   // ─── Spacing (4px base unit) ──────────────────────────────────────────────
   --space-1:   4px;
@@ -64,37 +65,37 @@
   --shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.12);
   --shadow-xl:      0 16px 40px rgba(0, 0, 0, 0.15);
   --shadow-2xl:     0 24px 64px rgba(0, 0, 0, 0.20);
-  --shadow-primary: 0 8px 24px rgba(0, 82, 165, 0.25);
-  --shadow-green:   0 8px 24px rgba(141, 198, 63, 0.30);
-  --shadow-red:     0 8px 24px rgba(237, 28, 36, 0.25);
+  --shadow-primary: 0 8px 24px rgba(40, 73, 240, 0.30);
+  --shadow-green:   0 8px 24px rgba(167, 229, 0, 0.30);
+  --shadow-red:     0 8px 24px rgba(244, 91, 105, 0.28);
 
-  // ─── Neon / Glow Palette ──────────────────────────────────────────────────
-  --neon-cyan:        #00d4ff;
-  --neon-cyan-dim:    rgba(0, 212, 255, 0.15);
-  --neon-cyan-glow:   0 0 20px rgba(0, 212, 255, 0.4), 0 0 60px rgba(0, 212, 255, 0.15);
-  --neon-green:       #4ade80;
-  --neon-green-dim:   rgba(74, 222, 128, 0.12);
-  --neon-green-glow:  0 0 20px rgba(74, 222, 128, 0.35), 0 0 60px rgba(74, 222, 128, 0.12);
-  --neon-purple:      #a78bfa;
-  --neon-purple-dim:  rgba(167, 139, 250, 0.12);
+  // ─── Neon / Glow Palette (mapped to brand palette) ────────────────────────
+  --neon-cyan:        #2849F0;
+  --neon-cyan-dim:    rgba(40, 73, 240, 0.15);
+  --neon-cyan-glow:   0 0 20px rgba(40, 73, 240, 0.4), 0 0 60px rgba(40, 73, 240, 0.15);
+  --neon-green:       #A7E500;
+  --neon-green-dim:   rgba(167, 229, 0, 0.12);
+  --neon-green-glow:  0 0 20px rgba(167, 229, 0, 0.35), 0 0 60px rgba(167, 229, 0, 0.12);
+  --neon-purple:      #F45B69;
+  --neon-purple-dim:  rgba(244, 91, 105, 0.12);
 
   // ─── Glass surfaces ───────────────────────────────────────────────────────
-  --glass-bg:         rgba(255, 255, 255, 0.04);
-  --glass-bg-hover:   rgba(255, 255, 255, 0.08);
-  --glass-border:     rgba(255, 255, 255, 0.10);
-  --glass-border-hover: rgba(0, 212, 255, 0.35);
-  --glass-blur:       blur(16px);
+  --glass-bg:           rgba(255, 255, 255, 0.04);
+  --glass-bg-hover:     rgba(255, 255, 255, 0.08);
+  --glass-border:       rgba(255, 255, 255, 0.10);
+  --glass-border-hover: rgba(40, 73, 240, 0.35);
+  --glass-blur:         blur(16px);
 
   // ─── Gradient text ────────────────────────────────────────────────────────
-  --gradient-text-primary: linear-gradient(135deg, #fff 0%, #00d4ff 50%, #4ade80 100%);
-  --gradient-text-cyan:    linear-gradient(90deg, #00d4ff 0%, #4ade80 100%);
+  --gradient-text-primary: linear-gradient(135deg, #fff 0%, #2849F0 50%, #A7E500 100%);
+  --gradient-text-cyan:    linear-gradient(90deg, #2849F0 0%, #A7E500 100%);
   --gradient-hero-dark:    linear-gradient(160deg, #020c18 0%, #051530 40%, #0a2040 70%, #071828 100%);
 
   // ─── Glow shadows ─────────────────────────────────────────────────────────
-  --shadow-glow-cyan:    0 8px 32px rgba(0, 212, 255, 0.25), 0 0 0 1px rgba(0, 212, 255, 0.15);
-  --shadow-glow-green:   0 8px 32px rgba(74, 222, 128, 0.2), 0 0 0 1px rgba(74, 222, 128, 0.12);
-  --shadow-glow-card:    0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.06);
-  --shadow-glow-card-hover: 0 12px 40px rgba(0, 212, 255, 0.2), 0 0 0 1px rgba(0, 212, 255, 0.25);
+  --shadow-glow-cyan:      0 8px 32px rgba(40, 73, 240, 0.25), 0 0 0 1px rgba(40, 73, 240, 0.15);
+  --shadow-glow-green:     0 8px 32px rgba(167, 229, 0, 0.2), 0 0 0 1px rgba(167, 229, 0, 0.12);
+  --shadow-glow-card:      0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-glow-card-hover:0 12px 40px rgba(40, 73, 240, 0.2), 0 0 0 1px rgba(40, 73, 240, 0.25);
 
   // ─── Typography ───────────────────────────────────────────────────────────
   --font-display: 'Oxanium', 'Syne Variable', 'Syne', system-ui, sans-serif;

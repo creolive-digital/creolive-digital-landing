@@ -1,5 +1,5 @@
-import { Component, inject, OnInit, computed } from '@angular/core';
-import { NgIf } from '@angular/common';
+import { Component, inject, OnInit, computed, signal } from '@angular/core';
+import { NgIf, NgFor } from '@angular/common';
 import { LucideAngularModule, ChevronDown, Zap, Globe, BrainCircuit } from 'lucide-angular';
 import { SiteSettingsService } from '../../../../core/services/site-settings.service';
 import { SkeletonComponent } from '../../../../shared/components/skeleton/skeleton.component';
@@ -9,7 +9,7 @@ import { ParticlesBgComponent } from '../../../../shared/components/particles-bg
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [NgIf, LucideAngularModule, SkeletonComponent, CounterDirective, ParticlesBgComponent],
+  imports: [NgIf, NgFor, LucideAngularModule, SkeletonComponent, CounterDirective, ParticlesBgComponent],
   template: `
     <section class="hero" id="hero" aria-label="Hero">
 
@@ -56,7 +56,7 @@ import { ParticlesBgComponent } from '../../../../shared/components/particles-bg
           <!-- Eyebrow -->
           <div class="hero__eyebrow">
             <span class="hero__eyebrow-dot"></span>
-            <span class="hero__eyebrow-text">AI-Powered Digital Agency</span>
+            <span class="hero__eyebrow-text">{{ settings.settings()?.tagline || 'AI-Powered Digital Agency' }}</span>
           </div>
 
           <!-- Headline -->
@@ -66,15 +66,10 @@ import { ParticlesBgComponent } from '../../../../shared/components/particles-bg
           </div>
           <ng-template #headline>
             <h1 class="hero__headline">
-              <span class="hero__headline-line">
-                {{ settings.settings()?.heroHeadline || 'We Build Digital' }}
-              </span>
-              <span class="hero__headline-line hero__headline-line--glow">
-                Experiences
-              </span>
-              <span class="hero__headline-line">
-                That Drive Growth
-              </span>
+              <span
+                *ngFor="let part of headlineParts()"
+                [class]="part.glow ? 'hero__headline-line hero__headline-line--glow' : 'hero__headline-line'"
+              >{{ part.text }}</span>
             </h1>
           </ng-template>
 
@@ -160,6 +155,24 @@ import { ParticlesBgComponent } from '../../../../shared/components/particles-bg
 })
 export class HeroSectionComponent implements OnInit {
   readonly settings = inject(SiteSettingsService);
+
+  readonly headlineParts = computed(() => {
+    const raw = this.settings.settings()?.heroHeadline
+      || 'We Build Digital **Experiences** That Drive Growth';
+    // Split on **glow** markers — produces alternating normal/glow segments
+    const parts: { text: string; glow: boolean }[] = [];
+    const regex = /\*\*(.+?)\*\*/g;
+    let last = 0;
+    let match: RegExpExecArray | null;
+    while ((match = regex.exec(raw)) !== null) {
+      if (match.index > last) parts.push({ text: raw.slice(last, match.index).trim(), glow: false });
+      parts.push({ text: match[1], glow: true });
+      last = match.index + match[0].length;
+    }
+    if (last < raw.length) parts.push({ text: raw.slice(last).trim(), glow: false });
+    return parts.filter(p => p.text);
+  });
+
   readonly chevronDown = ChevronDown;
   readonly zapIcon = Zap;
   readonly globeIcon = Globe;

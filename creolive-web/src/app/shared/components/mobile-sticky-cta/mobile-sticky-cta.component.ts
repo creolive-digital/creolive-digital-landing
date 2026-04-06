@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, signal, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { LucideAngularModule, ArrowRight } from 'lucide-angular';
+import { SiteSettingsService } from '../../../core/services/site-settings.service';
 
 @Component({
   selector: 'app-mobile-sticky-cta',
@@ -18,7 +19,7 @@ import { LucideAngularModule, ArrowRight } from 'lucide-angular';
         (click)="scrollToContact()"
         aria-label="Let's Build Together — scroll to contact form"
       >
-        Let's Build Together
+        {{ siteSettings.settings()?.ctaText || "Let's Build Together" }}
         <lucide-icon [img]="arrowRight" size="18" aria-hidden="true" />
       </button>
     </div>
@@ -69,6 +70,7 @@ import { LucideAngularModule, ArrowRight } from 'lucide-angular';
 })
 export class MobileStickyCTAComponent implements OnInit, OnDestroy {
   private readonly platformId = inject(PLATFORM_ID);
+  readonly siteSettings = inject(SiteSettingsService);
   readonly visible = signal(false);
   readonly arrowRight = ArrowRight;
 
@@ -90,7 +92,7 @@ export class MobileStickyCTAComponent implements OnInit, OnDestroy {
       this.updateVisibility();
     }, { threshold: 0 });
 
-    const hero = document.getElementById('home');
+    const hero = document.getElementById('hero');
     const contact = document.getElementById('contact');
     if (hero) this.heroObserver.observe(hero);
     if (contact) this.contactObserver.observe(contact);

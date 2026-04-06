@@ -30,8 +30,8 @@ const BRAND_COLORS: Record<string, string> = {
         <div class="footer__col footer__col--brand">
           <a href="#" class="footer__logo-link" (click)="scrollTop($event)" aria-label="CREOLIVE DIGITAL — home">
             <img
-              src="images/main-full-logo.png"
-              alt="CREOLIVE DIGITAL"
+              [src]="siteSettings.settings()?.logoLightUrl || 'images/main-full-logo.png'"
+              [alt]="siteSettings.settings()?.siteTitle || 'CREOLIVE DIGITAL'"
               class="footer__logo"
               width="140"
               height="36"
@@ -86,13 +86,17 @@ const BRAND_COLORS: Record<string, string> = {
           <h3 class="footer__col-title">Contact</h3>
           <ul class="footer__list" role="list">
             <li class="footer__list-item">
-              <a href="mailto:hello@creolivedigital.com" class="footer__link">hello&#64;creolivedigital.com</a>
+              <a [href]="'mailto:' + (siteSettings.settings()?.contactEmail || 'hello@creolivedigital.com')" class="footer__link">
+                {{ siteSettings.settings()?.contactEmail || 'hello&#64;creolivedigital.com' }}
+              </a>
             </li>
             <li class="footer__list-item">
-              <a href="tel:+12345678900" class="footer__link">+1 (234) 567-8900</a>
+              <a [href]="'tel:' + (siteSettings.settings()?.contactPhone || '')" class="footer__link">
+                {{ siteSettings.settings()?.contactPhone || '+1 (234) 567-8900' }}
+              </a>
             </li>
             <li class="footer__list-item">
-              <span class="footer__link">Remote-First · Global</span>
+              <span class="footer__link">{{ siteSettings.settings()?.address || 'Remote-First · Global' }}</span>
             </li>
           </ul>
         </div>
@@ -102,7 +106,7 @@ const BRAND_COLORS: Record<string, string> = {
       <!-- Bottom bar -->
       <div class="footer__bottom">
         <p class="footer__copyright">
-          © {{ year }} CREOLIVE DIGITAL. All rights reserved.
+          © {{ year }} {{ siteSettings.settings()?.siteTitle || 'CREOLIVE DIGITAL' }}. All rights reserved.
         </p>
         <p class="footer__credit">
           Built with ♥ by CREOLIVE DIGITAL
